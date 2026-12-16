@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Ship Hunter">
+<meta name="theme-color" content="#0B2545">
+
+<meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Ship Hunter">
 <meta name="theme-color" content="#0B2545">
 <title>Ship Hunter iPhone prototype</title>
@@ -870,6 +876,32 @@ button{font-family:var(--font);color:inherit}
 /* on an actual iPad (or any narrow window): fill the screen, no frame */
 @media (max-width:480px){.ipad{--top:max(14px,env(safe-area-inset-top))}body{padding:0;background:#000}.wrap{display:block}.notes{display:none}.stage{max-width:none}
   .frame{border-radius:0;box-shadow:none;aspect-ratio:auto;width:100vw;height:100vh;height:100dvh}}
+:root{--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--sal:env(safe-area-inset-left,0px);--sar:env(safe-area-inset-right,0px)}
+html,body{overscroll-behavior:none;-webkit-text-size-adjust:100%}
+/* iPhone 17, 17 Pro, 18 Pro (402 x 874) and 17/18 Pro Max (440 x 956) */
+@media (max-width:480px),(pointer:coarse) and (max-height:500px){.ipad{--top:max(14px,var(--sat))}body{padding:0;background:#000}.wrap{display:block}.notes{display:none}.stage{max-width:none}
+  .frame{border-radius:0;box-shadow:none;aspect-ratio:auto;width:100vw;height:100vh;height:100dvh}}
+@media (max-width:480px){
+ .tabs{bottom:max(14px,calc(var(--sab) + 2px))}
+ .mcard{bottom:calc(max(14px,calc(var(--sab) + 2px)) + 76px);max-height:calc(100% - var(--top) - 160px - var(--sab));overflow-y:auto;overscroll-behavior:contain}
+ .scroll{padding-bottom:calc(110px + var(--sab))}
+}
+@media (min-width:430px) and (max-width:480px){.mcard{left:14px;right:14px}.tabs{left:20px;right:20px}}
+/* iPhone on its side: card becomes a side panel, tab bar moves right, everything clear of the Dynamic Island */
+@media (orientation:landscape) and (max-height:500px){
+ .ipad{--top:max(10px,var(--sat))}
+ .pillbar{left:calc(10px + var(--sal));top:10px;padding:6px 14px 6px 6px}.pillbar img{width:32px;height:32px}
+ .mapbtns{right:calc(10px + var(--sar));top:10px;gap:8px}.mapbtns button{width:48px;height:48px}
+ .ownbar{left:auto;right:calc(70px + var(--sar));top:10px;transform:none;padding:5px 14px}.ownbar b{font-size:20px}
+ .tabs{left:auto;right:calc(74px + var(--sar));width:300px;height:56px;bottom:calc(6px + var(--sab))}
+ .mcard{left:calc(10px + var(--sal));right:auto;width:360px;top:10px;bottom:calc(8px + var(--sab));max-height:none;overflow-y:auto;overscroll-behavior:contain;padding:14px}
+ .title{padding:12px calc(22px + var(--sar)) 8px calc(22px + var(--sal))}
+ .grid,.cols{padding-left:calc(14px + var(--sal));padding-right:calc(14px + var(--sar))}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cols{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
+ .scroll{padding-bottom:calc(80px + var(--sab))}
+ .stylemenu{top:10px;right:calc(70px + var(--sar))}
+ .toast{top:10px}
+}
 </style>
 </head>
 <body>
@@ -945,10 +977,10 @@ var $=function(s){return document.querySelector(s)};
 // ---------- scale the 1194x834 iPad into the frame ----------
 var ipad=$("#ipad"),frame=$("#frame");
 function fit(){var w=frame.clientWidth,h=frame.clientHeight;
-  if(window.innerWidth<=480){ipad.style.width=w+"px";ipad.style.height=h+"px";ipad.style.transform="none";}
+  if(matchMedia("(max-width:480px),(pointer:coarse) and (max-height:500px)").matches){ipad.style.width=w+"px";ipad.style.height=h+"px";ipad.style.transform="none";}
   else{ipad.style.width="390px";ipad.style.height="844px";ipad.style.transform="scale("+(w/390)+")";}
   if(window.map)map.invalidateSize();}
-window.addEventListener("resize",fit);
+window.addEventListener("resize",fit);window.addEventListener("orientationchange",function(){setTimeout(fit,300)});
 
 // ---------- sample traffic (Vancouver) ----------
 var TYPES={passenger:{c:"#0A84FF",t:"Passenger ferry"},cargo:{c:"#2E9E5B",t:"Cargo"},tanker:{c:"#E5484D",t:"Tanker"},tug:{c:"#8E4EC6",t:"Tug"},
@@ -1121,15 +1153,19 @@ function drawMap(){
   meMarker.setLatLng(me.pos);
   meMarker.setIcon(L.divIcon({className:"",iconSize:[0,0],html:'<div class="mk me"><span class="pulse"></span><span class="badge" style="position:absolute;left:-27px;top:-27px;--h:'+me.cog+'deg">'+HELI_SVG+'</span></div>'}));
   meVec.setLatLngs([me.pos,ahead(me.pos,me.cog,me.sog*0.05)]);
-  if(S.follow){var f=byId(S.follow);if(f)map.panTo(f.pos,{animate:true,duration:.8})}
+  if(S.follow){var f=byId(S.follow);if(f)map.panTo(aim(f.pos),{animate:true,duration:.8})}
   else if(S.followMe)map.panTo(me.pos,{animate:true,duration:.8});
 }
 function byId(id){for(var i=0;i<SHIPS.length;i++)if(SHIPS[i].id===id)return SHIPS[i]}
 
 // ---------- ship card ----------
 var card=$("#mcard");
+// upright screens: the ship card covers the lower map, so keep the ship centred in the map that is still visible
+function aim(ll,z){var el=$("#mcard")||document.querySelector(".mcard"),W=map.getSize().x,H=map.getSize().y;z=z==null?map.getZoom():z;
+  if(!el||!el.classList.contains("on")||el.offsetWidth<W*0.6)return L.latLng(ll);
+  var ob=$("#ownbar"),top=ob?ob.offsetTop+ob.offsetHeight:100,ty=(top+el.offsetTop)/2,p=map.project(ll,z).add([0,H/2-ty]);return map.unproject(p,z)}
 function select(id,fly){S.sel=id;if(S.follow&&S.follow!==id)S.follow=null;
-  var s=byId(id);if(fly&&s)map.flyTo(s.pos,Math.max(map.getZoom(),13),{duration:.8});
+  var s=byId(id);if(fly&&s){var zz=Math.max(map.getZoom(),13);setTimeout(function(){map.flyTo(aim(s.pos,zz),zz,{duration:.8})},0)}
   drawMap();drawCard();card.classList.add("on")}
 function closeCard(){S.sel=null;S.follow=null;card.classList.remove("on");drawMap()}
 function drawCard(){var s=byId(S.sel);if(!s)return;

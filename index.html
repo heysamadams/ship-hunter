@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Ship Hunter">
+<meta name="theme-color" content="#0B2545">
+
+<meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Ship Hunter">
 <meta name="theme-color" content="#0B2545">
 <title>Ship Hunter iPad prototype</title>
@@ -870,6 +876,29 @@ button{font-family:var(--font);color:inherit}
 /* on an actual iPad (or any narrow window): fill the screen, no frame */
 @media (max-width:1400px){body{padding:0;background:#000}.wrap{display:block}.notes{display:none}.stage{max-width:none}
   .frame{border-radius:0;box-shadow:none;aspect-ratio:auto;width:100vw;height:100vh;height:100dvh}}
+:root{--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--sal:env(safe-area-inset-left,0px);--sar:env(safe-area-inset-right,0px)}
+html,body{overscroll-behavior:none;-webkit-text-size-adjust:100%}
+/* real iPads (iPad mini 8.3", Air, Pro), either way up: keep clear of the status bar and home indicator */
+@media (max-width:1400px){
+ .pillbar{top:calc(20px + var(--sat));left:calc(20px + var(--sal))}
+ .mapbtns{top:calc(20px + var(--sat));right:calc(20px + var(--sar))}
+ .ownbar{top:calc(20px + var(--sat))}
+ .stylemenu{top:calc(92px + var(--sat))}
+ .toast{top:calc(24px + var(--sat))}
+ .title{padding-top:calc(34px + var(--sat))}
+ .tabs{bottom:calc(14px + var(--sab))}
+ .mcard{left:calc(20px + var(--sal));bottom:calc(20px + var(--sab));max-height:calc(100% - 120px - var(--sat) - var(--sab));overflow-y:auto;overscroll-behavior:contain}
+ .scroll{padding-bottom:calc(120px + var(--sab))}
+}
+/* iPad mini upright (744 wide) and split view: card sits above the tab bar, lists stay two columns */
+@media (max-width:1000px){
+ .mcard{bottom:calc(104px + var(--sab));left:max(20px,calc(50% - 290px));right:max(20px,calc(50% - 290px));width:auto}
+ .cols{grid-template-columns:minmax(0,1fr)}
+ .ownbar{top:calc(88px + var(--sat));left:calc(20px + var(--sal));transform:none}
+ .grid{padding:0 16px;gap:10px}.cols{padding:0 16px;gap:8px 16px}
+}
+@media (min-width:1001px) and (max-width:1250px){.tabs{left:auto;right:calc(100px + var(--sar));transform:none}}
+@media (max-width:640px){.grid,.cols{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -948,7 +977,7 @@ function fit(){var w=frame.clientWidth,h=frame.clientHeight;
   if(window.innerWidth<=1400){ipad.style.width=w+"px";ipad.style.height=h+"px";ipad.style.transform="none";}
   else{ipad.style.width="1194px";ipad.style.height="834px";ipad.style.transform="scale("+(w/1194)+")";}
   if(window.map)map.invalidateSize();}
-window.addEventListener("resize",fit);
+window.addEventListener("resize",fit);window.addEventListener("orientationchange",function(){setTimeout(fit,300)});
 
 // ---------- sample traffic (Vancouver) ----------
 var TYPES={passenger:{c:"#0A84FF",t:"Passenger ferry"},cargo:{c:"#2E9E5B",t:"Cargo"},tanker:{c:"#E5484D",t:"Tanker"},tug:{c:"#8E4EC6",t:"Tug"},
@@ -1121,15 +1150,19 @@ function drawMap(){
   meMarker.setLatLng(me.pos);
   meMarker.setIcon(L.divIcon({className:"",iconSize:[0,0],html:'<div class="mk me"><span class="pulse"></span><span class="badge" style="position:absolute;left:-27px;top:-27px;--h:'+me.cog+'deg">'+HELI_SVG+'</span></div>'}));
   meVec.setLatLngs([me.pos,ahead(me.pos,me.cog,me.sog*0.05)]);
-  if(S.follow){var f=byId(S.follow);if(f)map.panTo(f.pos,{animate:true,duration:.8})}
+  if(S.follow){var f=byId(S.follow);if(f)map.panTo(aim(f.pos),{animate:true,duration:.8})}
   else if(S.followMe)map.panTo(me.pos,{animate:true,duration:.8});
 }
 function byId(id){for(var i=0;i<SHIPS.length;i++)if(SHIPS[i].id===id)return SHIPS[i]}
 
 // ---------- ship card ----------
 var card=$("#mcard");
+// upright screens: the ship card covers the lower map, so keep the ship centred in the map that is still visible
+function aim(ll,z){var el=$("#mcard")||document.querySelector(".mcard"),W=map.getSize().x,H=map.getSize().y;z=z==null?map.getZoom():z;
+  if(!el||!el.classList.contains("on")||el.offsetWidth<W*0.6)return L.latLng(ll);
+  var ob=$("#ownbar"),top=ob?ob.offsetTop+ob.offsetHeight:100,ty=(top+el.offsetTop)/2,p=map.project(ll,z).add([0,H/2-ty]);return map.unproject(p,z)}
 function select(id,fly){S.sel=id;if(S.follow&&S.follow!==id)S.follow=null;
-  var s=byId(id);if(fly&&s)map.flyTo(s.pos,Math.max(map.getZoom(),13),{duration:.8});
+  var s=byId(id);if(fly&&s){var zz=Math.max(map.getZoom(),13);setTimeout(function(){map.flyTo(aim(s.pos,zz),zz,{duration:.8})},0)}
   drawMap();drawCard();card.classList.add("on")}
 function closeCard(){S.sel=null;S.follow=null;card.classList.remove("on");drawMap()}
 function drawCard(){var s=byId(S.sel);if(!s)return;

@@ -706,7 +706,7 @@ button{font-family:var(--font);color:inherit}
 .view:not([data-v=map]){background:radial-gradient(120% 60% at 50% 0%,#FFFFFF 0%,rgba(255,255,255,0) 70%),linear-gradient(180deg,#F3F4F6,#E7E9ED)}
 
 /* glass surfaces (from TalonTrac) */
-.glass,.tabs,.fab,.mcard,.ac,.group,.pillbar{background:var(--glass)!important;-webkit-backdrop-filter:var(--gfx);backdrop-filter:var(--gfx);border:1px solid rgba(255,255,255,.6)!important;
+.glass,.tabs,.fab,.mcard,.ac,.group,.pillbar,.phandle{background:var(--glass)!important;-webkit-backdrop-filter:var(--gfx);backdrop-filter:var(--gfx);border:1px solid rgba(255,255,255,.6)!important;
   box-shadow:inset 0 1.5px 0 var(--edge),inset 0 -1px 1px rgba(255,255,255,.35),0 10px 34px rgba(30,40,60,.14),0 1px 2px rgba(30,40,60,.08)!important}
 
 /* tabs */
@@ -856,7 +856,7 @@ button{font-family:var(--font);color:inherit}
 /* night */
 .ipad.dark{--page:#0E1013;--ink:#F2F3F5;--muted:#A9AFB7;--faint:#6B7178;--glass:rgba(30,33,38,.74);--edge:rgba(255,255,255,.08);--gfx:blur(18px) saturate(160%);color:var(--ink)}
 .ipad.dark .view:not([data-v=map]){background:linear-gradient(180deg,#121418,#0B0C0F)}
-.ipad.dark :is(.glass,.tabs,.fab,.mcard,.ac,.group,.pillbar){border-color:rgba(255,255,255,.08)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 10px 30px rgba(0,0,0,.45)!important}
+.ipad.dark :is(.glass,.tabs,.fab,.mcard,.ac,.group,.pillbar,.phandle){border-color:rgba(255,255,255,.08)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 10px 30px rgba(0,0,0,.45)!important}
 .ipad.dark .leaf .leaflet-tile{filter:invert(1) hue-rotate(180deg) brightness(.85) contrast(.9) saturate(.6)}
 .leaf .leaflet-tile.ph{filter:blur(1.5px)}
 .ipad.dark .leaf .leaflet-tile.ph{filter:invert(1) hue-rotate(180deg) brightness(.85) contrast(.9) saturate(.6) blur(1.5px)}
@@ -897,11 +897,37 @@ html,body{overscroll-behavior:none;-webkit-text-size-adjust:100%}
  .ownbar{top:calc(88px + var(--sat));left:calc(20px + var(--sal));transform:none}
  .grid{padding:0 16px;gap:10px}.cols{padding:0 16px;gap:8px 16px}
 }
-.ipad.narrow .mcard{bottom:calc(104px + var(--sab));left:max(20px,calc(50% - 290px));right:max(20px,calc(50% - 290px));width:auto}
 .ipad.narrow .ownbar{top:calc(88px + var(--sat));left:calc(20px + var(--sal));transform:none}
 .ipad.narrow .grid{padding:0 16px;gap:10px}.ipad.narrow .cols{padding:0 16px;gap:8px 16px;grid-template-columns:minmax(0,1fr)}
 @media (min-width:1001px) and (max-width:1250px){.tabs{left:auto;right:calc(100px + var(--sar));transform:none}}
 @media (max-width:640px){.grid,.cols{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- SEAiq-style ship panel down the left side, with a tab to hide it ---------- */
+.ipad{--pw:320px;--pl:calc(var(--pw) + 24px)}
+.ipad.pclosed{--pl:0px}
+.ipad .mcard{left:calc(12px + var(--sal));right:auto;top:calc(12px + var(--sat));bottom:calc(12px + var(--sab));width:var(--pw);max-height:none;
+  border-radius:28px;padding:16px;overflow-y:auto;overscroll-behavior:contain;opacity:1;transform:none;transition:transform .28s ease;z-index:20}
+.ipad.pclosed .mcard{transform:translateX(calc(-100% - 40px))}
+.ipad .mcard .big{flex-wrap:wrap;gap:4px 10px;margin:14px 0 10px}
+.ipad .mcard .big span{width:100%}
+.ipad .mcard .big b{font-size:38px}
+.ipad .mcard .stats{gap:8px}.ipad .mcard .stats div{padding:8px 10px}.ipad .mcard .stats b{font-size:20px}
+.ipad .mcard h3{font-size:22px}
+.pempty{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;height:100%;gap:10px;color:var(--muted);font-size:16px;line-height:1.45;padding:0 12px}
+.pempty svg{width:44px;height:44px;opacity:.55}
+.pempty b{color:var(--ink);font-size:19px}
+.phandle{position:absolute;z-index:21;top:50%;left:calc(var(--pl) + var(--sal) - 6px);width:30px;height:84px;margin-top:-42px;border-radius:0 16px 16px 0;
+  display:grid;place-items:center;cursor:pointer;padding:0;transition:left .28s ease;touch-action:none}
+.ipad.pclosed .phandle{left:var(--sal)}
+.phandle svg{width:18px;height:18px;transition:transform .28s}
+.ipad.pclosed .phandle svg{transform:rotate(180deg)}
+.ipad .pillbar{left:calc(20px + var(--sal) + var(--pl));transition:left .28s ease}
+.ipad .ownbar{top:calc(88px + var(--sat));left:calc(20px + var(--sal) + var(--pl));transform:none;transition:left .28s ease}
+.ipad.narrow .ownbar{left:calc(20px + var(--sal) + var(--pl))}
+.ipad .tabs{left:calc(50% + var(--pl) / 2);transition:left .28s ease}
+@media (max-width:1000px){.ipad .ownbar{left:calc(20px + var(--sal) + var(--pl))}}
+@media (min-width:1001px) and (max-width:1250px){.ipad .tabs{left:auto}}
+.ipad.dark .phandle{color:#E9ECEF}
 </style>
 </head>
 <body>
@@ -933,6 +959,7 @@ html,body{overscroll-behavior:none;-webkit-text-size-adjust:100%}
         </div>
         <div class="stylemenu glass" id="stylemenu"></div>
         <div class="mcard" id="mcard"></div>
+        <button class="phandle" id="phandle" aria-label="Hide or show the ship panel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6l-6 6 6 6"/></svg></button>
       </div>
     </section>
 
@@ -1163,12 +1190,25 @@ function byId(id){for(var i=0;i<SHIPS.length;i++)if(SHIPS[i].id===id)return SHIP
 var card=$("#mcard");
 // upright screens: the ship card covers the lower map, so keep the ship centred in the map that is still visible
 function aim(ll,z){var el=$("#mcard")||document.querySelector(".mcard"),W=map.getSize().x,H=map.getSize().y;z=z==null?map.getZoom():z;
-  if(!el||!el.classList.contains("on")||el.offsetWidth<W*0.6)return L.latLng(ll);
+  if(!el||ipad.classList.contains("pclosed"))return L.latLng(ll);
+  var right=el.offsetLeft+el.offsetWidth;return map.unproject(map.project(ll,z).subtract([right/2,0]),z);
   var ob=$("#ownbar"),top=ob?ob.offsetTop+ob.offsetHeight:100,ty=(top+el.offsetTop)/2,p=map.project(ll,z).add([0,H/2-ty]);return map.unproject(p,z)}
 function select(id,fly){S.sel=id;if(S.follow&&S.follow!==id)S.follow=null;
   var s=byId(id);if(fly&&s){var zz=Math.max(map.getZoom(),13);setTimeout(function(){map.flyTo(aim(s.pos,zz),zz,{duration:.8})},0)}
   drawMap();drawCard();card.classList.add("on")}
-function closeCard(){S.sel=null;S.follow=null;card.classList.remove("on");drawMap()}
+function closeCard(){S.sel=null;S.follow=null;drawEmpty();drawMap()}
+function drawEmpty(){card.innerHTML='<div class="pempty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4"/></svg><b>No ship selected</b>Tap a ship on the map, or pick one on the Ships tab.</div>'}
+function togglePanel(open){var c=open==null?!ipad.classList.contains("pclosed"):!open;ipad.classList.toggle("pclosed",c);lsSet2("sh_panel",c?"closed":"open");setTimeout(function(){map.invalidateSize()},300)}
+function lsSet2(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+// swipe the panel left to hide it, or the tab right to bring it back
+(function(){var x0=null;function down(e){x0=e.clientX}function up(e){if(x0==null)return;var dx=e.clientX-x0;x0=null;
+  if(dx<-60)togglePanel(false);else if(dx>40&&ipad.classList.contains("pclosed"))togglePanel(true)}
+  card.addEventListener("pointerdown",down);card.addEventListener("pointerup",up);
+  var h=document.getElementById("phandle");h.addEventListener("pointerdown",down);
+  h.addEventListener("pointerup",function(e){if(x0!=null&&Math.abs(e.clientX-x0)<12){x0=null;togglePanel()}else up(e)});
+  h.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();togglePanel()}})})();
+try{if(localStorage.getItem("sh_panel")==="closed")ipad.classList.add("pclosed")}catch(e){}
+drawEmpty();
 function drawCard(){var s=byId(S.sel);if(!s)return;
   var nm=nmBetween(me.pos,s.pos),d=dist(nm),moving=s.sog>=0.5,ac=ageCls(s.age);
   card.innerHTML='<div class="top">'+shipBadge(s,56)+'<div style="min-width:0"><h3>'+nameOf(s)+'</h3><div class="sub">'+TYPES[s.type].t+(s.len?' · '+s.len+' m':'')+'</div>'+
@@ -1298,7 +1338,7 @@ setInterval(pollCell,30000);
 tick(0);setInterval(function(){tick(1)},1000);pollCell();
 fit();setTimeout(fit,60);
 
-window.SH={toggleCell:function(){toggleCell()},cellStatus:function(){return cellStatus()},ships:function(){return SHIPS},closeCard:closeCard,toggleFollow:toggleFollow,openShip:openShip,setUnits:setUnits,toggleLabels:toggleLabels,toggleLanes:toggleLanes,toggleDepth:toggleDepth,toggleStations:toggleStations,toggleRoutes:toggleRoutes,saveArea:saveArea,setStyle:setStyle,toast:toast};
+window.SH={togglePanel:function(){togglePanel()},toggleCell:function(){toggleCell()},cellStatus:function(){return cellStatus()},ships:function(){return SHIPS},closeCard:closeCard,toggleFollow:toggleFollow,openShip:openShip,setUnits:setUnits,toggleLabels:toggleLabels,toggleLanes:toggleLanes,toggleDepth:toggleDepth,toggleStations:toggleStations,toggleRoutes:toggleRoutes,saveArea:saveArea,setStyle:setStyle,toast:toast};
 window.fitAll=fitAll;window.toggleStyleMenu=toggleStyleMenu;window.toggleFollowMe=toggleFollowMe;
 })();
 </script>

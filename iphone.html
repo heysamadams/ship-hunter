@@ -1272,17 +1272,23 @@ function addMarker(s){
 }
 var meMarker=L.marker([0,0],{icon:L.divIcon({className:"",iconSize:[0,0],html:""}),interactive:false,zIndexOffset:1000}).addTo(map);
 var meVec=L.polyline([],{color:"#FF6B1A",weight:4,dashArray:"2 8",lineCap:"round",interactive:false}).addTo(vectors);
-// range rings (5, 10, 25 nm) and track pointer (2, 5 or 10 nm ahead), both set in Settings
+// range rings (sets change with zoom) and track pointer (2, 5 or 10 nm ahead), both set in Settings
 function lsg(k,d){try{var v=localStorage.getItem(k);return v==null?d:v}catch(e){return d}}function lss(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 S.rings=lsg("sh_rings","on")!=="off";S.ptr=+lsg("sh_ptr","5");
 var RINGS=[5,10,25],ringLayer=L.layerGroup().addTo(map),ringC=[],ringL=[],ptrLbl=L.marker([0,0],{interactive:false,keyboard:false,icon:L.divIcon({className:"",iconSize:[0,0],html:""})});
 RINGS.forEach(function(n){ringC.push(L.circle([0,0],{radius:n*1852,color:"#0B2545",weight:1.6,opacity:.75,fill:false,interactive:false}).addTo(ringLayer));
   ringL.push(L.marker([0,0],{interactive:false,keyboard:false,icon:L.divIcon({className:"",iconSize:[0,0],html:'<span class="rlbl">'+n+' nm</span>'})}).addTo(ringLayer))});
 function drawRings(){if(!S.rings){if(map.hasLayer(ringLayer))map.removeLayer(ringLayer)}else{if(!map.hasLayer(ringLayer))ringLayer.addTo(map);
+    var set=ringSet();if(set.join()!==RINGS.join()){RINGS=set;RINGS.forEach(function(n,i){ringC[i].setRadius(n*1852);ringL[i].setIcon(L.divIcon({className:"",iconSize:[0,0],html:'<span class="rlbl">'+n+' nm</span>'}))})}
     RINGS.forEach(function(n,i){ringC[i].setLatLng(me.pos);ringL[i].setLatLng(ahead(me.pos,135,n))})}
   if(S.ptr){var end=ahead(me.pos,me.cog,S.ptr);meVec.setLatLngs([me.pos,end]);ptrLbl.setLatLng(end);ptrLbl.setIcon(L.divIcon({className:"",iconSize:[0,0],html:'<span class="plbl">'+S.ptr+' nm</span>'}));if(!map.hasLayer(ptrLbl))ptrLbl.addTo(map)}
   else{meVec.setLatLngs([]);if(map.hasLayer(ptrLbl))map.removeLayer(ptrLbl)}}
 
+// ForeFlight-style ring sets: 2/4/10 (zoomed in) up to 10/20/50 nm (zoomed out); pick the biggest whose outer ring fits the screen
+var RING_SETS=[[2,4,10],[3,6,15],[5,10,25],[10,20,50]];
+function ringSet(){var b=map.getBounds(),c=map.getCenter(),hh=(b.getNorth()-b.getSouth())*30,hw=(b.getEast()-b.getWest())*30*Math.cos(c.lat*Math.PI/180),r=Math.min(hh,hw);
+  var pick=RING_SETS[0];RING_SETS.forEach(function(s){if(s[2]<=r)pick=s});return pick.slice()}
+map.on("zoomend",function(){if(S.rings)drawRings()});
 function ahead(p,cog,nm){var r=Math.PI/180,d=nm/60;return[p[0]+d*Math.cos(cog*r),p[1]+d*Math.sin(cog*r)/Math.cos(p[0]*r)]}
 function drawMap(){
   SHIPS.forEach(function(s){var mk=markers[s.id];
@@ -1365,7 +1371,7 @@ function drawSettings(){
    '<button class="row'+(S.depth?" on":"")+'" onclick="SH.toggleDepth()">Depth lines<span class="sw'+(S.depth?" on":"")+'"></span></button>'+
    '<button class="row'+(S.routes?" on":"")+'" onclick="SH.toggleRoutes()">Usual ship routes<span class="sw'+(S.routes?" on":"")+'"></span></button>'+
    '<button class="row'+(S.stations?" on":"")+'" onclick="SH.toggleStations()">Pilot boarding stations<span class="sw'+(S.stations?" on":"")+'"></span></button>'+
-   '<button class="row'+(S.rings?" on":"")+'" onclick="SH.toggleRings()">Range rings (5, 10, 25 nm)<span class="sw'+(S.rings?" on":"")+'"></span></button>'+
+   '<button class="row'+(S.rings?" on":"")+'" onclick="SH.toggleRings()">Range rings (size follows zoom)<span class="sw'+(S.rings?" on":"")+'"></span></button>'+
    '<div class="row">Track pointer<span class="seg">'+[0,2,5,10].map(function(n){return '<button class="'+(S.ptr===n?"on":"")+'" onclick="SH.setPtr('+n+')">'+(n?n+' nm':'Off')+'</button>'}).join("")+'</span></div>'+
    '<button class="row act" onclick="SH.saveArea()">Save the area on screen for offline use</button></div></div>'+
    '<div><div class="glabel gl2">Ship types on the map<button onclick="SH.allTypes()">'+(Object.keys(S.hide).length?'Select all':'Deselect all')+'</button></div><div class="group">'+Object.keys(TYPES).map(function(k){var on=!S.hide[k];
@@ -1451,6 +1457,7 @@ tick(0);setInterval(function(){tick(1)},1000);pollCell();
 fit();setTimeout(fit,60);
 
 window.SH={toggleRings:function(){S.rings=!S.rings;lss("sh_rings",S.rings?"on":"off");drawRings();drawSettings()},setPtr:function(n){S.ptr=n;lss("sh_ptr",String(n));drawRings();drawSettings()},allTypes:function(){if(Object.keys(S.hide).length)S.hide={};else Object.keys(TYPES).forEach(function(k){S.hide[k]=1});try{localStorage.setItem("sh_hide",JSON.stringify(S.hide))}catch(e){}var c=byId(S.sel);if(c&&S.hide[c.type])closeCard();drawMap();drawList();drawSettings()},toggleType:function(k){if(S.hide[k])delete S.hide[k];else S.hide[k]=1;try{localStorage.setItem("sh_hide",JSON.stringify(S.hide))}catch(e){}var c=byId(S.sel);if(c&&S.hide[c.type])closeCard();drawMap();drawList();drawSettings()},toggleCell:function(){toggleCell()},cellStatus:function(){return cellStatus()},ships:function(){return SHIPS},closeCard:closeCard,toggleFollow:toggleFollow,openShip:openShip,setUnits:setUnits,toggleLabels:toggleLabels,toggleLanes:toggleLanes,toggleDepth:toggleDepth,toggleStations:toggleStations,toggleRoutes:toggleRoutes,saveArea:saveArea,setStyle:setStyle,toast:toast};
+SH.map=map;
 window.fitAll=fitAll;window.toggleStyleMenu=toggleStyleMenu;window.toggleFollowMe=toggleFollowMe;
 })();
 </script>

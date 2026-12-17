@@ -1195,6 +1195,13 @@ html[data-panel] .ipad.bsheet.pclosed{--sh:0px}
 #locfab{background:#16202B!important;color:#fff!important;border-radius:12px!important;border:0!important;box-shadow:0 2px 8px rgba(0,0,0,.3)!important}
 #locfab svg{width:26px!important;height:26px!important}
 #locfab.on{color:#4DA8FF!important}
+
+.pb .lines{grid-column:1;grid-row:2;margin-top:10px}
+.pb .lines .line{padding:10px 0}
+.pb .lines .line b{font-size:30px}.pb .lines .line.m b{font-size:30px}
+.pb .hero b{font-size:32px!important}.pb .hero small{font-size:14px!important}
+.pb .hero span{font-size:12px!important}
+.pb .hero>div{padding:5px 12px 6px!important}
 </style>
 </head>
 <body>
@@ -1520,10 +1527,10 @@ function panelAlt(s,o){var ic=intercept(s),vm=magvar(me.pos);o.it=ic?hms(ic.t):'
     '<em class="m">MAG</em><i class="m">'+o.hm+'</i><i class="m">'+o.cm+'</i><i></i></div>'+
     '<div class="foot">'+src+'<span class="brg">BRG '+o.b+'T · '+o.bm+'M</span></div></div>';
   if(PANEL==="b")return '<div class="pv pb'+(o.old?' old':'')+'"><div class="hd">'+shipBadge(s,40)+'<div class="nm"><h3>'+esc(nameOf(s))+'</h3><div class="sub">'+sub+'</div></div><span class="src">'+src+'</span>'+X+'</div>'+
-    '<div class="hero h4"><div class="int"><span>Intercept heading</span><b>'+o.icm+'<small>M</small></b></div><div><span>Time to target</span><b>'+o.it+'</b></div><div><span>Distance</span><b>'+o.d.v+'<small>'+o.d.u+'</small></b></div><div><span>Speed</span><b>'+o.spd+'<small>kn</small></b></div></div>'+
-    '<div class="tm"><i></i><em>HDG</em><em>COG</em><em>INT</em>'+
-    '<span class="bt">T</span><b>'+o.h+'</b><b>'+o.c+'</b><b>'+o.ic+'</b>'+
-    '<span class="bm">M</span><b class="m">'+o.hm+'</b><b class="m">'+o.cm+'</b><b class="m">'+o.icm+'</b></div></div>';
+    '<div class="hero h4"><div><span>Intercept heading</span><b>'+o.icm+'<small>M</small></b></div><div><span>Distance</span><b>'+o.d.v+'<small>'+o.d.u+'</small></b></div>'+
+    '<div><span>Ship speed</span><b>'+o.spd+'<small>kn</small></b></div><div><span>Time to target</span><b>'+o.it+'</b></div></div>'+
+    '<div class="lines"><div class="line t"><span>T</span>HDG <b>'+o.h+'</b>COG <b>'+o.c+'</b></div>'+
+    '<div class="line m"><span>M</span>HDG <b>'+o.hm+'</b>COG <b>'+o.cm+'</b></div></div></div>';
   if(PANEL==="c")return '<div class="pv pc'+(o.old?' old':'')+'"><div class="hd">'+shipBadge(s,36)+'<div class="nm"><h3>'+esc(nameOf(s))+'</h3></div>'+X+'</div>'+
     '<div class="rows"><div class="r hero"><span>Time to target</span><b>'+o.ttt+'</b></div><div class="r hero"><span>Distance</span><b>'+o.d.v+' <small>'+o.d.u+'</small></b></div>'+
     '<div class="r"><span>Status</span><b class="tx">'+(o.st||'–')+'</b></div><div class="r"><span>Destination</span><b class="tx">'+(o.de||'–')+'</b></div>'+

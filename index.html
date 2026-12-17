@@ -1027,11 +1027,12 @@ html,body{overscroll-behavior:none;-webkit-text-size-adjust:100%}
 .sp .g2 .bigv.sm b{font-size:32px;margin-top:10px}
 .sp .g3 table{margin:10px 0 0}
 .sp .g3 td{font-size:26px}
+.ipad:not(.bsheet) .sp .g3 td{font-size:21px;padding-left:0;padding-right:0}.ipad:not(.bsheet) .sp .g3 td:first-child{font-size:12px}
 .ipad.bsheet .sp{display:block}
-.ipad.bsheet{--sh:calc(330px + var(--sab))}.ipad.bsheet.pclosed .mcard{height:calc(330px + var(--sab))}
+.ipad.bsheet{--sh:calc(362px + var(--sab))}.ipad.bsheet.pclosed .mcard{height:calc(362px + var(--sab))}
 .ipad.bsheet .sp .g2 .bigv b{font-size:56px}.ipad.bsheet .sp .g2 .bigv.sm b{font-size:34px}
 .ipad.bsheet .mcard{padding:16px 22px calc(12px + var(--sab))}
-@media (orientation:landscape){.ipad.bsheet{--sh:calc(310px + var(--sab))}.ipad.bsheet.pclosed .mcard{height:calc(310px + var(--sab))}.ipad.bsheet .sp .g2 .bigv b{font-size:46px}}
+@media (orientation:landscape){.ipad.bsheet{--sh:calc(342px + var(--sab))}.ipad.bsheet.pclosed .mcard{height:calc(342px + var(--sab))}.ipad.bsheet .sp .g2 .bigv b{font-size:46px}}
 /* side-bar version: stack the big numbers */
 .ipad:not(.bsheet) .sp .g2{grid-template-columns:minmax(0,1fr)}
 .ipad:not(.bsheet) .sp .srcl{margin-left:0;flex-wrap:wrap}
@@ -1041,6 +1042,7 @@ html,body{overscroll-behavior:none;-webkit-text-size-adjust:100%}
 .rlbl{position:absolute;transform:translate(-50%,-50%);font:800 13px var(--font);color:#0B2545;background:rgba(255,255,255,.85);padding:1px 6px;border-radius:7px;white-space:nowrap;pointer-events:none}
 .plbl{position:absolute;transform:translate(6px,-50%);font:800 13px var(--font);color:#fff;background:#FF6B1A;padding:1px 6px;border-radius:7px;white-space:nowrap;pointer-events:none}
 .ipad.dark .rlbl{background:rgba(20,24,30,.85);color:#E9ECEF}
+.nstat{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;font-size:17px;line-height:1.25;color:var(--muted);margin:2px 2px 4px}.nstat b{color:var(--ink);font-weight:700}.nstat i{font-style:normal;opacity:.6}
 </style>
 </head>
 <body>
@@ -1342,13 +1344,15 @@ function drawCard(){var s=byId(S.sel);if(!s)return;
   card.innerHTML='<div class="sp"><div class="g1">'+shipBadge(s,44)+'<h3>'+esc(nameOf(s))+'</h3>'+
    '<button class="fol'+(S.follow===s.id?' on':'')+'" onclick="SH.toggleFollow()">'+(S.follow===s.id?'Following':'Follow')+'</button>'+
    '<button class="x" aria-label="Close" onclick="SH.closeCard()"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 3l8 8M11 3l-8 8"/></svg></button></div>'+
-   '<div class="srcl'+(ac==="old"?" old":"")+'"><span class="chip'+(s.src==="cell"?" cell":"")+'">'+(s.src==="cell"?"Internet":"Receiver")+'</span>heard '+agoTxt(s.age)+(ac==="old"?' · old signal, ship may have moved':'')+'</div>'+
+   (function(){var st=navOf(s),de=s.dest?esc(s.dest):'';return (st||de)?'<div class="nstat">'+(st?'<b>'+st+'</b>':'')+(st&&de?'<i>·</i>':'')+(de?'<span>To '+de+'</span>':'')+'</div>':''})()+'<div class="srcl'+(ac==="old"?" old":"")+'"><span class="chip'+(s.src==="cell"?" cell":"")+'">'+(s.src==="cell"?"Internet":"Receiver")+'</span>heard '+agoTxt(s.age)+(ac==="old"?' · old signal, ship may have moved':'')+'</div>'+
    '<div class="g2"><div class="bigv"><span>Time to target</span><b>'+(me.sog>5?hms(nm/me.sog):"–")+'</b></div>'+
    '<div class="bigv"><span>Distance</span><b>'+d.v+'<small>'+d.u+'</small></b></div>'+
    '<div class="bigv sm"><span>Speed</span><b>'+(s.sog||0).toFixed(1)+'<small>kn</small></b></div></div>'+
    '<div class="g3"><table><tr><th></th><th>HDG</th><th>COG</th><th>BRG</th></tr>'+
    '<tr class="t"><td>TRUE</td><td>'+deg(s.hdg)+'</td><td>'+(moving?deg(s.cog):"–")+'</td><td>'+deg(brg)+'</td></tr>'+
    '<tr class="m"><td>MAG</td><td>'+deg(s.hdg-vs)+'</td><td>'+(moving?deg(s.cog-vs):"–")+'</td><td>'+deg(brg-v)+'</td></tr></table></div></div>'}
+var NAV={0:"Under way, engine",1:"At anchor",2:"Not under command",3:"Restricted manoeuvring",4:"Constrained by draught",5:"Moored",6:"Aground",7:"Fishing",8:"Under way, sailing",11:"Towing astern",12:"Pushing ahead",14:"AIS-SART"};
+function navOf(s){var n=s.nav;if(n==null&&!s.live){n=s.type==="fishing"&&s.sog>=0.5?7:(s.sog>=0.5?0:(s.type==="pleasure"?5:1))}return NAV[n]||null}
 function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function toggleFollow(){S.follow=S.follow===S.sel?null:S.sel;if(S.follow){S.followMe=false;$("#locfab").classList.remove("on")}drawCard();drawMap();
   toast(S.follow?"Following "+nameOf(byId(S.follow)):"Stopped following")}
@@ -1464,7 +1468,7 @@ function pollCell(){if(!S.cellLive||cellBusy)return;cellBusy=true;cellLast=Date.
     arr.forEach(function(o){var q=o.q,id=q.mmsi;if(byId(id)&&!byId(id).live)return;seenIds[id]=1;var s=byId(id);
       var isNew=!s;if(isNew)s={id:id,live:true,dAge:1e9};
       var cog=(q.cog==null||q.cog>=360)?null:q.cog,sog=(q.sog==null||q.sog>=102)?0:q.sog;
-      s.name=q.name||null;s.type=aisType(q.type);s.len=q.length||0;s.dest=(q.destination||"").trim();s.seen=o.t;s.cAge=(now-o.t)/1000;
+      s.name=q.name||null;s.type=aisType(q.type);s.len=q.length||0;s.dest=(q.destination||"").trim();s.nav=(q.nav_status==null?null:q.nav_status);s.seen=o.t;s.cAge=(now-o.t)/1000;
       s.cRep={pos:[o.c[1],o.c[0]],cog:cog,sog:sog,hdg:(q.heading!=null&&q.heading<360)?q.heading:(cog==null?0:cog)};showSrc(s);if(isNew){SHIPS.push(s);addMarker(s)}});
     removeLive(function(s){return!seenIds[s.id]});cell={ok:true,at:now,n:arr.length,err:""};
   }).catch(function(e){cell.ok=false;cell.err=String(e.message||e).slice(0,40)}).then(function(){cellBusy=false;if($(".view[data-v=settings]").classList.contains("on"))drawSettings()})}

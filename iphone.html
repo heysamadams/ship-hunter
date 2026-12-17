@@ -980,6 +980,58 @@ html,body{overscroll-behavior:none;-webkit-text-size-adjust:100%}
 .plbl{position:absolute;transform:translate(6px,-50%);font:800 13px var(--font);color:#fff;background:#FF6B1A;padding:1px 6px;border-radius:7px;white-space:nowrap;pointer-events:none}
 .ipad.dark .rlbl{background:rgba(20,24,30,.85);color:#E9ECEF}
 .nstat{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;font-size:17px;line-height:1.25;color:var(--muted);margin:2px 2px 4px}.nstat b{color:var(--ink);font-weight:700}.nstat i{font-style:normal;opacity:.6}
+
+/* compact ship panel */
+.sp .g1{gap:10px}
+.sp .g1 .badge{width:34px;height:34px}
+.sp .g1 h3{font-size:24px}
+.sp .fol{padding:6px 12px;font-size:13px}
+.sp .x{width:32px;height:32px}
+.sp .meta{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;margin:5px 0 0;font:600 15px var(--font);color:var(--muted);line-height:1.3}
+.sp .meta b{color:var(--ink);font-weight:700}
+.sp .meta .dot{opacity:.5}
+.sp .meta .src{display:inline-flex;align-items:center;gap:5px;font-size:13px;margin-left:auto}
+.sp .meta .src .chip{font-size:9.5px;padding:2px 6px}
+.sp .meta.old .src{color:#D9480F;font-weight:700}
+.sp .g2{gap:0!important;margin-top:8px!important;border-top:1px solid rgba(18,28,40,.1);border-bottom:1px solid rgba(18,28,40,.1)}
+.sp .g2 .bigv{background:none!important;border:0!important;border-radius:0!important;padding:6px 10px 6px!important}
+.sp .g2 .bigv:first-child{padding-left:2px!important}
+.sp .g2 .bigv+.bigv{border-left:1px solid rgba(18,28,40,.1)!important}
+.sp .g2 .bigv span{font-size:11px}
+.sp .g2 .bigv.sm b{margin-top:8px}
+.sp .g3 table{margin:4px 0 0!important;border-spacing:0 2px}
+.sp .g3 th{padding-bottom:0}
+.sp .g3 td{padding-top:3px;padding-bottom:3px}
+.ipad.dark .sp .g2,.ipad.dark .sp .g2 .bigv+.bigv{border-color:rgba(255,255,255,.12)!important}
+.ipad:not(.bsheet) .sp .g2{border-bottom:0}
+.ipad:not(.bsheet) .sp .g2 .bigv{padding-left:2px!important;border-left:0!important}
+.ipad:not(.bsheet) .sp .g2 .bigv+.bigv{border-top:1px solid rgba(18,28,40,.1)!important}
+.ipad:not(.bsheet) .sp .meta .src{margin-left:0}
+
+/* TalonTrac-style card */
+.ipad:not(.dark) .mcard{background:#fff!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:0 6px 24px rgba(0,0,0,.18)!important}
+.sp .g1{display:grid!important;grid-template-columns:40px minmax(0,1fr) auto auto;align-items:start;gap:4px 10px}
+.sp .g1 .badge{width:40px;height:40px;margin-top:2px}
+.sp .nm{min-width:0}
+.sp .nm h3{margin:0;font-size:24px;line-height:1.12;font-weight:800;letter-spacing:-.01em;overflow-wrap:break-word}
+.sp .meta{margin:3px 0 0;font-size:15px}
+.sp .meta .src{margin-left:0;width:100%;font-size:12.5px;margin-top:2px}
+.sp .fol{background:#F5A400!important;border:0!important;color:#121820!important;font:800 13.5px var(--font)!important;padding:8px 14px!important;border-radius:16px!important;margin-top:2px}
+.sp .fol.on{background:#121820!important;color:#fff!important}
+.sp .x{width:32px!important;height:32px!important;border:0;background:#F6F5F2;border-radius:50%;color:#4E535A;margin-top:3px}
+.sp .x svg{width:13px;height:13px}
+.sp .g2{gap:8px!important;margin-top:12px!important;border:0!important}
+.sp .g2 .bigv{background:#F6F5F2!important;border:0!important;border-radius:12px!important;padding:8px 12px!important}
+.sp .g2 .bigv+.bigv{border:0!important}
+.sp .g2 .bigv span{font:600 12px var(--font);letter-spacing:0;text-transform:none;color:#6E737A}
+.sp .g3 table{margin:8px 0 0!important}
+.sp .g3 th{font-weight:600;letter-spacing:0;color:#6E737A}
+.sp tr.t td{background:#F6F5F2}
+.sp tr.t td:first-child{border-radius:10px 0 0 10px}.sp tr.t td:last-child{border-radius:0 10px 10px 0}
+.sp tr.m td:first-child{border-radius:10px 0 0 10px}.sp tr.m td:last-child{border-radius:0 10px 10px 0}
+.ipad.dark .sp .g2 .bigv,.ipad.dark .sp tr.t td,.ipad.dark .sp .x{background:rgba(255,255,255,.07)!important}
+.sp .g1 .nm{order:0!important;flex-basis:auto!important}.sp .g1 .nm h3{font-size:22px!important}
+.ipad:not(.bsheet) .sp .g2 .bigv+.bigv{border-top:0!important}
 </style>
 </head>
 <body>
@@ -1262,10 +1314,9 @@ function closeCard(){S.sel=null;S.follow=null;card.classList.remove("on");drawMa
 function drawCard(){var s=byId(S.sel);if(!s)return;
   var nm=nmBetween(me.pos,s.pos),d=dist(nm),moving=s.sog>=0.5,ac=ageCls(s.age),brg=bearing(me.pos,s.pos),v=magvar(me.pos),vs=magvar(s.pos);
   function deg(x){return x==null?"–":b3(x)}
-  card.innerHTML='<div class="sp"><div class="g1">'+shipBadge(s,44)+'<h3>'+esc(nameOf(s))+'</h3>'+
+  card.innerHTML='<div class="sp"><div class="g1">'+shipBadge(s,44)+'<div class="nm"><h3>'+esc(nameOf(s))+'</h3>'+(function(){var st=navOf(s),de=s.dest?esc(s.dest):'',a=[];if(st)a.push('<b>'+st+'</b>');if(de)a.push('To '+de);return '<div class="meta'+(ac==="old"?' old':'')+'">'+a.join('<span class="dot">·</span>')+'<span class="src"><span class="chip'+(s.src==="cell"?' cell':'')+'">'+(s.src==="cell"?'Internet':'Receiver')+'</span>'+agoTxt(s.age)+(ac==="old"?' · old':'')+'</span></div>'})()+'</div>'+
    '<button class="fol'+(S.follow===s.id?' on':'')+'" onclick="SH.toggleFollow()">'+(S.follow===s.id?'Following':'Follow')+'</button>'+
    '<button class="x" aria-label="Close" onclick="SH.closeCard()"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 3l8 8M11 3l-8 8"/></svg></button></div>'+
-   (function(){var st=navOf(s),de=s.dest?esc(s.dest):'';return (st||de)?'<div class="nstat">'+(st?'<b>'+st+'</b>':'')+(st&&de?'<i>·</i>':'')+(de?'<span>To '+de+'</span>':'')+'</div>':''})()+'<div class="srcl'+(ac==="old"?" old":"")+'"><span class="chip'+(s.src==="cell"?" cell":"")+'">'+(s.src==="cell"?"Internet":"Receiver")+'</span>heard '+agoTxt(s.age)+(ac==="old"?' · old signal, ship may have moved':'')+'</div>'+
    '<div class="g2"><div class="bigv"><span>Time to target</span><b>'+(me.sog>5?hms(nm/me.sog):"–")+'</b></div>'+
    '<div class="bigv"><span>Distance</span><b>'+d.v+'<small>'+d.u+'</small></b></div>'+
    '<div class="bigv sm"><span>Speed</span><b>'+(s.sog||0).toFixed(1)+'<small>kn</small></b></div></div>'+

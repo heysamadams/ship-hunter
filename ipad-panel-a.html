@@ -1177,6 +1177,10 @@ html[data-panel] .ipad.bsheet.pclosed{--sh:0px}
 .pb .hero span{margin:0 0 2px!important;font:600 13px var(--font)!important;color:#6E737A!important}
 .pb .hero b{font-size:42px!important}.pb .hero small{font-size:17px!important}.pb .hero>div{padding:6px 12px 8px!important}
 .ipad.dark .pb .hero>div{background:rgba(255,255,255,.07)}
+
+.pb .hero.h4{grid-template-columns:1.1fr 1fr 1fr 1fr!important}
+.pb .hero .int{background:#0A6CFF!important}.pb .hero .int span{color:rgba(255,255,255,.85)!important}.pb .hero .int b{color:#fff}.pb .hero .int small{color:rgba(255,255,255,.8)!important}
+.pb .line .ilbl{margin-left:auto;font-style:normal;font-size:12px;letter-spacing:.06em}.pb .line .iv{margin-right:0!important}
 </style>
 </head>
 <body>
@@ -1486,7 +1490,13 @@ drawEmpty();
 
 // ---------- alternative ship panel styles for comparison (<html data-panel="a|b|c">) ----------
 var PANEL=document.documentElement.dataset.panel||"";
-function panelAlt(s,o){var X='<button class="fol'+(S.follow===s.id?' on':'')+'" onclick="SH.toggleFollow()">'+(S.follow===s.id?'Following':'Follow')+'</button><button class="x" aria-label="Close" onclick="SH.closeCard()"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 3l8 8M11 3l-8 8"/></svg></button>';
+// intercept: true course for the helicopter to meet the moving ship (no wind), and the time to get there
+function intercept(s){var la=me.pos[0]*Math.PI/180,rx=(s.pos[1]-me.pos[1])*60*Math.cos(la),ry=(s.pos[0]-me.pos[0])*60,
+  sp=s.sog>=0.5&&s.cog!=null?s.sog:0,c=(s.cog||0)*Math.PI/180,vx=sp*Math.sin(c),vy=sp*Math.cos(c),h=me.sog;if(!(h>5))return null;
+  var A=vx*vx+vy*vy-h*h,B=2*(rx*vx+ry*vy),C=rx*rx+ry*ry,tt;
+  if(Math.abs(A)<1e-9)tt=B<0?-C/B:-1;else{var D=B*B-4*A*C;if(D<0)return null;var q=Math.sqrt(D),t1=(-B-q)/(2*A),t2=(-B+q)/(2*A);tt=Math.min(t1>0?t1:1e9,t2>0?t2:1e9);if(tt>=1e9)tt=-1}
+  if(!(tt>0))return null;var px=rx+vx*tt,py=ry+vy*tt;return{crs:(Math.atan2(px,py)*180/Math.PI+360)%360,t:tt}}
+function panelAlt(s,o){var ic=intercept(s),vm=magvar(me.pos);o.it=ic?hms(ic.t):'–';o.ic=ic?b3(ic.crs):'–';o.icm=ic?b3(ic.crs-vm):'–';var X='<button class="fol'+(S.follow===s.id?' on':'')+'" onclick="SH.toggleFollow()">'+(S.follow===s.id?'Following':'Follow')+'</button><button class="x" aria-label="Close" onclick="SH.closeCard()"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 3l8 8M11 3l-8 8"/></svg></button>';
   var src='<span class="chip'+(s.src==="cell"?" cell":"")+'">'+(s.src==="cell"?"Internet":"Receiver")+'</span>'+agoTxt(s.age)+(o.old?' · old':'');
   var sub=[o.st?'<b>'+o.st+'</b>':'',o.de?'To '+o.de:''].filter(Boolean).join(' · ');
   if(PANEL==="a")return '<div class="pv pa'+(o.old?' old':'')+'"><div class="hd">'+shipBadge(s,36)+'<div class="nm"><h3>'+esc(nameOf(s))+'</h3><div class="sub">'+sub+'</div></div>'+X+'</div>'+
@@ -1496,9 +1506,9 @@ function panelAlt(s,o){var X='<button class="fol'+(S.follow===s.id?' on':'')+'" 
     '<em class="m">MAG</em><i class="m">'+o.hm+'</i><i class="m">'+o.cm+'</i><i></i></div>'+
     '<div class="foot">'+src+'<span class="brg">BRG '+o.b+'T · '+o.bm+'M</span></div></div>';
   if(PANEL==="b")return '<div class="pv pb'+(o.old?' old':'')+'"><div class="hd">'+shipBadge(s,40)+'<div class="nm"><h3>'+esc(nameOf(s))+'</h3><div class="sub">'+sub+'</div></div><span class="src">'+src+'</span>'+X+'</div>'+
-    '<div class="hero"><div><span>Time to target</span><b>'+o.ttt+'</b></div><div><span>Distance</span><b>'+o.d.v+'<small>'+o.d.u+'</small></b></div><div><span>Speed</span><b>'+o.spd+'<small>kn</small></b></div></div>'+
-    '<div class="line t"><span>T</span>HDG <b>'+o.h+'</b>COG <b>'+o.c+'</b></div>'+
-    '<div class="line m"><span>M</span>HDG <b>'+o.hm+'</b>COG <b>'+o.cm+'</b></div></div>';
+    '<div class="hero h4"><div class="int"><span>Intercept heading</span><b>'+o.icm+'<small>M</small></b></div><div><span>Time to target</span><b>'+o.it+'</b></div><div><span>Distance</span><b>'+o.d.v+'<small>'+o.d.u+'</small></b></div><div><span>Speed</span><b>'+o.spd+'<small>kn</small></b></div></div>'+
+    '<div class="line t"><span>T</span>HDG <b>'+o.h+'</b>COG <b>'+o.c+'</b><em class="ilbl">INTERCEPT</em><b class="iv">'+o.ic+'</b></div>'+
+    '<div class="line m"><span>M</span>HDG <b>'+o.hm+'</b>COG <b>'+o.cm+'</b><em class="ilbl">INTERCEPT</em><b class="iv">'+o.icm+'</b></div></div>';
   if(PANEL==="c")return '<div class="pv pc'+(o.old?' old':'')+'"><div class="hd">'+shipBadge(s,36)+'<div class="nm"><h3>'+esc(nameOf(s))+'</h3></div>'+X+'</div>'+
     '<div class="rows"><div class="r hero"><span>Time to target</span><b>'+o.ttt+'</b></div><div class="r hero"><span>Distance</span><b>'+o.d.v+' <small>'+o.d.u+'</small></b></div>'+
     '<div class="r"><span>Status</span><b class="tx">'+(o.st||'–')+'</b></div><div class="r"><span>Destination</span><b class="tx">'+(o.de||'–')+'</b></div>'+

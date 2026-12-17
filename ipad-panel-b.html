@@ -1262,6 +1262,8 @@ html[data-panel] .ipad.bsheet.pclosed{--sh:0px}
 .ltpop .lthd button{border:0;background:none;color:#0A84FF;font:700 15px var(--font);text-transform:none;letter-spacing:0;cursor:pointer}
 .ipad.dark .ltb,.ipad.dark .ltpop{background-color:#1C232C!important;color:#E9ECEF}
 .pb .hd .pos{font:600 13px var(--font);color:var(--muted);margin-top:1px;font-variant-numeric:tabular-nums}
+.rsel{font:600 17px var(--font);color:var(--ink);background:#F1F2F4 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236E737A' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 10px center/16px;border:0;border-radius:12px;height:40px;padding:0 34px 0 14px;-webkit-appearance:none;appearance:none;cursor:pointer}
+.ipad.dark .rsel{background-color:rgba(255,255,255,.08);color:#E9ECEF}
 </style>
 </head>
 <body>
@@ -1695,7 +1697,7 @@ function drawSettings(){
    '<div class="row">Keep Screen On<span>'+(wakeState())+'</span></div></div>'+
    '<p class="hint">Join the AIS-Mini Wi-Fi in the iPad\'s Settings first. The app connects to the Ship Hunter by itself.</p>'+
    '<div class="glabel">Helicopter</div><div class="group">'+
-   '<div class="row ptrrow">Track Up (locate button)<span class="seg">'+[["fwd","Forward"],["ctr","Centred"]].map(function(o){return '<button class="'+(S.tu===o[0]?"on":"")+'" onclick="SH.setTu(\''+o[0]+'\')">'+o[1]+'</button>'}).join("")+'</span></div>'+'<button class="row'+(S.ptron?" on":"")+'" onclick="SH.togglePtr()">Track Vector<span class="sw'+(S.ptron?" on":"")+'"></span></button>'+'<div class="row ptrrow">Track Vector Length (nm)<span class="seg">'+[1,2,5,10,25,50].map(function(n){return '<button class="'+(S.ptr===n?"on":"")+'" onclick="SH.setPtr('+n+')">'+(n?n:'Off')+'</button>'}).join("")+'</span></div>'+
+   '<div class="row">Track Up (locate button)<select class="rsel" onchange="SH.setTu(this.value)">'+[["fwd","Forward"],["ctr","Centred"]].map(function(o){return '<option value="'+o[0]+'"'+(S.tu===o[0]?" selected":"")+'>'+o[1]+'</option>'}).join("")+'</select></div>'+'<button class="row'+(S.ptron?" on":"")+'" onclick="SH.togglePtr()">Track Vector<span class="sw'+(S.ptron?" on":"")+'"></span></button>'+'<div class="row">Track Vector Length<select class="rsel" onchange="SH.setPtr(+this.value)">'+[1,2,5,10,25,50].map(function(n){return '<option value="'+n+'"'+(S.ptr===n?" selected":"")+'>'+n+' nm</option>'}).join("")+'</select></div>'+
    '<button class="row'+(S.rings?" on":"")+'" onclick="SH.toggleRings()">Distance Rings (size follows zoom)<span class="sw'+(S.rings?" on":"")+'"></span></button>'+
    '<button class="row'+(S.clf?" on":"")+'" onclick="SH.toggleCLF()">Course Line (button on the map)<span class="sw'+(S.clf?" on":"")+'"></span></button>'+'</div>'+
    '<div class="glabel">Map</div><div class="group">'+

@@ -1484,7 +1484,7 @@ var meMarker=L.marker([0,0],{icon:L.divIcon({className:"",iconSize:[0,0],html:""
 var meVec=L.polyline([],{color:"#0A6CFF",weight:3.5,lineCap:"round",interactive:false}).addTo(vectors);
 // range rings (sets change with zoom) and track pointer (2, 5 or 10 nm ahead), both set in Settings
 function lsg(k,d){try{var v=localStorage.getItem(k);return v==null?d:v}catch(e){return d}}function lss(k,v){try{localStorage.setItem(k,v)}catch(e){}}
-S.rings=lsg("sh_rings","on")!=="off";S.cline=lsg("sh_cline","on")!=="off";S.ptr=+lsg("sh_ptr","5");S.tu=lsg("sh_tu","fwd");
+S.rings=lsg("sh_rings","on")!=="off";S.cline=lsg("sh_cline","on")!=="off";S.clf=lsg("sh_clf","on")!=="off";S.ptr=+lsg("sh_ptr","5");S.tu=lsg("sh_tu","fwd");
 var RINGS=[5,10,25],ringLayer=L.layerGroup().addTo(map),ringC=[],ringL=[],ptrLbl=L.marker([0,0],{interactive:false,keyboard:false,icon:L.divIcon({className:"",iconSize:[0,0],html:""})});
 var ringO=[],ringA=[0,1,2].map(function(){return L.marker([0,0],{interactive:false,keyboard:false,icon:L.divIcon({className:"",iconSize:[0,0],html:""})}).addTo(ringLayer)}),ringAk=null;RINGS.forEach(function(n){ringO.push(L.circle([0,0],{radius:n*1852,color:"#000",weight:3.6,opacity:.85,fill:false,interactive:false}).addTo(ringLayer));ringC.push(L.circle([0,0],{radius:n*1852,color:"#fff",weight:2,opacity:1,fill:false,interactive:false}).addTo(ringLayer));
   ringL.push(L.marker([0,0],{interactive:false,keyboard:false,icon:L.divIcon({className:"",iconSize:[0,0],html:'<span class="rlbl">'+n+' nm</span>'})}).addTo(ringLayer))});
@@ -1502,8 +1502,8 @@ function ringSet(){var box=document.querySelector(".map"),c=map.getCenter(),npp=
   var pick=RING_SETS[0];RING_SETS.forEach(function(s){if(s[2]<=r)pick=s});return pick.slice()}
 map.on("zoomend",function(){if(S.rings)drawRings()});
 function ahead(p,cog,nm){var r=Math.PI/180,d=nm/60;return[p[0]+d*Math.cos(cog*r),p[1]+d*Math.sin(cog*r)/Math.cos(p[0]*r)]}
-var cLine=null;function clUI(){var b=$("#clfab");if(b)b.classList.toggle("on",!!S.cline)}setTimeout(clUI,0);
-function drawCLine(){var sh=S.cline&&S.sel&&byId(S.sel);
+var cLine=null;function clUI(){var b=$("#clfab");if(b){b.classList.toggle("on",!!S.cline);b.style.display=S.clf?"":"none"}}setTimeout(clUI,0);
+function drawCLine(){var sh=S.clf&&S.cline&&S.sel&&byId(S.sel);
   if(!sh){if(cLine){map.removeLayer(cLine.w);map.removeLayer(cLine.l);cLine=null}return}
   var pts=[me.pos,sh.pos];
   if(!cLine){cLine={w:L.polyline(pts,{color:"#fff",weight:6,opacity:.9,interactive:false}).addTo(map),l:L.polyline(pts,{color:"#E4007C",weight:3,interactive:false}).addTo(map)}}
@@ -1653,7 +1653,7 @@ function drawSettings(){
    '<button class="row'+(S.depth?" on":"")+'" onclick="SH.toggleDepth()">Depth lines<span class="sw'+(S.depth?" on":"")+'"></span></button>'+
    '<button class="row'+(S.routes?" on":"")+'" onclick="SH.toggleRoutes()">Usual ship routes<span class="sw'+(S.routes?" on":"")+'"></span></button>'+
    '<button class="row'+(S.stations?" on":"")+'" onclick="SH.toggleStations()">Pilot boarding stations<span class="sw'+(S.stations?" on":"")+'"></span></button>'+
-   '<button class="row'+(S.cline?" on":"")+'" onclick="SH.toggleCLine()">Course line to selected ship<span class="sw'+(S.cline?" on":"")+'"></span></button>'+
+   '<button class="row'+(S.clf?" on":"")+'" onclick="SH.toggleCLF()">Course line (button on the map)<span class="sw'+(S.clf?" on":"")+'"></span></button>'+
    '<button class="row'+(S.rings?" on":"")+'" onclick="SH.toggleRings()">Range rings (size follows zoom)<span class="sw'+(S.rings?" on":"")+'"></span></button>'+
    '<div class="row ptrrow">Track up (locate button)<span class="seg">'+[["fwd","Forward"],["ctr","Centred"]].map(function(o){return '<button class="'+(S.tu===o[0]?"on":"")+'" onclick="SH.setTu(\''+o[0]+'\')">'+o[1]+'</button>'}).join("")+'</span></div>'+'<div class="row ptrrow">Track vector (nm)<span class="seg">'+[0,1,2,5,10,25,50].map(function(n){return '<button class="'+(S.ptr===n?"on":"")+'" onclick="SH.setPtr('+n+')">'+(n?n:'Off')+'</button>'}).join("")+'</span></div>'+
    '<button class="row act" onclick="SH.saveArea()">Save the area on screen for offline use</button></div></div>'+
@@ -1777,7 +1777,7 @@ setInterval(pollCell,30000);
 tick(0);setInterval(function(){tick(1)},1000);pollCell();
 fit();setTimeout(fit,60);
 
-window.SH={setTu:setTu,toggleCLine:function(){S.cline=!S.cline;lss("sh_cline",S.cline?"on":"off");drawCLine();drawSettings();clUI()},toggleRings:function(){S.rings=!S.rings;lss("sh_rings",S.rings?"on":"off");drawRings();drawSettings()},setPtr:function(n){S.ptr=n;lss("sh_ptr",String(n));drawRings();drawSettings()},allTypes:function(){if(Object.keys(S.hide).length)S.hide={};else Object.keys(TYPES).forEach(function(k){S.hide[k]=1});try{localStorage.setItem("sh_hide",JSON.stringify(S.hide))}catch(e){}var c=byId(S.sel);if(c&&S.hide[c.type])closeCard();drawMap();drawList();drawSettings()},toggleType:function(k){if(S.hide[k])delete S.hide[k];else S.hide[k]=1;try{localStorage.setItem("sh_hide",JSON.stringify(S.hide))}catch(e){}var c=byId(S.sel);if(c&&S.hide[c.type])closeCard();drawMap();drawList();drawSettings()},togglePanel:function(){togglePanel()},toggleCell:function(){toggleCell()},cellStatus:function(){return cellStatus()},ships:function(){return SHIPS},closeCard:closeCard,toggleFollow:toggleFollow,openShip:openShip,setUnits:setUnits,toggleLabels:toggleLabels,toggleLanes:toggleLanes,toggleDepth:toggleDepth,toggleStations:toggleStations,toggleRoutes:toggleRoutes,saveArea:saveArea,setStyle:setStyle,toast:toast};
+window.SH={setTu:setTu,toggleCLF:function(){S.clf=!S.clf;lss("sh_clf",S.clf?"on":"off");drawCLine();drawSettings();clUI()},toggleCLine:function(){S.cline=!S.cline;lss("sh_cline",S.cline?"on":"off");drawCLine();drawSettings();clUI()},toggleRings:function(){S.rings=!S.rings;lss("sh_rings",S.rings?"on":"off");drawRings();drawSettings()},setPtr:function(n){S.ptr=n;lss("sh_ptr",String(n));drawRings();drawSettings()},allTypes:function(){if(Object.keys(S.hide).length)S.hide={};else Object.keys(TYPES).forEach(function(k){S.hide[k]=1});try{localStorage.setItem("sh_hide",JSON.stringify(S.hide))}catch(e){}var c=byId(S.sel);if(c&&S.hide[c.type])closeCard();drawMap();drawList();drawSettings()},toggleType:function(k){if(S.hide[k])delete S.hide[k];else S.hide[k]=1;try{localStorage.setItem("sh_hide",JSON.stringify(S.hide))}catch(e){}var c=byId(S.sel);if(c&&S.hide[c.type])closeCard();drawMap();drawList();drawSettings()},togglePanel:function(){togglePanel()},toggleCell:function(){toggleCell()},cellStatus:function(){return cellStatus()},ships:function(){return SHIPS},closeCard:closeCard,toggleFollow:toggleFollow,openShip:openShip,setUnits:setUnits,toggleLabels:toggleLabels,toggleLanes:toggleLanes,toggleDepth:toggleDepth,toggleStations:toggleStations,toggleRoutes:toggleRoutes,saveArea:saveArea,setStyle:setStyle,toast:toast};
 SH.map=map;
 window.fitAll=fitAll;window.toggleStyleMenu=toggleStyleMenu;window.toggleFollowMe=toggleFollowMe;window.tab=tab;window.toggleOrient=toggleOrient;
 })();

@@ -1314,7 +1314,7 @@ body:has(.ipad.dark) .meas .lf{stroke:#E9ECEF}
     <section class="view on" data-v="map">
       <div class="map">
         <div class="leaf" id="leaf"></div><div class="attr2" id="attr2"></div>
-        <div class="tl"><div class="pillbar" role="button" tabindex="0" aria-label="Show ship list" onclick="tab('ships')"><div><span><i></i><em id="livetxt" style="font-style:normal">Live · 10 ships</em></span></div></div></div>
+        <div class="tl"><div class="pillbar" role="button" tabindex="0" aria-label="Show ship list" onclick="tab('ships')"><div><span><i></i><em id="livetxt" style="font-style:normal">Live · 10 Ships</em></span></div></div></div>
         <div class="ownbar strip glass" id="ownbar"><div id="ownvals"></div><button class="hbtn" id="locfab" aria-label="Centre on the helicopter" onclick="toggleFollowMe()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="6.5"/><path d="M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4"/></svg></button></div>
         <div class="zoombtns"><button class="fab" id="setfab" aria-label="Settings" onclick="tab('settings')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button><button class="fab" id="stylefab" aria-label="Choose map type" onclick="toggleStyleMenu(event)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 12.5l9 5 9-5"/><path d="M3 16.5l9 5 9-5" opacity=".6"/></svg></button><button class="fab" id="clfab" aria-label="Course line on or off" onclick="SH.toggleCLine()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7.6 16.4L16.4 7.6"/><circle cx="5.5" cy="18.5" r="2.6"/><circle cx="18.5" cy="5.5" r="2.6"/></svg></button><button class="fab" aria-label="Zoom in" onclick="SH.map.zoomIn()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button><button class="fab" aria-label="Zoom out" onclick="SH.map.zoomOut()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12h14"/></svg></button></div>
         <div class="mapbtns">
@@ -1328,13 +1328,13 @@ body:has(.ipad.dark) .meas .lf{stroke:#E9ECEF}
     </section>
 
     <section class="view" data-v="ships">
-      <div class="scroll"><div class="title ltitle"><button class="mapback" onclick="tab('map')" aria-label="Back to map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M9 4L3 6.5v13.5l6-2.5 6 2.5 6-2.5V4l-6 2.5z"/><path d="M9 4v13.5M15 6.5V20"/></svg></button><div class="lt"><h1>Ships</h1><p id="shipsub"></p></div><div class="lcount" id="lcount"></div></div>
-      <div class="lbar"><input id="lq" type="search" placeholder="Search ships" autocomplete="off" oninput="SH.drawList()"><select id="lsort" onchange="SH.drawList()"><option value="d">Distance</option><option value="a">Alphabetical</option></select><div class="ltw"><button class="ltb" id="ltypeb" onclick="SH.ltPop(event)">All vessel types</button><div class="ltpop group" id="ltpop"></div></div></div>
+      <div class="scroll"><div class="title ltitle"><button class="mapback" onclick="tab('map')" aria-label="Back to Map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M9 4L3 6.5v13.5l6-2.5 6 2.5 6-2.5V4l-6 2.5z"/><path d="M9 4v13.5M15 6.5V20"/></svg></button><div class="lt"><h1>Ships</h1><p id="shipsub"></p></div><div class="lcount" id="lcount"></div></div>
+      <div class="lbar"><input id="lq" type="search" placeholder="Search Ships" autocomplete="off" oninput="SH.drawList()"><select id="lsort" onchange="SH.drawList()"><option value="d">Distance</option><option value="a">Alphabetical</option></select><div class="ltw"><button class="ltb" id="ltypeb" onclick="SH.ltPop(event)">All Vessel Types</button><div class="ltpop group" id="ltpop"></div></div></div>
       <div class="grid" id="shiplist"></div></div>
     </section>
 
     <section class="view" data-v="settings">
-      <div class="scroll"><div class="title ltitle"><button class="mapback" onclick="tab('map')" aria-label="Back to map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M9 4L3 6.5v13.5l6-2.5 6 2.5 6-2.5V4l-6 2.5z"/><path d="M9 4v13.5M15 6.5V20"/></svg></button><div class="lt"><h1>Settings</h1></div></div>
+      <div class="scroll"><div class="title ltitle"><button class="mapback" onclick="tab('map')" aria-label="Back to Map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M9 4L3 6.5v13.5l6-2.5 6 2.5 6-2.5V4l-6 2.5z"/><path d="M9 4v13.5M15 6.5V20"/></svg></button><div class="lt"><h1>Settings</h1></div></div>
       <div class="cols" id="settings"></div></div>
     </section>
 
@@ -1382,10 +1382,10 @@ var TYPES={roro:{c:"#1E7F8C",t:"Ro-Ro"},cargo:{c:"#3E9E43",t:"Dry Cargo"},contai
 var SHIPS=[
  {id:316001001,name:"Seabus One",type:"passenger",len:34,dest:"Lonsdale Quay",kn:9,route:[[49.2869,-123.1115],[49.3096,-123.0830]]},
  {id:316001002,name:"Queen of Coast",type:"passenger",len:139,dest:"Nanaimo",kn:19,route:[[49.374,-123.273],[49.330,-123.330],[49.240,-123.680]]},
- {id:316001003,name:"Ocean Trader",type:"cargo",len:229,dest:"Vancouver anchorage",kn:0,route:[[49.278,-123.255]]},
- {id:316001009,name:"Pacific Pearl",type:"cargo",len:190,dest:"Vancouver anchorage",kn:0,route:[[49.268,-123.215]]},
+ {id:316001003,name:"Ocean Trader",type:"cargo",len:229,dest:"Vancouver Anchorage",kn:0,route:[[49.278,-123.255]]},
+ {id:316001009,name:"Pacific Pearl",type:"cargo",len:190,dest:"Vancouver Anchorage",kn:0,route:[[49.268,-123.215]]},
  {id:316001010,name:"Northern Spirit",type:"roro",len:300,dest:"Vancouver",kn:12,loop:true,leg0:2,route:[[48.9055,-123.0729],[48.9546,-123.1584],[48.9981,-123.2354],[49.0699,-123.3468],[49.1487,-123.3368],[49.2447,-123.3091],[49.275,-123.300],[49.270,-123.345],[49.2447,-123.3531],[49.1487,-123.3808],[49.0473,-123.3804],[48.9755,-123.2690],[48.9320,-123.1920],[48.8829,-123.1065],[48.9055,-123.0729]]},
- {id:316001004,name:"Pacific Tanker",type:"tanker",len:183,dest:"Burnaby terminal",kn:8,route:[[49.318,-123.180],[49.314,-123.140],[49.296,-123.105],[49.293,-123.030]]},
+ {id:316001004,name:"Pacific Tanker",type:"tanker",len:183,dest:"Burnaby Terminal",kn:8,route:[[49.318,-123.180],[49.314,-123.140],[49.296,-123.105],[49.293,-123.030]]},
  {id:316001005,name:"Harbour Tug",type:"tug",len:24,dest:"Vancouver",kn:7,route:[[49.288,-123.105],[49.295,-123.070],[49.290,-123.040]]},
  {id:316001006,name:"Salt Spray",type:"pleasure",len:11,dest:"",kn:5,route:[[49.285,-123.170],[49.295,-123.210],[49.275,-123.230],[49.270,-123.180]]},
  {id:316001007,name:"Riptide",type:"pleasure",len:9,dest:"",kn:6,route:[[49.273,-123.132],[49.276,-123.150],[49.283,-123.160]]},
@@ -1435,7 +1435,7 @@ function b3(x){return String(((Math.round(x)%360)+360)%360).padStart(3,"0")+"°"
 // approximate magnetic variation (east) for the BC coast; the real app would use the World Magnetic Model
 function magvar(p){return 15.5+(p[0]-49.3)*0.4+(-123.1-p[1])*0.15}
 function m3(t,p){return b3(t-magvar(p))+"<sup>M</sup>"}function t3(t){return b3(t)+"<sup>T</sup>"}
-function agoTxt(a){return a<60?Math.round(a)+" s ago":Math.floor(a/60)+" min ago"}function ageCls(a){return a>=180?"old":a>=60?"warn":""}
+function agoTxt(a){return a<60?Math.round(a)+" s Ago":Math.floor(a/60)+" min Ago"}function ageCls(a){return a>=180?"old":a>=60?"warn":""}
 function hm(h){if(!isFinite(h))return"–";var m=Math.round(h*60);return Math.floor(m/60)+":"+String(m%60).padStart(2,"0")}
 function hms(h){if(!isFinite(h))return"–";if(S.timeu==="hms"){var t=Math.round(h*3600);return Math.floor(t/3600)+":"+String(Math.floor(t/60)%60).padStart(2,"0")+":"+String(t%60).padStart(2,"0")}if(S.timeu==="hm"){var mm=Math.round(h*60);return Math.floor(mm/60)+":"+String(mm%60).padStart(2,"0")}var m=Math.round(h*60);return m<60?m+" min":Math.floor(m/60)+" h "+(m%60)+" min"}
 function nameOf(s){return s.name||("MMSI "+s.id)}
@@ -1518,12 +1518,12 @@ ROUTES.forEach(function(r){
   routeLayer.addLayer(L.polyline(r.pts,{renderer:rren,color:RCOL[r.w],weight:1.5+r.w,opacity:.85,lineCap:"round",lineJoin:"round",interactive:false}))});
 routeLayer.addTo(map);
 var STATIONS=[
- {name:"Sand Heads pilot station",kind:"pilot",pos:[49.1030,-123.3107]},
- {name:"Brotchie Ledge pilot station",kind:"pilot",pos:[48.3750,-123.3917]},
+ {name:"Sand Heads Pilot Station",kind:"pilot",pos:[49.1030,-123.3107]},
+ {name:"Brotchie Ledge Pilot Station",kind:"pilot",pos:[48.3750,-123.3917]},
  {name:"Cape Beale pilot station (helicopter)",kind:"heli",pos:[48.7867,-125.2133]},
- {name:"Pine Island pilot station",kind:"pilot",pos:[50.9667,-127.7667]},
- {name:"Triple Island pilot station",kind:"pilot",pos:[54.3167,-130.8850]},
- {name:"Prince Rupert heli boarding",kind:"heli",pos:[54.3167,-131.0417]}
+ {name:"Pine Island Pilot Station",kind:"pilot",pos:[50.9667,-127.7667]},
+ {name:"Triple Island Pilot Station",kind:"pilot",pos:[54.3167,-130.8850]},
+ {name:"Prince Rupert Heli Boarding",kind:"heli",pos:[54.3167,-131.0417]}
 ];
 var stationLayer=L.layerGroup();
 STATIONS.forEach(function(st){
@@ -1604,7 +1604,7 @@ function select(id,fly){S.sel=id;if(S.follow&&S.follow!==id)S.follow=null;
   var s=byId(id);if(fly&&s){var zz=Math.max(map.getZoom(),13);setTimeout(function(){map.flyTo(aim(s.pos,zz),zz,{duration:.8})},0)}
   drawMap();drawCard();card.classList.add("on");if(BOTTOM)ipad.classList.remove("pclosed")}
 function closeCard(){S.sel=null;S.follow=null;drawEmpty();if(BOTTOM)ipad.classList.add("pclosed");drawMap()}
-function drawEmpty(){card.innerHTML='<div class="pempty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4"/></svg><b>No ship selected</b>Tap a ship on the map, or pick one on the Ships tab.</div>'}
+function drawEmpty(){card.innerHTML='<div class="pempty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4"/></svg><b>No Ship Selected</b>Tap a ship on the map, or pick one on the Ships tab.</div>'}
 function togglePanel(open){var c=open==null?!ipad.classList.contains("pclosed"):!open;ipad.classList.toggle("pclosed",c);lsSet2("sh_panel",c?"closed":"open");setTimeout(function(){map.invalidateSize()},300)}
 function lsSet2(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 // swipe the panel left to hide it, or the tab right to bring it back
@@ -1659,11 +1659,11 @@ function drawCard(){var s=byId(S.sel);if(!s)return;
    '<div class="g3"><table><tr><th></th><th>HDG</th><th>COG</th><th>BRG</th></tr>'+
    '<tr class="t"><td>TRUE</td><td>'+deg(s.hdg)+'</td><td>'+(moving?deg(s.cog):"–")+'</td><td>'+deg(brg)+'</td></tr>'+
    '<tr class="m"><td>MAG</td><td>'+deg(s.hdg-vs)+'</td><td>'+(moving?deg(s.cog-vs):"–")+'</td><td>'+deg(brg-v)+'</td></tr></table></div></div>'}
-var NAV={0:"Under way, engine",1:"At anchor",2:"Not under command",3:"Restricted manoeuvring",4:"Constrained by draught",5:"Moored",6:"Aground",7:"Fishing",8:"Under way, sailing",11:"Towing astern",12:"Pushing ahead",14:"AIS-SART"};
+var NAV={0:"Under Way, Engine",1:"At Anchor",2:"Not Under Command",3:"Restricted Manoeuvring",4:"Constrained by Draught",5:"Moored",6:"Aground",7:"Fishing",8:"Under Way, Sailing",11:"Towing Astern",12:"Pushing Ahead",14:"AIS-SART"};
 function navOf(s){var n=s.nav;if(n==null&&!s.live){n=s.type==="fishing"&&s.sog>=0.5?7:(s.sog>=0.5?0:(s.type==="pleasure"?5:1))}return NAV[n]||null}
 function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function toggleFollow(){S.follow=S.follow===S.sel?null:S.sel;if(S.follow){S.followMe=false;$("#locfab").classList.remove("on")}drawCard();drawMap();
-  toast(S.follow?"Following "+nameOf(byId(S.follow)):"Stopped following")}
+  toast(S.follow?"Following "+nameOf(byId(S.follow)):"Stopped Following")}
 // ---------- track up: the map turns so the helicopter's track points up, helicopter in the middle ----------
 var brgU=0;
 function sizeLeaf(on){var box=document.querySelector(".map"),L2=$("#leaf");if(on){var w=box.clientWidth,h=box.clientHeight,d=Math.ceil(Math.sqrt(w*w+h*h))+4;L2.style.width=L2.style.height=d+"px"}else{L2.style.width=L2.style.height=""}}
@@ -1681,7 +1681,7 @@ function trackUp(on){var box=document.querySelector(".map");var c=map.getCenter(
   var a=$("#attr2");if(a)a.innerHTML=on?(document.querySelector(".leaflet-control-attribution")||{}).innerHTML||"":""}
 window.addEventListener("resize",function(){if(S.tup){sizeLeaf(true);map.invalidateSize({pan:false});map.setView(tuCenter(),map.getZoom(),{animate:false})}});
 function orUI(){var b=$("#orfab");if(!b)return;b.classList.toggle("on",!!(S.followMe||S.tup));b.classList.toggle("north",!S.tup)}
-function toggleOrient(){S.tup=!S.tup;trackUp(S.tup);orUI();toast(S.tup?"Track up":"North up")}
+function toggleOrient(){S.tup=!S.tup;trackUp(S.tup);orUI();toast(S.tup?"Track Up":"North Up")}
 function toggleFollowMe(){S.followMe=!S.followMe;S.tup=S.followMe;trackUp(S.followMe);orUI();if(S.followMe){S.follow=null;map.setZoom(Math.max(map.getZoom(),12),{animate:false});map.setView(tuCenter(),map.getZoom(),{animate:false})}
   $("#locfab").classList.toggle("on",S.followMe);if(S.sel)drawCard();toast(S.followMe?"Track up, helicopter in the middle":"North up, map stays where you put it")}
 function fitAll(){S.follow=null;S.followMe=false;$("#locfab").classList.remove("on");
@@ -1701,21 +1701,21 @@ map.on("click",function(){$("#stylemenu").classList.remove("on")});
 // ---------- map style menu ----------
 var thumbChart="data:image/jpeg;base64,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",thumbNight=thumbChart;
 function drawStyleMenu(){$("#stylemenu").innerHTML=[["chart","Day"],["night","Night"]].map(function(x){
-  return '<button class="'+(S.style===x[0]?"on":"")+'" onclick="SH.setStyle(\''+x[0]+'\')"><span class="thumb" style="background-image:url('+thumbChart+');'+(x[0]==="night"?"filter:invert(1) hue-rotate(180deg) brightness(.85)":"")+'"></span>'+x[1]+'</button>'}).join("")}
+  return '<button class="'+(S.style===x[0]?"on":"")+'" onclick="SH.setStyle(\''+x[0]+'\');document.getElementById(\'stylemenu\').classList.remove(\'on\')"><span class="thumb" style="background-image:url('+thumbChart+');'+(x[0]==="night"?"filter:invert(1) hue-rotate(180deg) brightness(.85)":"")+'"></span>'+x[1]+'</button>'}).join("")}
 function toggleStyleMenu(e){e.stopPropagation();drawStyleMenu();var m=$("#stylemenu"),bt=$("#stylefab").getBoundingClientRect(),mp=document.querySelector(".map").getBoundingClientRect();m.style.right="auto";m.style.left=(bt.right-mp.left+12)+"px";m.style.top="auto";m.style.bottom=(mp.bottom-bt.bottom)+"px";$("#stylemenu").classList.toggle("on")}
 function setStyle(s){S.style=s;S.dark=s==="night";[dLo,dLoMid].concat(Object.keys(CELL).map(function(k){return CELL[k]})).forEach(function(g){g.eachLayer(function(l){l.setStyle({color:dcol()})})});ipad.classList.toggle("dark",S.dark);drawStyleMenu();drawSettings()}
 
 // ---------- ships tab ----------
 var LT={};function ltDraw(){var n=Object.keys(LT).length,k=Object.keys(TYPES);
-  $("#ltypeb").textContent=n?(k.length-n)+" of "+k.length+" types":"All vessel types";
-  $("#ltpop").innerHTML='<div class="row lthd">Vessel types<button onclick="SH.ltAll(event)">'+(n?'Select all':'Deselect all')+'</button></div>'+k.map(function(t){var on=!LT[t];
+  $("#ltypeb").textContent=n?(k.length-n)+" of "+k.length+" types":"All Vessel Types";
+  $("#ltpop").innerHTML='<div class="row lthd">Vessel Types<button onclick="SH.ltAll(event)">'+(n?'Select all':'Deselect all')+'</button></div>'+k.map(function(t){var on=!LT[t];
     return '<button class="row'+(on?" on":"")+'" onclick="SH.ltTog(event,\''+t+'\')"><span><span class="tdot" style="background:'+TYPES[t].c+'"></span>'+TYPES[t].t+'</span><span class="sw'+(on?" on":"")+'"></span></button>'}).join("")}
 document.addEventListener("click",function(e){var p=$("#ltpop");if(p&&p.classList.contains("on")&&!e.target.closest(".ltw"))p.classList.remove("on")});
 function drawList(){
   var q=(($("#lq")||{}).value||"").trim().toLowerCase(),srt=($("#lsort")||{}).value||"d";
   var arr=SHIPS.filter(function(s){return!S.hide[s.type]&&!LT[s.type]&&(!q||String(nameOf(s)).toLowerCase().indexOf(q)>=0||String(s.id).indexOf(q)>=0)}).map(function(s){return{s:s,nm:nmBetween(me.pos,s.pos)}})
     .sort(srt==="a"?function(a,b){return String(nameOf(a.s)).localeCompare(String(nameOf(b.s)))}:function(a,b){return a.nm-b.nm});
-  $("#shipsub").textContent=arr.length+" of "+SHIPS.length+" ships"+(srt==="a"?", A to Z":", by distance");
+  $("#shipsub").textContent=arr.length+" of "+SHIPS.length+" Ships"+(srt==="a"?", A to Z":", by distance");
   var nA=SHIPS.filter(function(s){return s.src!=="cell"}).length,nC=SHIPS.length-nA;
   $("#lcount").innerHTML='<span><span class="chip">AIS</span><b>'+nA+'</b></span><span><span class="chip cell">CELL</span><b>'+nC+'</b></span>';
   $("#shiplist").innerHTML=arr.map(function(o){var s=o.s,d=dist(o.nm),mv=s.sog>=0.5;
@@ -1769,7 +1769,7 @@ function toggleRoutes(){S.routes=!S.routes;if(S.routes)routeLayer.addTo(map);els
 function saveArea(){var b=map.getBounds(),z0=map.getZoom(),list=[];
   for(var zz=Math.max(6,z0-1);zz<=Math.min(13,z0+3);zz++){var nw=map.project(b.getNorthWest(),zz).divideBy(256).floor(),se=map.project(b.getSouthEast(),zz).divideBy(256).floor();
     for(var x=nw.x;x<=se.x;x++)for(var y=nw.y;y<=se.y;y++){var n=packOf(zz,x,y);if(list.indexOf(n)<0&&HAS.b.has(zz+"/"+x+"/"+y))list.push(n)}}
-  var left=list.length;toast("Saving "+left+" map pieces…");if(!left)return;list.forEach(function(n){withPack(n,function(){if(--left===0)toast("This area is saved on the device")})})}
+  var left=list.length;toast("Saving "+left+" Map Pieces…");if(!left)return;list.forEach(function(n){withPack(n,function(){if(--left===0)toast("This Area Is Saved on the Device")})})}
 function toggleStations(){S.stations=!S.stations;if(S.stations)stationLayer.addTo(map);else map.removeLayer(stationLayer);drawSettings()}
 function toggleLanes(){S.lanes=!S.lanes;if(S.lanes)lanes.addTo(map);else map.removeLayer(lanes);zoomClean();drawSettings()}
 function toggleLabels(){S.labels=!S.labels;ipad.classList.toggle("nolabels",!S.labels);drawSettings()}
@@ -1825,7 +1825,7 @@ function tick(dt){step(HELI,dt*SIM);SHIPS.forEach(function(s){if(s.live){s.cAge=
     if(!s.silent&&nmBetween(HELI.pos,s.sim.pos)<20&&Math.random()<(s.sim.sog?0.45:0.15)){s.dAge=0;report(s);s.dRep=s.rep;msgs++}
     if(!s.live&&!s.silent&&!(S.cellLive&&cell.ok)&&Math.random()<1/40){s.cAge=0;report(s);s.cRep=s.rep}
     showSrc(s)});
-  $("#livetxt").textContent="Live · "+SHIPS.length+" ships";
+  $("#livetxt").textContent="Live · "+SHIPS.length+" Ships";
   var mv=magvar(me.pos),mh=me.cog+3; // heading: simulated small crab angle; the real app reads it from the iPad's compass
   var now=new Date(),z=S.clkz==="zulu",hh=z?now.getUTCHours():now.getHours(),mi=z?now.getUTCMinutes():now.getMinutes(),ck=z?String(hh).padStart(2,"0")+String(mi).padStart(2,"0"):S.clkf==="12"?((hh%12)||12)+":"+String(mi).padStart(2,"0"):String(hh).padStart(2,"0")+":"+String(mi).padStart(2,"0"),ap=!z&&S.clkf==="12"?(hh<12?"AM":"PM"):"";
   $("#ownvals").innerHTML=(S.clk?'<div class="hb clk"><span>'+(z?"UTC":"LCL")+'</span><b>'+ck+(z?'<small>Z</small>':ap?'<small>'+ap+'</small>':'')+'</b></div>':'')+'<div class="hb t"><i>T</i><span>HDG</span><b>'+b3(mh)+'</b></div><div class="hb m"><i>M</i><span>HDG</span><b>'+b3(mh-mv)+'</b></div>'+
@@ -1835,7 +1835,7 @@ function tick(dt){step(HELI,dt*SIM);SHIPS.forEach(function(s){if(s.live){s.cAge=
   var mc=$("#msgcount");if(mc)mc.textContent=msgs.toLocaleString()}
 // never sleep: keep the screen on while the app is open
 var wl=null,wlErr=false;
-function wakeState(){return wl?"On":wlErr||!("wakeLock" in navigator)?"Not available here":"Tap the screen once"}
+function wakeState(){return wl?"On":wlErr||!("wakeLock" in navigator)?"Not Available Here":"Tap the Screen Once"}
 function keepAwake(){if(wl||!("wakeLock" in navigator)||document.visibilityState!=="visible")return;
   navigator.wakeLock.request("screen").then(function(l){wl=l;l.addEventListener("release",function(){wl=null});if($(".view[data-v=settings]").classList.contains("on"))drawSettings()}).catch(function(){wlErr=true})}
 document.addEventListener("visibilitychange",keepAwake);document.addEventListener("pointerdown",keepAwake);keepAwake();
@@ -1849,7 +1849,7 @@ S.cellLive=lsGet("sh_cell")!=="off";
 var cell={ok:false,at:0,n:0,err:""};
 function aisType(t){t=t||0;if(t===30)return"fishing";if([31,32,50,51,52,53,54,58].indexOf(t)>=0)return"tug";if(t===33||t===34)return"offshore";
   if(t===35||t===55)return"military";if(t===36||t===37)return"pleasure";if(t>=60&&t<70)return"passenger";if(t>=70&&t<80)return"cargo";if(t>=80&&t<90)return"tanker";return"unknown"}
-function cellStatus(){if(!S.cellLive)return"Off · sample ships only";if(cell.ok)return"Live · "+cell.n+" ships in view · updated "+agoTxt(Math.round((Date.now()-cell.at)/1000));
+function cellStatus(){if(!S.cellLive)return"Off · Sample Ships Only";if(cell.ok)return"Live · "+cell.n+" Ships in View · Updated "+agoTxt(Math.round((Date.now()-cell.at)/1000));
   return cell.err?"Can't reach the internet AIS, using sample ships":"Connecting…"}
 var cellBusy=false,cellLast=0;
 // ask for the area on screen (plus a margin and the helicopter's surroundings), within the free tier's 10x10 degree limit

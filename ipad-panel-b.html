@@ -982,7 +982,7 @@ html,body{overscroll-behavior:none;-webkit-text-size-adjust:100%}
 .ipad.dark .sp .bigv{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.08)}
 
 /* ---------- helicopter data strip across the top of the map (mirrors the ship panel: TRUE row, then MAG row) ---------- */
-#ownbar.strip{display:flex;align-items:stretch;gap:14px;left:0;right:var(--pr,0px);top:0;width:auto;transform:none;border-radius:0 0 22px 22px;
+#ownbar.strip{display:flex;align-items:stretch;gap:14px;left:0;right:var(--pr,0px);top:0;width:auto;transform:none;border-radius:0;
   padding:calc(8px + var(--sat)) calc(14px + var(--sar)) 8px calc(14px + var(--sal));border-width:0 0 1px!important;z-index:7;transition:right .28s ease}
 #ownbar.strip .sspd{display:flex;flex-direction:column;justify-content:center;min-width:0;padding-right:14px;border-right:1px solid rgba(18,28,40,.12)}
 #ownbar.strip .sspd span{font:800 11px var(--font);letter-spacing:.07em;text-transform:uppercase;color:#C2410C;white-space:nowrap}
@@ -1292,7 +1292,7 @@ body:has(.ipad.dark) .meas .lf{stroke:#E9ECEF}
 .ipad.dark #ownbar .hbtn{background:rgba(255,255,255,.07);color:#E9ECEF}.ipad.dark #ownbar .hbtn.on{color:#4DA8FF;background:rgba(77,168,255,.16)}
 .tl .pillbar{padding:10px 18px!important;min-height:0}
 .tl .pillbar span{margin:0!important;font:700 16px var(--font)!important;color:var(--ink)!important}
-</style>
+.ipad #ownbar.strip{border-radius:0!important}.ipad.dark .orfab.on{color:#E9ECEF}</style>
 </head>
 <body>
 <div class="wrap">

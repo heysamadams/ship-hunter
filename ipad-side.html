@@ -1270,9 +1270,9 @@ html[data-panel] .ipad.bsheet.pclosed{--sh:0px}
 .ac.stale .lbw .badge{opacity:.45;filter:grayscale(.7)}
 .ac.stale .lbw::after{content:"";position:absolute;inset:-3px;border-radius:50%;border:2.5px dashed #D9480F}
 .ac .lbw .agetag{position:absolute;z-index:2;left:50%;transform:translateX(-50%);bottom:-8px;width:44px;text-align:center;font:800 11px var(--font);color:#fff;background:#D9480F;border-radius:7px;padding:1px 0}
-.meas .mline{position:absolute;display:flex;align-items:center;gap:5px;white-space:nowrap;background:#fff;border-radius:8px;padding:2px 7px;box-shadow:0 2px 8px rgba(0,0,0,.25);font:800 14px var(--font);letter-spacing:-.01em;color:var(--ink);font-variant-numeric:tabular-nums;transform-origin:center}
-.meas .mline em{font-style:normal;color:#C2410C}.meas .mline small{font:700 11px var(--font);color:var(--muted);margin-left:1px}
-.meas .mline .sep{width:1px;height:12px;background:rgba(18,28,40,.18)}
+.meas .mline{position:absolute;display:flex;align-items:center;gap:4px;white-space:nowrap;background:#fff;border-radius:7px;padding:1px 6px;box-shadow:0 2px 8px rgba(0,0,0,.25);font:800 13px var(--font);letter-spacing:-.01em;color:var(--ink);font-variant-numeric:tabular-nums;transform-origin:center}
+.meas .mline em{font-style:normal;color:#C2410C}.meas .mline small{font:700 10px var(--font);color:var(--muted);margin-left:1px}
+.meas .mline .sep{width:1px;height:11px;background:rgba(18,28,40,.18)}
 body:has(.ipad.dark) .meas .mline{background:#1C232C;color:#E9ECEF;box-shadow:0 2px 10px rgba(0,0,0,.6)}
 body:has(.ipad.dark) .meas .mline em{color:#FF9A5C}
 body:has(.ipad.dark) .meas .mline small{color:#9AA4AF}
@@ -1773,7 +1773,7 @@ function drawMeasure(){if(!MS.a||!MS.b)return;var el=MS.el;if(!el){el=MS.el=docu
   var x=function(p){return'<path d="M'+(p[0]-14)+' '+p[1]+'h28M'+p[0]+' '+(p[1]-14)+'v28" /><circle cx="'+p[0]+'" cy="'+p[1]+'" r="9"/>'};
   el.innerHTML='<svg width="100%" height="100%"><g class="ln"><line x1="'+A[0]+'" y1="'+A[1]+'" x2="'+B[0]+'" y2="'+B[1]+'"/>'+x(A)+x(B)+'</g><g class="lf"><line x1="'+A[0]+'" y1="'+A[1]+'" x2="'+B[0]+'" y2="'+B[1]+'"/>'+x(A)+x(B)+'</g></svg>'+
     '<div class="mline" style="left:'+mx+'px;top:'+my+'px;transform:translate(-50%,-50%) rotate('+ang+'deg)">'+
-    '<span class="br">←&#8202;'+b3(bl)+'T <em>'+b3(bl-v)+'M</em></span><span class="sep"></span><b>'+dd.v+'<small>'+dd.u+'</small></b><span class="sep"></span><b>'+hm(d/sp)+'</b><span class="sep"></span><span class="br">'+b3(br)+'T <em>'+b3(br-v)+'M</em>&#8202;→</span></div>';
+    '<span class="br">←&#8202;'+b3(bl)+'T <em>'+b3(bl-v)+'M</em></span><span class="sep"></span><b>'+dd.v+'<small>'+dd.u+'</small></b><span class="sep"></span><b>'+hm(d/sp)+'<small>@'+spd(sp,Math.abs(sp-Math.round(sp))<.05?0:1).v+spd(0).u+'</small></b><span class="sep"></span><span class="br">'+b3(br)+'T <em>'+b3(br-v)+'M</em>&#8202;→</span></div>';
   el.style.display="block"}
 (function(){var box=document.querySelector(".map");
   function cancelHold(){clearTimeout(MS.timer);MS.timer=null;MS.p0=null}

@@ -789,7 +789,7 @@ button{font-family:var(--font);color:inherit}
 .leaf.zlow .dl{display:none}
 .ipad.dark .dl{color:#8EC3F0;text-shadow:0 0 3px #000,0 0 3px #000}
 
-.me .badge{width:54px;height:54px;background:none!important;border:0!important;box-shadow:none!important;filter:drop-shadow(0 0 1px rgba(0,0,0,.5))}
+.me .badge{width:54px;height:54px;background:none!important;border:0!important;box-shadow:none!important;filter:none}
 .me .badge svg{width:100%;height:100%;transform:rotate(var(--h,0deg))}
 .me .pulse{position:absolute;left:-27px;top:-27px;width:54px;height:54px;border-radius:50%;border:3px solid #0A6CFF;animation:ping 2s ease-out infinite}
 @keyframes ping{from{opacity:.8;transform:scale(.9)}to{opacity:0;transform:scale(1.6)}}
@@ -1368,7 +1368,7 @@ function drawMap(){
       mk.m.setZIndexOffset(S.sel===s.id?900:0)}
     mk.v.setLatLngs(ageCls(s.age)!=="old"&&s.sog&&s.cog!=null?[s.pos,ahead(s.pos,s.cog,s.sog*0.1)]:[])});
   meMarker.setLatLng(me.pos);
-  meMarker.setIcon(L.divIcon({className:"",iconSize:[0,0],html:'<div class="mk me"><span class="pulse"></span><span class="badge" style="position:absolute;left:-27px;top:-27px;--h:'+me.cog+'deg">'+AS365_SVG+'</span></div>'}));
+  meMarker.setIcon(L.divIcon({className:"",iconSize:[0,0],html:'<div class="mk me"><span class="badge" style="position:absolute;left:-27px;top:-27px;--h:'+me.cog+'deg">'+AS365_SVG+'</span></div>'}));
   drawRings();
   if(S.follow){var f=byId(S.follow);if(f)map.panTo(aim(f.pos),{animate:true,duration:.8})}
   else if(S.followMe)map.panTo(me.pos,{animate:true,duration:.8});

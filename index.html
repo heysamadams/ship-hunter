@@ -753,8 +753,8 @@ button{font-family:var(--font);color:inherit}
 .ownbar b small{font-size:14px;font-weight:700;color:var(--muted);margin-left:2px}
 .ownbar .var{font:600 11px var(--font);color:var(--muted);align-self:flex-end;margin-bottom:2px}
 .chips{display:flex;gap:6px;margin-top:5px;flex-wrap:wrap}
-.chip{font:800 11px var(--font);letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:8px;color:#fff;background:#2E9E5B}
-.chip.cell{background:#3B6FD8}
+.chip{font:800 11px var(--font);letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:8px;color:#fff;background:#0A7CFF}
+.chip.cell{background:#2FA84F}
 .chip.age{background:rgba(18,28,40,.08);color:var(--muted)}
 .chip.age.warn{background:#F59E0B;color:#1B1300}
 .chip.age.old{background:#D9480F;color:#fff}
@@ -768,8 +768,8 @@ button{font-family:var(--font);color:inherit}
 .mk.stale .badge{opacity:.45;filter:grayscale(.7)}
 .mk.stale .hit::after{content:"";position:absolute;width:52px;height:52px;border-radius:50%;border:2.5px dashed #D9480F}
 .mk .agetag{position:absolute;left:-22px;top:22px;width:44px;text-align:center;font:800 11px var(--font);color:#fff;background:#D9480F;border-radius:7px;padding:1px 0;pointer-events:none}
-.mk .src{position:absolute;left:12px;top:-22px;width:12px;height:12px;border-radius:50%;border:2px solid #fff;background:#2E9E5B;pointer-events:none}
-.mk .src.cell{background:#3B6FD8}
+.mk .src{position:absolute;left:12px;top:-22px;width:12px;height:12px;border-radius:50%;border:2px solid #fff;background:#0A7CFF;pointer-events:none}
+.mk .src.cell{background:#2FA84F}
 .ac .st .chip{margin-left:4px;padding:2px 6px;font-size:10px}
 .ac .rt .old{color:#D9480F}
 .leaf.zfar .mk .lbl,.leaf.zfar .stn .lbl{display:none}
@@ -921,6 +921,37 @@ html,body{overscroll-behavior:none;-webkit-text-size-adjust:100%}
 .ipad .ownbar{top:calc(88px + var(--sat));left:calc(20px + var(--sal));transform:none}
 .ipad .leaflet-control-attribution{margin-right:var(--pr)!important;transition:margin .28s}
 .ipad.dark .phandle{color:#E9ECEF}
+/* ---------- bottom-sheet version (ipad-bottom.html) ---------- */
+.ipad.bsheet{--sh:calc(452px + var(--sab));--pr:0px}
+.ipad.bsheet.pclosed{--sh:0px}
+.ipad.bsheet .mcard{left:var(--sal);right:var(--sar);top:auto;bottom:0;width:auto;height:var(--sh);border-radius:28px 28px 0 0;border-width:1px 0 0!important;
+  padding:20px 22px calc(14px + var(--sab));transition:transform .28s ease}
+.ipad.bsheet.pclosed .mcard{height:calc(452px + var(--sab));transform:translateY(calc(100% + 4px))}
+.ipad.bsheet .phandle{top:auto;right:auto;left:50%;bottom:calc(var(--sh) - 1px);width:110px;height:30px;margin:0 0 0 -55px;border-radius:16px 16px 0 0;transition:bottom .28s ease}
+.ipad.bsheet .phandle svg{transform:rotate(-90deg)}.ipad.bsheet.pclosed .phandle svg{transform:rotate(90deg)}
+.ipad.bsheet .tabs{top:calc(12px + var(--sat));bottom:auto;left:auto;right:calc(84px + var(--sar));width:300px;height:62px;transform:none}
+@media (min-width:1001px) and (max-width:1250px){.ipad.bsheet .tabs{left:auto;right:calc(84px + var(--sar));transform:none}}
+.ipad.bsheet .mapbtns{right:calc(12px + var(--sar))}
+.ipad.bsheet .stylemenu{right:calc(84px + var(--sar))}
+.ipad.bsheet .leaflet-control-attribution{margin-right:0!important;margin-bottom:var(--sh)!important}
+.ipad.bsheet .sp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 22px}
+.ipad.bsheet .sp .g1{grid-column:1 / -1;display:grid;grid-template-columns:48px minmax(0,1fr) minmax(0,.9fr) 40px;gap:0 14px;align-items:center}
+.ipad.bsheet .sp .g1 .hd{display:contents}
+.ipad.bsheet .sp .g1 .hd .badge{grid-column:1;grid-row:1 / 3;width:48px;height:48px}
+.ipad.bsheet .sp .g1 .x{grid-column:4;grid-row:1 / 3}
+.ipad.bsheet .sp .g1 h3{grid-column:2;grid-row:1;margin:0}
+.ipad.bsheet .sp .g1 .sub{grid-column:2;grid-row:2}
+.ipad.bsheet .sp .g1 .srcrow{grid-column:3;grid-row:1 / 3;margin:0}
+.ipad.bsheet .sp .g1 .oldbar{grid-column:1 / -1}
+.ipad.bsheet .sp .g2{display:grid;gap:10px;align-content:start}
+.ipad.bsheet .sp .bigv{margin:14px 0 0}.ipad.bsheet .sp .bigv+.bigv{margin-top:0}
+.ipad.bsheet .sp .bigv b{font-size:54px}
+.ipad.bsheet .sp .g3 table{margin-top:14px}
+.ipad.bsheet .sp td{font-size:26px}
+.ipad.bsheet .sp .g4{grid-column:2}
+.ipad.bsheet .sp .g3{grid-column:2;grid-row:2}
+.ipad.bsheet .sp .g2{grid-row:2 / 4}
+@media (orientation:landscape){.ipad.bsheet{--sh:calc(380px + var(--sab))}.ipad.bsheet.pclosed .mcard{height:calc(380px + var(--sab))}.ipad.bsheet .sp .bigv b{font-size:44px}}
 /* helicopter box on the left edge, readable at arm's length */
 .ipad .ownbar{display:block;left:calc(12px + var(--sal));top:calc(84px + var(--sat));width:212px;padding:12px 14px;border-radius:22px;gap:0}
 .ipad.narrow .ownbar{left:calc(12px + var(--sal))}
@@ -942,8 +973,8 @@ html,body{overscroll-behavior:none;-webkit-text-size-adjust:100%}
 .sp .hd{display:flex;justify-content:space-between;align-items:center}
 .sp .hd .badge{width:40px;height:40px}.sp .x{width:36px;height:36px}
 .sp .sub{font-size:14px;color:var(--muted);margin-top:3px;font-weight:500}
-.sp .srcrow{margin:12px 0 0;display:flex;flex-direction:column;gap:2px;padding:9px 11px;border-radius:14px;background:#2E9E5B;color:#fff}
-.sp .srcrow.cell{background:#3B6FD8}
+.sp .srcrow{margin:12px 0 0;display:flex;flex-direction:column;gap:2px;padding:9px 11px;border-radius:14px;background:#0A7CFF;color:#fff}
+.sp .srcrow.cell{background:#2FA84F}
 .sp .srcrow b{font:800 13px var(--font);letter-spacing:.06em;text-transform:uppercase}
 .sp .srcrow span{font:800 20px var(--font)}
 .sp .srcrow.warn span::after{content:"  ●";color:#FFD166}
@@ -1225,10 +1256,11 @@ function drawMap(){
 function byId(id){for(var i=0;i<SHIPS.length;i++)if(SHIPS[i].id===id)return SHIPS[i]}
 
 // ---------- ship card ----------
-var card=$("#mcard");
+var card=$("#mcard"),BOTTOM=document.documentElement.dataset.layout==="bottom";if(BOTTOM)$("#ipad").classList.add("bsheet");
 // upright screens: the ship card covers the lower map, so keep the ship centred in the map that is still visible
 function aim(ll,z){var el=$("#mcard")||document.querySelector(".mcard"),W=map.getSize().x,H=map.getSize().y;z=z==null?map.getZoom():z;
   if(!el||ipad.classList.contains("pclosed"))return L.latLng(ll);
+  if(BOTTOM){var ob=$("#ownbar"),t=ob?ob.offsetTop+ob.offsetHeight:0,ty=(t+el.offsetTop)/2;return map.unproject(map.project(ll,z).add([0,H/2-ty]),z)}
   var left=el.offsetLeft;return map.unproject(map.project(ll,z).add([(W-left)/2,0]),z);
   var ob=$("#ownbar"),top=ob?ob.offsetTop+ob.offsetHeight:100,ty=(top+el.offsetTop)/2,p=map.project(ll,z).add([0,H/2-ty]);return map.unproject(p,z)}
 function select(id,fly){S.sel=id;if(S.follow&&S.follow!==id)S.follow=null;
@@ -1239,31 +1271,31 @@ function drawEmpty(){card.innerHTML='<div class="pempty"><svg viewBox="0 0 24 24
 function togglePanel(open){var c=open==null?!ipad.classList.contains("pclosed"):!open;ipad.classList.toggle("pclosed",c);lsSet2("sh_panel",c?"closed":"open");setTimeout(function(){map.invalidateSize()},300)}
 function lsSet2(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 // swipe the panel left to hide it, or the tab right to bring it back
-(function(){var x0=null;function down(e){x0=e.clientX}function up(e){if(x0==null)return;var dx=e.clientX-x0;x0=null;
-  if(dx>60)togglePanel(false);else if(dx<-40&&ipad.classList.contains("pclosed"))togglePanel(true)}
+(function(){var x0=null,y0=0;function down(e){x0=e.clientX;y0=e.clientY}function up(e){if(x0==null)return;var dx=e.clientX-x0;x0=null;
+  if(BOTTOM){dx=e.clientY-y0}if(dx>60)togglePanel(false);else if(dx<-40&&ipad.classList.contains("pclosed"))togglePanel(true)}
   card.addEventListener("pointerdown",down);card.addEventListener("pointerup",up);
   var h=document.getElementById("phandle");h.addEventListener("pointerdown",down);
-  h.addEventListener("pointerup",function(e){if(x0!=null&&Math.abs(e.clientX-x0)<12){x0=null;togglePanel()}else up(e)});
+  h.addEventListener("pointerup",function(e){if(x0!=null&&Math.abs(e.clientX-x0)<12&&Math.abs(e.clientY-y0)<12){x0=null;togglePanel()}else up(e)});
   h.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();togglePanel()}})})();
 try{if(localStorage.getItem("sh_panel")==="closed")ipad.classList.add("pclosed")}catch(e){}
 drawEmpty();
 function drawCard(){var s=byId(S.sel);if(!s)return;
   var nm=nmBetween(me.pos,s.pos),d=dist(nm),moving=s.sog>=0.5,ac=ageCls(s.age),brg=bearing(me.pos,s.pos),v=magvar(me.pos),vs=magvar(s.pos);
   function deg(x){return x==null?"–":b3(x)}
-  card.innerHTML='<div class="sp"><div class="hd">'+shipBadge(s,40)+
+  card.innerHTML='<div class="sp"><div class="g1"><div class="hd">'+shipBadge(s,40)+
    '<button class="x" aria-label="Close" onclick="SH.closeCard()"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 3l8 8M11 3l-8 8"/></svg></button></div>'+
    '<h3>'+esc(nameOf(s))+'</h3><div class="sub">'+TYPES[s.type].t+(s.len?' · '+s.len+' m':'')+'</div>'+
    '<div class="srcrow'+(s.src==="cell"?" cell":"")+(ac==="warn"?" warn":"")+'"><b>'+(s.src==="cell"?"Internet AIS (cell)":"Our receiver (direct)")+'</b><span>Heard '+agoTxt(s.age)+'</span></div>'+
-   (ac==="old"?'<div class="oldbar">Old signal. The ship may have moved.</div>':'')+
+   (ac==="old"?'<div class="oldbar">Old signal. The ship may have moved.</div>':'')+'</div><div class="g2">'+
    '<div class="bigv"><span>Time to target</span><b>'+(me.sog>5?hms(nm/me.sog):"–")+'</b><em>at your '+Math.round(me.sog)+' kn</em></div>'+
    '<div class="bigv"><span>Distance</span><b>'+d.v+'<small>'+d.u+'</small></b></div>'+
-   '<table><tr><th></th><th>HDG</th><th>COG</th><th>BRG</th></tr>'+
+   '</div><div class="g3"><table><tr><th></th><th>HDG</th><th>COG</th><th>BRG</th></tr>'+
    '<tr class="t"><td>TRUE</td><td>'+deg(s.hdg)+'</td><td>'+(moving?deg(s.cog):"–")+'</td><td>'+deg(brg)+'</td></tr>'+
-   '<tr class="m"><td>MAG</td><td>'+deg(s.hdg-vs)+'</td><td>'+(moving?deg(s.cog-vs):"–")+'</td><td>'+deg(brg-v)+'</td></tr></table>'+
+   '<tr class="m"><td>MAG</td><td>'+deg(s.hdg-vs)+'</td><td>'+(moving?deg(s.cog-vs):"–")+'</td><td>'+deg(brg-v)+'</td></tr></table></div><div class="g4">'+
    '<div class="kv">Speed<b>'+(s.sog||0).toFixed(1)+' kn</b></div>'+
    (s.dest?'<div class="kv">Going to<b>'+esc(s.dest)+'</b></div>':(moving?'':'<div class="kv">Status<b>At anchor</b></div>'))+
    '<div class="kv">MMSI<b>'+s.id+'</b></div>'+
-   '<button class="follow'+(S.follow===s.id?' on':'')+'" onclick="SH.toggleFollow()"><div><b>Follow</b><small>Keep this ship centred</small></div><span class="sw"></span></button></div>'}
+   '<button class="follow'+(S.follow===s.id?' on':'')+'" onclick="SH.toggleFollow()"><div><b>Follow</b><small>Keep this ship centred</small></div><span class="sw"></span></button></div></div>'}
 function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function toggleFollow(){S.follow=S.follow===S.sel?null:S.sel;if(S.follow){S.followMe=false;$("#locfab").classList.remove("on")}drawCard();drawMap();
   toast(S.follow?"Following "+nameOf(byId(S.follow)):"Stopped following")}

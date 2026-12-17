@@ -1744,8 +1744,8 @@ function tick(dt){step(HELI,dt*SIM);SHIPS.forEach(function(s){if(s.live){s.cAge=
     showSrc(s)});
   $("#livetxt").textContent="Live · "+SHIPS.length+" ships"+(S.cellLive&&cell.ok?"":S.cellLive?" · no internet AIS":"");
   var mv=magvar(me.pos),mh=me.cog+3; // heading: simulated small crab angle; the real app reads it from the iPad's compass
-  $("#ownbar").innerHTML='<div class="hb gs"><span>GS</span><b>'+Math.round(me.sog)+'<small>kn</small></b></div>'+
-    '<div class="hb t"><i>T</i><span>HDG</span><b>'+b3(mh)+'</b></div><div class="hb m"><i>M</i><span>HDG</span><b>'+b3(mh-mv)+'</b></div>';
+  $("#ownbar").innerHTML='<div class="hb t"><i>T</i><span>HDG</span><b>'+b3(mh)+'</b></div><div class="hb m"><i>M</i><span>HDG</span><b>'+b3(mh-mv)+'</b></div>'+
+    '<div class="hb gs"><span>GS</span><b>'+Math.round(me.sog)+'<small>kn</small></b></div>';
   drawMap();drawMeasure();if(S.sel)drawCard();
   if($(".view[data-v=ships]").classList.contains("on"))drawList();
   var mc=$("#msgcount");if(mc)mc.textContent=msgs.toLocaleString()}

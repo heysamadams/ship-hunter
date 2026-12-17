@@ -1270,9 +1270,9 @@ html[data-panel] .ipad.bsheet.pclosed{--sh:0px}
 .ac.stale .lbw .badge{opacity:.45;filter:grayscale(.7)}
 .ac.stale .lbw::after{content:"";position:absolute;inset:-3px;border-radius:50%;border:2.5px dashed #D9480F}
 .ac .lbw .agetag{position:absolute;z-index:2;left:50%;transform:translateX(-50%);bottom:-8px;width:44px;text-align:center;font:800 11px var(--font);color:#fff;background:#D9480F;border-radius:7px;padding:1px 0}
-.meas .mline{position:absolute;display:flex;align-items:center;gap:8px;white-space:nowrap;background:#fff;border-radius:12px;padding:6px 12px;box-shadow:0 4px 14px rgba(0,0,0,.25);font:800 18px var(--font);color:var(--ink);font-variant-numeric:tabular-nums;transform-origin:center}
-.meas .mline em{font-style:normal;color:#C2410C}.meas .mline small{font:600 13px var(--font);color:var(--muted)}
-.meas .mline .sep{width:1px;height:18px;background:rgba(18,28,40,.18)}
+.meas .mline{position:absolute;display:flex;align-items:center;gap:5px;white-space:nowrap;background:#fff;border-radius:8px;padding:2px 7px;box-shadow:0 2px 8px rgba(0,0,0,.25);font:800 14px var(--font);letter-spacing:-.01em;color:var(--ink);font-variant-numeric:tabular-nums;transform-origin:center}
+.meas .mline em{font-style:normal;color:#C2410C}.meas .mline small{font:700 11px var(--font);color:var(--muted);margin-left:1px}
+.meas .mline .sep{width:1px;height:12px;background:rgba(18,28,40,.18)}
 </style>
 </head>
 <body>
@@ -1419,6 +1419,7 @@ function b3(x){return String(((Math.round(x)%360)+360)%360).padStart(3,"0")+"°"
 function magvar(p){return 15.5+(p[0]-49.3)*0.4+(-123.1-p[1])*0.15}
 function m3(t,p){return b3(t-magvar(p))+"<sup>M</sup>"}function t3(t){return b3(t)+"<sup>T</sup>"}
 function agoTxt(a){return a<60?Math.round(a)+" s ago":Math.floor(a/60)+" min ago"}function ageCls(a){return a>=180?"old":a>=60?"warn":""}
+function hm(h){if(!isFinite(h))return"–";var m=Math.round(h*60);return Math.floor(m/60)+":"+String(m%60).padStart(2,"0")}
 function hms(h){if(!isFinite(h))return"–";if(S.timeu==="hms"){var t=Math.round(h*3600);return Math.floor(t/3600)+":"+String(Math.floor(t/60)%60).padStart(2,"0")+":"+String(t%60).padStart(2,"0")}if(S.timeu==="hm"){var mm=Math.round(h*60);return Math.floor(mm/60)+":"+String(mm%60).padStart(2,"0")}var m=Math.round(h*60);return m<60?m+" min":Math.floor(m/60)+" h "+(m%60)+" min"}
 function nameOf(s){return s.name||("MMSI "+s.id)}
 
@@ -1532,7 +1533,7 @@ var meMarker=L.marker([0,0],{icon:L.divIcon({className:"",iconSize:[0,0],html:""
 var meVec=L.polyline([],{color:"#0A6CFF",weight:3.5,lineCap:"round",interactive:false}).addTo(vectors);
 // range rings (sets change with zoom) and track pointer (2, 5 or 10 nm ahead), both set in Settings
 function lsg(k,d){try{var v=localStorage.getItem(k);return v==null?d:v}catch(e){return d}}function lss(k,v){try{localStorage.setItem(k,v)}catch(e){}}
-S.rings=lsg("sh_rings","on")!=="off";S.units=lsg("sh_units","nm");S.spdu=lsg("sh_spdu","kn");S.timeu=lsg("sh_timeu","min");S.coord=lsg("sh_coord","ddm");S.cline=lsg("sh_cline","on")!=="off";S.clf=lsg("sh_clf","on")!=="off";S.ptr=+lsg("sh_ptr","5")||5;S.ptron=lsg("sh_ptron","on")!=="off";S.tu=lsg("sh_tu","fwd");
+S.rings=lsg("sh_rings","on")!=="off";S.units=lsg("sh_units","nm");S.spdu=lsg("sh_spdu","kn");S.timeu=lsg("sh_timeu","hm");S.coord=lsg("sh_coord","ddm");S.cline=lsg("sh_cline","on")!=="off";S.clf=lsg("sh_clf","on")!=="off";S.ptr=+lsg("sh_ptr","5")||5;S.ptron=lsg("sh_ptron","on")!=="off";S.tu=lsg("sh_tu","fwd");
 var RINGS=[5,10,25],ringLayer=L.layerGroup().addTo(map),ringC=[],ringL=[],ptrLbl=L.marker([0,0],{interactive:false,keyboard:false,icon:L.divIcon({className:"",iconSize:[0,0],html:""})});
 var ringO=[],ringA=[0,1,2].map(function(){return L.marker([0,0],{interactive:false,keyboard:false,icon:L.divIcon({className:"",iconSize:[0,0],html:""})}).addTo(ringLayer)}),ringAk=null;RINGS.forEach(function(n){ringO.push(L.circle([0,0],{radius:n*1852,color:"#000",weight:3.6,opacity:.85,fill:false,interactive:false}).addTo(ringLayer));ringC.push(L.circle([0,0],{radius:n*1852,color:"#fff",weight:2,opacity:1,fill:false,interactive:false}).addTo(ringLayer));
   ringL.push(L.marker([0,0],{interactive:false,keyboard:false,icon:L.divIcon({className:"",iconSize:[0,0],html:'<span class="rlbl">'+n+' nm</span>'})}).addTo(ringLayer))});
@@ -1766,7 +1767,7 @@ function drawMeasure(){if(!MS.a||!MS.b)return;var el=MS.el;if(!el){el=MS.el=docu
   var x=function(p){return'<path d="M'+(p[0]-14)+' '+p[1]+'h28M'+p[0]+' '+(p[1]-14)+'v28" /><circle cx="'+p[0]+'" cy="'+p[1]+'" r="9"/>'};
   el.innerHTML='<svg width="100%" height="100%"><g class="ln"><line x1="'+A[0]+'" y1="'+A[1]+'" x2="'+B[0]+'" y2="'+B[1]+'"/>'+x(A)+x(B)+'</g><g class="lf"><line x1="'+A[0]+'" y1="'+A[1]+'" x2="'+B[0]+'" y2="'+B[1]+'"/>'+x(A)+x(B)+'</g></svg>'+
     '<div class="mline" style="left:'+mx+'px;top:'+my+'px;transform:translate(-50%,-50%) rotate('+ang+'deg)">'+
-    '<span class="br">←&#8202;'+b3(bl)+'T <em>'+b3(bl-v)+'M</em></span><span class="sep"></span><b>'+dd.v+' '+dd.u+'</b><span class="sep"></span><b>'+hms(d/sp)+'</b><small>@ '+spd(sp).v+' '+spd(0).u+(sh&&sh.sog>0.5?'':' (std)')+'</small><span class="sep"></span><span class="br">'+b3(br)+'T <em>'+b3(br-v)+'M</em>&#8202;→</span></div>';
+    '<span class="br">←&#8202;'+b3(bl)+'T <em>'+b3(bl-v)+'M</em></span><span class="sep"></span><b>'+dd.v+'<small>'+dd.u+'</small></b><span class="sep"></span><b>'+hm(d/sp)+'</b><span class="sep"></span><span class="br">'+b3(br)+'T <em>'+b3(br-v)+'M</em>&#8202;→</span></div>';
   el.style.display="block"}
 (function(){var box=document.querySelector(".map");
   function cancelHold(){clearTimeout(MS.timer);MS.timer=null;MS.p0=null}

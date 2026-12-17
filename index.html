@@ -1237,6 +1237,7 @@ html[data-panel] .ipad.bsheet.pclosed{--sh:0px}
 .meas .mrow b small{font-size:13px;color:var(--muted);margin-left:3px}
 .orfab .needle{filter:drop-shadow(0 0 1px rgba(0,0,0,.55)) drop-shadow(0 1px 2px rgba(0,0,0,.35))}
 #clfab.on{color:#E4007C}
+.group>.ptrrow:first-child{padding-top:14px!important}
 </style>
 </head>
 <body>
@@ -1647,15 +1648,16 @@ function drawSettings(){
    '<button class="row'+(S.cellLive?" on":"")+'" onclick="SH.toggleCell()"><span style="color:var(--ink);text-align:left">AIS cell (internet)<small class="sub2">'+cellStatus()+'</small></span><span class="sw'+(S.cellLive?" on":"")+'"></span></button>'+
    '<div class="row">Keep screen on<span>'+(wakeState())+'</span></div></div>'+
    '<p class="hint">Join the AIS-Mini Wi-Fi in the iPad\'s Settings first. The app connects to the Ship Hunter by itself.</p>'+
+   '<div class="glabel">Helicopter</div><div class="group">'+
+   '<div class="row ptrrow">Track up (locate button)<span class="seg">'+[["fwd","Forward"],["ctr","Centred"]].map(function(o){return '<button class="'+(S.tu===o[0]?"on":"")+'" onclick="SH.setTu(\''+o[0]+'\')">'+o[1]+'</button>'}).join("")+'</span></div>'+'<div class="row ptrrow">Track vector (nm)<span class="seg">'+[0,1,2,5,10,25,50].map(function(n){return '<button class="'+(S.ptr===n?"on":"")+'" onclick="SH.setPtr('+n+')">'+(n?n:'Off')+'</button>'}).join("")+'</span></div>'+
+   '<button class="row'+(S.rings?" on":"")+'" onclick="SH.toggleRings()">Range rings (size follows zoom)<span class="sw'+(S.rings?" on":"")+'"></span></button>'+
+   '<button class="row'+(S.clf?" on":"")+'" onclick="SH.toggleCLF()">Course line (button on the map)<span class="sw'+(S.clf?" on":"")+'"></span></button>'+'</div>'+
    '<div class="glabel">Map</div><div class="group">'+
    '<div class="row">Offline map<span>BC coast · 33 MB</span></div>'+
    '<button class="row'+(S.lanes?" on":"")+'" onclick="SH.toggleLanes()">Shipping lanes<span class="sw'+(S.lanes?" on":"")+'"></span></button>'+
    '<button class="row'+(S.depth?" on":"")+'" onclick="SH.toggleDepth()">Depth lines<span class="sw'+(S.depth?" on":"")+'"></span></button>'+
    '<button class="row'+(S.routes?" on":"")+'" onclick="SH.toggleRoutes()">Usual ship routes<span class="sw'+(S.routes?" on":"")+'"></span></button>'+
    '<button class="row'+(S.stations?" on":"")+'" onclick="SH.toggleStations()">Pilot boarding stations<span class="sw'+(S.stations?" on":"")+'"></span></button>'+
-   '<button class="row'+(S.clf?" on":"")+'" onclick="SH.toggleCLF()">Course line (button on the map)<span class="sw'+(S.clf?" on":"")+'"></span></button>'+
-   '<button class="row'+(S.rings?" on":"")+'" onclick="SH.toggleRings()">Range rings (size follows zoom)<span class="sw'+(S.rings?" on":"")+'"></span></button>'+
-   '<div class="row ptrrow">Track up (locate button)<span class="seg">'+[["fwd","Forward"],["ctr","Centred"]].map(function(o){return '<button class="'+(S.tu===o[0]?"on":"")+'" onclick="SH.setTu(\''+o[0]+'\')">'+o[1]+'</button>'}).join("")+'</span></div>'+'<div class="row ptrrow">Track vector (nm)<span class="seg">'+[0,1,2,5,10,25,50].map(function(n){return '<button class="'+(S.ptr===n?"on":"")+'" onclick="SH.setPtr('+n+')">'+(n?n:'Off')+'</button>'}).join("")+'</span></div>'+
    '<button class="row act" onclick="SH.saveArea()">Save the area on screen for offline use</button></div></div>'+
    '<div><div class="glabel gl2">Ship types on the map<button onclick="SH.allTypes()">'+(Object.keys(S.hide).length?'Select all':'Deselect all')+'</button></div><div class="group">'+Object.keys(TYPES).map(function(k){var on=!S.hide[k];
      return '<button class="row'+(on?" on":"")+'" onclick="SH.toggleType(\''+k+'\')"><span><span class="tdot" style="background:'+TYPES[k].c+'"></span>'+TYPES[k].t+'</span><span class="sw'+(on?" on":"")+'"></span></button>'}).join("")+'</div></div>'+

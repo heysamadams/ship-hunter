@@ -1033,6 +1033,7 @@ html,body{overscroll-behavior:none;-webkit-text-size-adjust:100%}
 .sp .g1 .nm{order:0!important;flex-basis:auto!important}.sp .g1 .nm h3{font-size:22px!important}
 .ipad:not(.bsheet) .sp .g2 .bigv+.bigv{border-top:0!important}
 .row.ptrrow{flex-wrap:wrap;gap:8px}.ptrrow .seg{width:100%;grid-auto-columns:1fr}.ptrrow .seg button{padding:9px 0}
+.rarr{position:absolute;left:0;top:0;width:24px;height:24px;overflow:visible;pointer-events:none}
 </style>
 </head>
 <body>
@@ -1278,13 +1279,15 @@ var meVec=L.polyline([],{color:"#0A6CFF",weight:3.5,lineCap:"round",interactive:
 function lsg(k,d){try{var v=localStorage.getItem(k);return v==null?d:v}catch(e){return d}}function lss(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 S.rings=lsg("sh_rings","on")!=="off";S.ptr=+lsg("sh_ptr","5");
 var RINGS=[5,10,25],ringLayer=L.layerGroup().addTo(map),ringC=[],ringL=[],ptrLbl=L.marker([0,0],{interactive:false,keyboard:false,icon:L.divIcon({className:"",iconSize:[0,0],html:""})});
-var ringO=[];RINGS.forEach(function(n){ringO.push(L.circle([0,0],{radius:n*1852,color:"#000",weight:3.6,opacity:.85,fill:false,interactive:false}).addTo(ringLayer));ringC.push(L.circle([0,0],{radius:n*1852,color:"#fff",weight:2,opacity:1,fill:false,interactive:false}).addTo(ringLayer));
+var ringO=[],ringA=[0,1,2].map(function(){return L.marker([0,0],{interactive:false,keyboard:false,icon:L.divIcon({className:"",iconSize:[0,0],html:""})}).addTo(ringLayer)}),ringAk=null;RINGS.forEach(function(n){ringO.push(L.circle([0,0],{radius:n*1852,color:"#000",weight:3.6,opacity:.85,fill:false,interactive:false}).addTo(ringLayer));ringC.push(L.circle([0,0],{radius:n*1852,color:"#fff",weight:2,opacity:1,fill:false,interactive:false}).addTo(ringLayer));
   ringL.push(L.marker([0,0],{interactive:false,keyboard:false,icon:L.divIcon({className:"",iconSize:[0,0],html:'<span class="rlbl">'+n+' nm</span>'})}).addTo(ringLayer))});
 function drawRings(){if(!S.rings){if(map.hasLayer(ringLayer))map.removeLayer(ringLayer)}else{if(!map.hasLayer(ringLayer))ringLayer.addTo(map);
     var set=ringSet();if(set.join()!==RINGS.join()){RINGS=set;RINGS.forEach(function(n,i){ringC[i].setRadius(n*1852);ringO[i].setRadius(n*1852);ringL[i].setIcon(L.divIcon({className:"",iconSize:[0,0],html:'<span class="rlbl">'+n+' nm</span>'}))})}
-    RINGS.forEach(function(n,i){ringC[i].setLatLng(me.pos);ringO[i].setLatLng(me.pos);ringL[i].setLatLng(ahead(me.pos,135,n))})}
+    var ak=Math.round(me.cog);if(ak!==ringAk){ringAk=ak;ringA.forEach(function(m){m.setIcon(L.divIcon({className:"",iconSize:[0,0],html:'<svg class="rarr" viewBox="-8 -8 16 16" style="transform:translate(-50%,-50%) rotate('+ak+'deg)"><path d="M0,-7 L6.5,6 L0,3 L-6.5,6Z" fill="#0A6CFF" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>'}))})}
+    RINGS.forEach(function(n,i){ringA[i].setLatLng(ahead(me.pos,me.cog,n));ringC[i].setLatLng(me.pos);ringO[i].setLatLng(me.pos);ringL[i].setLatLng(ahead(me.pos,135,n))})}
   if(S.ptr){var end=ahead(me.pos,me.cog,S.ptr);meVec.setLatLngs([me.pos,end]);ptrLbl.setLatLng(end);ptrLbl.setIcon(L.divIcon({className:"",iconSize:[0,0],html:'<span class="plbl">'+S.ptr+' nm</span>'}));if(map.hasLayer(ptrLbl))map.removeLayer(ptrLbl)}
-  else{meVec.setLatLngs([]);if(map.hasLayer(ptrLbl))map.removeLayer(ptrLbl)}}
+  else{meVec.setLatLngs([]);if(map.hasLayer(ptrLbl))map.removeLayer(ptrLbl)}
+  if(meVec._map)meVec.bringToFront()}
 
 // ForeFlight-style ring sets: 2/4/10 (zoomed in) up to 10/20/50 nm (zoomed out); pick the biggest whose outer ring fits the screen
 var RING_SETS=[[2,4,10],[3,6,15],[5,10,25],[10,20,50]];

@@ -1105,6 +1105,13 @@ html,body{overscroll-behavior:none;-webkit-text-size-adjust:100%}
 .map.trackup .leaflet-control-container{display:none}
 .attr2{display:none;position:absolute;right:0;bottom:var(--sh,0px);z-index:3;font:11px var(--font);background:rgba(255,255,255,.7);padding:1px 5px;color:#333;pointer-events:none}
 .map.trackup .attr2{display:block}.attr2 a{color:inherit;text-decoration:none}
+.rlbl{font:700 12px var(--font)!important;color:#fff!important;background:rgba(18,24,32,.88)!important;border:1px solid rgba(255,255,255,.85);padding:1px 5px!important;border-radius:5px!important}
+
+.orfab{display:none!important;background:rgba(28,33,40,.9)!important;color:#fff;position:relative}
+.orfab.on{display:grid!important}
+.orfab svg{width:30px!important;height:30px!important;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+.orfab .needle{transform:translate(-50%,-50%) rotate(calc(-1 * var(--brg,0deg)));transition:transform .8s linear}
+.orfab .nup{display:none}.orfab.north .nup{display:block}.orfab.north .needle{display:none}
 </style>
 </head>
 <body>
@@ -1132,7 +1139,7 @@ html,body{overscroll-behavior:none;-webkit-text-size-adjust:100%}
         <div class="mapbtns">
           <button class="fab" aria-label="Show all ships" onclick="fitAll()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
           <button class="fab" id="stylefab" aria-label="Choose map type" onclick="toggleStyleMenu(event)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 12.5l9 5 9-5"/><path d="M3 16.5l9 5 9-5" opacity=".6"/></svg></button>
-          <button class="fab" id="locfab" aria-label="Keep the helicopter in the middle" onclick="toggleFollowMe()"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.8 4.2L1.8 11.7l7.5 2.9L12.2 22.2z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg></button>
+          <button class="fab" id="locfab" aria-label="Keep the helicopter in the middle" onclick="toggleFollowMe()"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.8 4.2L1.8 11.7l7.5 2.9L12.2 22.2z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg></button><button class="fab orfab" id="orfab" aria-label="Track up or north up" onclick="toggleOrient()"><svg class="needle" viewBox="-12 -12 24 24"><path d="M0,-10 L4,0 L-4,0Z" fill="#FF3B30"/><path d="M0,10 L4,0 L-4,0Z" fill="#D9DDE2"/></svg><svg class="nup" viewBox="-12 -12 24 24"><path d="M0,-11 L4.5,-3 L-4.5,-3Z" fill="#FF3B30"/><text x="0" y="9" text-anchor="middle" font-family="Inter,Arial" font-weight="800" font-size="11" fill="#fff">N</text></svg></button>
         </div>
         <div class="stylemenu glass" id="stylemenu"></div>
         <div class="mcard" id="mcard"></div>
@@ -1353,11 +1360,11 @@ function lsg(k,d){try{var v=localStorage.getItem(k);return v==null?d:v}catch(e){
 S.rings=lsg("sh_rings","on")!=="off";S.ptr=+lsg("sh_ptr","5");S.tu=lsg("sh_tu","fwd");
 var RINGS=[5,10,25],ringLayer=L.layerGroup().addTo(map),ringC=[],ringL=[],ptrLbl=L.marker([0,0],{interactive:false,keyboard:false,icon:L.divIcon({className:"",iconSize:[0,0],html:""})});
 var ringO=[],ringA=[0,1,2].map(function(){return L.marker([0,0],{interactive:false,keyboard:false,icon:L.divIcon({className:"",iconSize:[0,0],html:""})}).addTo(ringLayer)}),ringAk=null;RINGS.forEach(function(n){ringO.push(L.circle([0,0],{radius:n*1852,color:"#000",weight:3.6,opacity:.85,fill:false,interactive:false}).addTo(ringLayer));ringC.push(L.circle([0,0],{radius:n*1852,color:"#fff",weight:2,opacity:1,fill:false,interactive:false}).addTo(ringLayer));
-  ringL.push(L.marker([0,0],{interactive:false,keyboard:false,icon:L.divIcon({className:"",iconSize:[0,0],html:'<span class="rlbl">'+n+' nm</span>'})}).addTo(ringLayer))});
+  ringL.push(L.marker([0,0],{interactive:false,keyboard:false,icon:L.divIcon({className:"",iconSize:[0,0],html:'<span class="rlbl">'+n+'nm</span>'})}).addTo(ringLayer))});
 function drawRings(){if(!S.rings){if(map.hasLayer(ringLayer))map.removeLayer(ringLayer)}else{if(!map.hasLayer(ringLayer))ringLayer.addTo(map);
-    var set=ringSet();if(set.join()!==RINGS.join()){RINGS=set;RINGS.forEach(function(n,i){ringC[i].setRadius(n*1852);ringO[i].setRadius(n*1852);ringL[i].setIcon(L.divIcon({className:"",iconSize:[0,0],html:'<span class="rlbl">'+n+' nm</span>'}))})}
+    var set=ringSet();if(set.join()!==RINGS.join()){RINGS=set;RINGS.forEach(function(n,i){ringC[i].setRadius(n*1852);ringO[i].setRadius(n*1852);ringL[i].setIcon(L.divIcon({className:"",iconSize:[0,0],html:'<span class="rlbl">'+n+'nm</span>'}))})}
     var ak=Math.round(me.cog);if(ak!==ringAk){ringAk=ak;ringA.forEach(function(m){m.setIcon(L.divIcon({className:"",iconSize:[0,0],html:'<svg class="rarr" viewBox="-8 -8 16 16" style="transform:translate(-50%,-50%) rotate('+ak+'deg)"><path d="M0,-4.5 L4,3.5 L-4,3.5Z" fill="#34C759" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg>'}))})}
-    RINGS.forEach(function(n,i){ringA[i].setLatLng(ahead(me.pos,me.cog,n));ringC[i].setLatLng(me.pos);ringO[i].setLatLng(me.pos);ringL[i].setLatLng(ahead(me.pos,135,n))})}
+    RINGS.forEach(function(n,i){ringA[i].setLatLng(ahead(me.pos,me.cog,n));ringC[i].setLatLng(me.pos);ringO[i].setLatLng(me.pos);ringL[i].setLatLng(ahead(me.pos,135+(S.tup?me.cog:0),n))})}
   if(S.ptr){var end=ahead(me.pos,me.cog,S.ptr);meVec.setLatLngs([me.pos,end]);ptrLbl.setLatLng(end);ptrLbl.setIcon(L.divIcon({className:"",iconSize:[0,0],html:'<span class="plbl">'+S.ptr+' nm</span>'}));if(map.hasLayer(ptrLbl))map.removeLayer(ptrLbl)}
   else{meVec.setLatLngs([]);if(map.hasLayer(ptrLbl))map.removeLayer(ptrLbl)}
   if(meVec._map)meVec.bringToFront()}
@@ -1382,7 +1389,7 @@ function drawMap(){
   drawRings();
   if(S.follow){var f=byId(S.follow);if(f)map.panTo(aim(f.pos),{animate:true,duration:.8})}
   else if(S.followMe)map.panTo(tuCenter(),{animate:true,duration:.8});
-  if(S.followMe)setBrg(me.cog);
+  if(S.tup)setBrg(me.cog);
 }
 function byId(id){for(var i=0;i<SHIPS.length;i++)if(SHIPS[i].id===id)return SHIPS[i]}
 
@@ -1431,7 +1438,7 @@ function toggleFollow(){S.follow=S.follow===S.sel?null:S.sel;if(S.follow){S.foll
 var brgU=0;
 function sizeLeaf(on){var box=document.querySelector(".map"),L2=$("#leaf");if(on){var w=box.clientWidth,h=box.clientHeight,d=Math.ceil(Math.sqrt(w*w+h*h))+4;L2.style.width=L2.style.height=d+"px"}else{L2.style.width=L2.style.height=""}}
 function setBrg(b){var d=((b-brgU)%360+540)%360-180;brgU+=d;document.querySelector(".map").style.setProperty("--brg",brgU+"deg")}
-function tuCenter(){if(S.tu!=="fwd")return me.pos;var box=document.querySelector(".map").getBoundingClientRect(),T=box.top,B=box.bottom;
+function tuCenter(){if(S.tu!=="fwd"||!S.tup)return me.pos;var box=document.querySelector(".map").getBoundingClientRect(),T=box.top,B=box.bottom;
   var ob=$("#ownbar");if(ob&&ob.offsetParent)T=Math.max(T,ob.getBoundingClientRect().bottom);
   [document.querySelector(".mcard"),$("#tabs")].forEach(function(e){if(!e||!e.offsetParent)return;var r=e.getBoundingClientRect();if(r.height>0&&r.top>box.top+box.height/2&&r.top<B)B=r.top});
   var y=B-0.18*(B-T),off=y-(box.top+box.height/2);if(off<=0)return me.pos;
@@ -1442,12 +1449,14 @@ function trackUp(on){var box=document.querySelector(".map");var c=map.getCenter(
   if(on){brgU=0;setBrg(me.cog)}else{brgU=0;box.style.setProperty("--brg","0deg")}
   map.invalidateSize({pan:false});map.setView(on?tuCenter():c,map.getZoom(),{animate:false});
   var a=$("#attr2");if(a)a.innerHTML=on?(document.querySelector(".leaflet-control-attribution")||{}).innerHTML||"":""}
-window.addEventListener("resize",function(){if(S.followMe){sizeLeaf(true);map.invalidateSize({pan:false});map.setView(tuCenter(),map.getZoom(),{animate:false})}});
-function toggleFollowMe(){S.followMe=!S.followMe;trackUp(S.followMe);if(S.followMe){S.follow=null;map.setZoom(Math.max(map.getZoom(),12),{animate:false});map.setView(tuCenter(),map.getZoom(),{animate:false})}
+window.addEventListener("resize",function(){if(S.tup){sizeLeaf(true);map.invalidateSize({pan:false});map.setView(tuCenter(),map.getZoom(),{animate:false})}});
+function orUI(){var b=$("#orfab");if(!b)return;b.classList.toggle("on",!!S.followMe);b.classList.toggle("north",!S.tup)}
+function toggleOrient(){if(!S.followMe)return;S.tup=!S.tup;trackUp(S.tup);orUI();toast(S.tup?"Track up":"North up")}
+function toggleFollowMe(){S.followMe=!S.followMe;S.tup=S.followMe;trackUp(S.followMe);orUI();if(S.followMe){S.follow=null;map.setZoom(Math.max(map.getZoom(),12),{animate:false});map.setView(tuCenter(),map.getZoom(),{animate:false})}
   $("#locfab").classList.toggle("on",S.followMe);if(S.sel)drawCard();toast(S.followMe?"Track up, helicopter in the middle":"North up, map stays where you put it")}
 function fitAll(){S.follow=null;S.followMe=false;$("#locfab").classList.remove("on");
   map.flyToBounds(L.latLngBounds(SHIPS.map(function(s){return s.pos}).concat([me.pos])),{padding:[90,90],duration:.8});if(S.sel)drawCard()}
-map.on("dragstart",function(){if(S.follow||S.followMe){if(S.followMe)trackUp(false);S.follow=null;S.followMe=false;$("#locfab").classList.remove("on");if(S.sel)drawCard()}});
+map.on("dragstart",function(){if(S.follow||S.followMe){if(S.tup)trackUp(false);S.tup=false;S.follow=null;S.followMe=false;orUI();$("#locfab").classList.remove("on");if(S.sel)drawCard()}});
 map.on("click",function(){$("#stylemenu").classList.remove("on")});
 
 // ---------- map style menu ----------
@@ -1569,7 +1578,7 @@ fit();setTimeout(fit,60);
 
 window.SH={setTu:setTu,toggleRings:function(){S.rings=!S.rings;lss("sh_rings",S.rings?"on":"off");drawRings();drawSettings()},setPtr:function(n){S.ptr=n;lss("sh_ptr",String(n));drawRings();drawSettings()},allTypes:function(){if(Object.keys(S.hide).length)S.hide={};else Object.keys(TYPES).forEach(function(k){S.hide[k]=1});try{localStorage.setItem("sh_hide",JSON.stringify(S.hide))}catch(e){}var c=byId(S.sel);if(c&&S.hide[c.type])closeCard();drawMap();drawList();drawSettings()},toggleType:function(k){if(S.hide[k])delete S.hide[k];else S.hide[k]=1;try{localStorage.setItem("sh_hide",JSON.stringify(S.hide))}catch(e){}var c=byId(S.sel);if(c&&S.hide[c.type])closeCard();drawMap();drawList();drawSettings()},togglePanel:function(){togglePanel()},toggleCell:function(){toggleCell()},cellStatus:function(){return cellStatus()},ships:function(){return SHIPS},closeCard:closeCard,toggleFollow:toggleFollow,openShip:openShip,setUnits:setUnits,toggleLabels:toggleLabels,toggleLanes:toggleLanes,toggleDepth:toggleDepth,toggleStations:toggleStations,toggleRoutes:toggleRoutes,saveArea:saveArea,setStyle:setStyle,toast:toast};
 SH.map=map;
-window.fitAll=fitAll;window.toggleStyleMenu=toggleStyleMenu;window.toggleFollowMe=toggleFollowMe;
+window.fitAll=fitAll;window.toggleStyleMenu=toggleStyleMenu;window.toggleFollowMe=toggleFollowMe;window.toggleOrient=toggleOrient;
 })();
 </script>
 </body>

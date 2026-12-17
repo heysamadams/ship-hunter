@@ -1236,6 +1236,7 @@ html[data-panel] .ipad.bsheet.pclosed{--sh:0px}
 .meas .mrow span{font:600 12px var(--font);color:var(--muted)}
 .meas .mrow b small{font-size:13px;color:var(--muted);margin-left:3px}
 .orfab .needle{filter:drop-shadow(0 0 1px rgba(0,0,0,.55)) drop-shadow(0 1px 2px rgba(0,0,0,.35))}
+#clfab.on{color:#E4007C}
 </style>
 </head>
 <body>
@@ -1264,6 +1265,7 @@ html[data-panel] .ipad.bsheet.pclosed{--sh:0px}
           <button class="fab" id="setfab" aria-label="Settings" onclick="tab('settings')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
           <button class="fab" aria-label="Show all ships" onclick="fitAll()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
           <button class="fab" id="stylefab" aria-label="Choose map type" onclick="toggleStyleMenu(event)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 12.5l9 5 9-5"/><path d="M3 16.5l9 5 9-5" opacity=".6"/></svg></button>
+          <button class="fab" id="clfab" aria-label="Course line on or off" onclick="SH.toggleCLine()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7.6 16.4L16.4 7.6"/><circle cx="5.5" cy="18.5" r="2.6"/><circle cx="18.5" cy="5.5" r="2.6"/></svg></button>
           <button class="fab" id="locfab" aria-label="Centre on the helicopter" onclick="toggleFollowMe()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="6.5"/><path d="M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4"/></svg></button><button class="fab orfab" id="orfab" aria-label="Track up or north up" onclick="toggleOrient()"><svg class="needle" viewBox="-11 -11 22 22" style="width:40px!important;height:40px!important" stroke-linejoin="round"><path d="M0,-10 L4,0 L-4,0Z" fill="#FF3B30"/><path d="M0,10 L4,0 L-4,0Z" fill="#fff"/></svg><svg class="nup" viewBox="-12 -12 24 24"><path d="M0,-11 L4.5,-3 L-4.5,-3Z" fill="#FF3B30"/><text x="0" y="9" text-anchor="middle" font-family="Inter,Arial" font-weight="800" font-size="11" fill="currentColor">N</text></svg></button>
         </div>
         <div class="stylemenu glass" id="stylemenu"></div>
@@ -1500,7 +1502,7 @@ function ringSet(){var box=document.querySelector(".map"),c=map.getCenter(),npp=
   var pick=RING_SETS[0];RING_SETS.forEach(function(s){if(s[2]<=r)pick=s});return pick.slice()}
 map.on("zoomend",function(){if(S.rings)drawRings()});
 function ahead(p,cog,nm){var r=Math.PI/180,d=nm/60;return[p[0]+d*Math.cos(cog*r),p[1]+d*Math.sin(cog*r)/Math.cos(p[0]*r)]}
-var cLine=null;
+var cLine=null;function clUI(){var b=$("#clfab");if(b)b.classList.toggle("on",!!S.cline)}setTimeout(clUI,0);
 function drawCLine(){var sh=S.cline&&S.sel&&byId(S.sel);
   if(!sh){if(cLine){map.removeLayer(cLine.w);map.removeLayer(cLine.l);cLine=null}return}
   var pts=[me.pos,sh.pos];
@@ -1775,7 +1777,7 @@ setInterval(pollCell,30000);
 tick(0);setInterval(function(){tick(1)},1000);pollCell();
 fit();setTimeout(fit,60);
 
-window.SH={setTu:setTu,toggleCLine:function(){S.cline=!S.cline;lss("sh_cline",S.cline?"on":"off");drawCLine();drawSettings()},toggleRings:function(){S.rings=!S.rings;lss("sh_rings",S.rings?"on":"off");drawRings();drawSettings()},setPtr:function(n){S.ptr=n;lss("sh_ptr",String(n));drawRings();drawSettings()},allTypes:function(){if(Object.keys(S.hide).length)S.hide={};else Object.keys(TYPES).forEach(function(k){S.hide[k]=1});try{localStorage.setItem("sh_hide",JSON.stringify(S.hide))}catch(e){}var c=byId(S.sel);if(c&&S.hide[c.type])closeCard();drawMap();drawList();drawSettings()},toggleType:function(k){if(S.hide[k])delete S.hide[k];else S.hide[k]=1;try{localStorage.setItem("sh_hide",JSON.stringify(S.hide))}catch(e){}var c=byId(S.sel);if(c&&S.hide[c.type])closeCard();drawMap();drawList();drawSettings()},togglePanel:function(){togglePanel()},toggleCell:function(){toggleCell()},cellStatus:function(){return cellStatus()},ships:function(){return SHIPS},closeCard:closeCard,toggleFollow:toggleFollow,openShip:openShip,setUnits:setUnits,toggleLabels:toggleLabels,toggleLanes:toggleLanes,toggleDepth:toggleDepth,toggleStations:toggleStations,toggleRoutes:toggleRoutes,saveArea:saveArea,setStyle:setStyle,toast:toast};
+window.SH={setTu:setTu,toggleCLine:function(){S.cline=!S.cline;lss("sh_cline",S.cline?"on":"off");drawCLine();drawSettings();clUI()},toggleRings:function(){S.rings=!S.rings;lss("sh_rings",S.rings?"on":"off");drawRings();drawSettings()},setPtr:function(n){S.ptr=n;lss("sh_ptr",String(n));drawRings();drawSettings()},allTypes:function(){if(Object.keys(S.hide).length)S.hide={};else Object.keys(TYPES).forEach(function(k){S.hide[k]=1});try{localStorage.setItem("sh_hide",JSON.stringify(S.hide))}catch(e){}var c=byId(S.sel);if(c&&S.hide[c.type])closeCard();drawMap();drawList();drawSettings()},toggleType:function(k){if(S.hide[k])delete S.hide[k];else S.hide[k]=1;try{localStorage.setItem("sh_hide",JSON.stringify(S.hide))}catch(e){}var c=byId(S.sel);if(c&&S.hide[c.type])closeCard();drawMap();drawList();drawSettings()},togglePanel:function(){togglePanel()},toggleCell:function(){toggleCell()},cellStatus:function(){return cellStatus()},ships:function(){return SHIPS},closeCard:closeCard,toggleFollow:toggleFollow,openShip:openShip,setUnits:setUnits,toggleLabels:toggleLabels,toggleLanes:toggleLanes,toggleDepth:toggleDepth,toggleStations:toggleStations,toggleRoutes:toggleRoutes,saveArea:saveArea,setStyle:setStyle,toast:toast};
 SH.map=map;
 window.fitAll=fitAll;window.toggleStyleMenu=toggleStyleMenu;window.toggleFollowMe=toggleFollowMe;window.tab=tab;window.toggleOrient=toggleOrient;
 })();

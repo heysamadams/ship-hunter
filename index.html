@@ -1247,6 +1247,13 @@ html[data-panel] .ipad.bsheet.pclosed{--sh:0px}
 .lbar select{flex:0 0 auto;-webkit-appearance:none;appearance:none;padding-right:34px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236E737A' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;background-size:16px}
 .ipad.dark .lbar input,.ipad.dark .lbar select{background-color:#1C232C;color:#E9ECEF;border-color:rgba(255,255,255,.1)}
 .pb .hero span{text-transform:uppercase!important;letter-spacing:.06em!important}
+.ltitle{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:14px!important;padding:calc(14px + var(--sat)) 16px 12px!important}
+.mapback{flex:none;width:52px;height:52px;border-radius:50%;border:0;display:grid;place-items:center;background:#fff;color:#1B2230;box-shadow:0 2px 10px rgba(0,0,0,.12);cursor:pointer}
+.mapback svg{width:26px;height:26px}
+.ltitle .lt{flex:1;min-width:0}.ltitle h1{margin:0;font-size:30px;line-height:1.05}.ltitle p{margin:2px 0 0}
+.lcount{display:flex;gap:8px}.lcount>span{display:flex;align-items:center;gap:7px;background:#fff;border-radius:14px;padding:7px 12px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.lcount b{font:800 22px var(--font);font-variant-numeric:tabular-nums}.lcount .chip{font-size:11px;padding:3px 7px}
+.ipad.dark .mapback,.ipad.dark .lcount>span{background:#1C232C;color:#E9ECEF}
 </style>
 </head>
 <body>
@@ -1285,7 +1292,7 @@ html[data-panel] .ipad.bsheet.pclosed{--sh:0px}
     </section>
 
     <section class="view" data-v="ships">
-      <div class="scroll"><div class="title"><div><button class="donebtn" onclick="tab('map')" aria-label="Back to map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Map</button><h1>Ships</h1><p id="shipsub">10 in range, closest first</p></div></div>
+      <div class="scroll"><div class="title ltitle"><button class="mapback" onclick="tab('map')" aria-label="Back to map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M9 4L3 6.5v13.5l6-2.5 6 2.5 6-2.5V4l-6 2.5z"/><path d="M9 4v13.5M15 6.5V20"/></svg></button><div class="lt"><h1>Ships</h1><p id="shipsub"></p></div><div class="lcount" id="lcount"></div></div>
       <div class="lbar"><input id="lq" type="search" placeholder="Search ships" autocomplete="off" oninput="SH.drawList()"><select id="lsort" onchange="SH.drawList()"><option value="d">Closest first</option><option value="a">Alphabetical</option></select><select id="ltype" onchange="SH.drawList()"><option value="">All vessel types</option></select></div>
       <div class="grid" id="shiplist"></div></div>
     </section>
@@ -1647,6 +1654,8 @@ function drawList(){var ts=$("#ltype");if(ts&&ts.options.length<2)Object.keys(TY
   var arr=SHIPS.filter(function(s){return!S.hide[s.type]&&(!ty||s.type===ty)&&(!q||String(nameOf(s)).toLowerCase().indexOf(q)>=0||String(s.id).indexOf(q)>=0)}).map(function(s){return{s:s,nm:nmBetween(me.pos,s.pos)}})
     .sort(srt==="a"?function(a,b){return String(nameOf(a.s)).localeCompare(String(nameOf(b.s)))}:function(a,b){return a.nm-b.nm});
   $("#shipsub").textContent=arr.length+" of "+SHIPS.length+" ships"+(srt==="a"?", A to Z":", closest first");
+  var nA=SHIPS.filter(function(s){return s.src!=="cell"}).length,nC=SHIPS.length-nA;
+  $("#lcount").innerHTML='<span><span class="chip">AIS</span><b>'+nA+'</b></span><span><span class="chip cell">CELL</span><b>'+nC+'</b></span>';
   $("#shiplist").innerHTML=arr.map(function(o){var s=o.s,d=dist(o.nm),mv=s.sog>=0.5;
     return '<button class="ac" onclick="SH.openShip('+s.id+')">'+shipBadge(s,52)+'<div><b>'+nameOf(s)+'</b><div class="st"><i class="'+(mv?"mv":"")+'"></i>'+(mv?TYPES[s.type].t+" · "+s.sog.toFixed(1)+" kn":TYPES[s.type].t+" · at anchor")+'<span class="chip'+(s.src==="cell"?" cell":"")+'">'+(s.src==="cell"?"CELL":"AIS")+'</span></div></div>'+
       '<div class="rt"><b>'+d.v+' '+d.u+'</b><small>'+(ageCls(s.age)==="old"?'<span class="old">'+agoTxt(s.age)+'</span>':m3(bearing(me.pos,s.pos),me.pos))+'</small></div></button>'}).join("")}

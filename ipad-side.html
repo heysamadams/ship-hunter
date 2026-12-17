@@ -1343,11 +1343,11 @@ var meVec=L.polyline([],{color:"#FF6B1A",weight:4,dashArray:"2 8",lineCap:"round
 function lsg(k,d){try{var v=localStorage.getItem(k);return v==null?d:v}catch(e){return d}}function lss(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 S.rings=lsg("sh_rings","on")!=="off";S.ptr=+lsg("sh_ptr","5");
 var RINGS=[5,10,25],ringLayer=L.layerGroup().addTo(map),ringC=[],ringL=[],ptrLbl=L.marker([0,0],{interactive:false,keyboard:false,icon:L.divIcon({className:"",iconSize:[0,0],html:""})});
-RINGS.forEach(function(n){ringC.push(L.circle([0,0],{radius:n*1852,color:"#0B2545",weight:1.6,opacity:.75,fill:false,interactive:false}).addTo(ringLayer));
+var ringO=[];RINGS.forEach(function(n){ringO.push(L.circle([0,0],{radius:n*1852,color:"#000",weight:3.6,opacity:.85,fill:false,interactive:false}).addTo(ringLayer));ringC.push(L.circle([0,0],{radius:n*1852,color:"#fff",weight:2,opacity:1,fill:false,interactive:false}).addTo(ringLayer));
   ringL.push(L.marker([0,0],{interactive:false,keyboard:false,icon:L.divIcon({className:"",iconSize:[0,0],html:'<span class="rlbl">'+n+' nm</span>'})}).addTo(ringLayer))});
 function drawRings(){if(!S.rings){if(map.hasLayer(ringLayer))map.removeLayer(ringLayer)}else{if(!map.hasLayer(ringLayer))ringLayer.addTo(map);
-    var set=ringSet();if(set.join()!==RINGS.join()){RINGS=set;RINGS.forEach(function(n,i){ringC[i].setRadius(n*1852);ringL[i].setIcon(L.divIcon({className:"",iconSize:[0,0],html:'<span class="rlbl">'+n+' nm</span>'}))})}
-    RINGS.forEach(function(n,i){ringC[i].setLatLng(me.pos);ringL[i].setLatLng(ahead(me.pos,135,n))})}
+    var set=ringSet();if(set.join()!==RINGS.join()){RINGS=set;RINGS.forEach(function(n,i){ringC[i].setRadius(n*1852);ringO[i].setRadius(n*1852);ringL[i].setIcon(L.divIcon({className:"",iconSize:[0,0],html:'<span class="rlbl">'+n+' nm</span>'}))})}
+    RINGS.forEach(function(n,i){ringC[i].setLatLng(me.pos);ringO[i].setLatLng(me.pos);ringL[i].setLatLng(ahead(me.pos,135,n))})}
   if(S.ptr){var end=ahead(me.pos,me.cog,S.ptr);meVec.setLatLngs([me.pos,end]);ptrLbl.setLatLng(end);ptrLbl.setIcon(L.divIcon({className:"",iconSize:[0,0],html:'<span class="plbl">'+S.ptr+' nm</span>'}));if(!map.hasLayer(ptrLbl))ptrLbl.addTo(map)}
   else{meVec.setLatLngs([]);if(map.hasLayer(ptrLbl))map.removeLayer(ptrLbl)}}
 

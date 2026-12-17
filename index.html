@@ -1769,10 +1769,11 @@ function drawMeasure(){if(!MS.a||!MS.b)return;var el=MS.el;if(!el){el=MS.el=docu
   var A=llToScr(MS.a),B=llToScr(MS.b),mx=(A[0]+B[0])/2,my=(A[1]+B[1])/2,d=nmBetween(MS.a,MS.b);
   // ForeFlight style: one label along the line; each end's bearing has an arrow pointing to that end
   var ang=Math.atan2(B[1]-A[1],B[0]-A[0])*180/Math.PI,La=MS.a,Ra=MS.b;if(ang>90||ang<-90){ang+=180;La=MS.b;Ra=MS.a}
+  var nr=(ang-90)*Math.PI/180,ox=Math.cos(nr)*20,oy=Math.sin(nr)*20; // label sits beside the line (screen side above it), like ForeFlight
   var v=magvar(MS.a),bl=bearing(Ra,La),br=bearing(La,Ra),sh=S.sel&&byId(S.sel),sp=sh&&sh.sog>0.5?sh.sog:10,dd=dist(d);
   var x=function(p){return'<path d="M'+(p[0]-14)+' '+p[1]+'h28M'+p[0]+' '+(p[1]-14)+'v28" /><circle cx="'+p[0]+'" cy="'+p[1]+'" r="9"/>'};
   el.innerHTML='<svg width="100%" height="100%"><g class="ln"><line x1="'+A[0]+'" y1="'+A[1]+'" x2="'+B[0]+'" y2="'+B[1]+'"/>'+x(A)+x(B)+'</g><g class="lf"><line x1="'+A[0]+'" y1="'+A[1]+'" x2="'+B[0]+'" y2="'+B[1]+'"/>'+x(A)+x(B)+'</g></svg>'+
-    '<div class="mline" style="left:'+mx+'px;top:'+my+'px;transform:translate(-50%,-50%) rotate('+ang+'deg)">'+
+    '<div class="mline" style="left:'+(mx+ox)+'px;top:'+(my+oy)+'px;transform:translate(-50%,-50%) rotate('+ang+'deg)">'+
     '<span class="br">←&#8202;'+b3(bl)+'T <em>'+b3(bl-v)+'M</em></span><span class="sep"></span><b>'+dd.v+'<small>'+dd.u+'</small></b><span class="sep"></span><b>'+hm(d/sp)+'<small>@'+spd(sp,Math.abs(sp-Math.round(sp))<.05?0:1).v+spd(0).u+'</small></b><span class="sep"></span><span class="br">'+b3(br)+'T <em>'+b3(br-v)+'M</em>&#8202;→</span></div>';
   el.style.display="block"}
 (function(){var box=document.querySelector(".map");

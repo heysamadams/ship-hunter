@@ -1623,7 +1623,7 @@ function panelAlt(s,o){var ic=intercept(s),vm=magvar(me.pos);o.it=ic?hms(ic.t):'
     '<em class="t">TRUE</em><i>'+o.h+'</i><i>'+o.c+'</i><i rowspan="2">'+o.spd+'<small>kn</small></i>'+
     '<em class="m">MAG</em><i class="m">'+o.hm+'</i><i class="m">'+o.cm+'</i><i></i></div>'+
     '<div class="foot">'+src+'<span class="brg">BRG '+o.b+'T · '+o.bm+'M</span></div></div>';
-  if(PANEL==="b")return '<div class="pv pb'+(o.old?' old':'')+'"><div class="hd">'+shipBadge(s,40)+'<div class="nm"><h3>'+esc(nameOf(s))+'</h3><div class="sub">'+sub+'</div><div class="pos">'+fmtCoord(s.pos)+'</div></div><span class="src">'+src+'</span>'+X+'</div>'+
+  if(PANEL==="b")return '<div class="pv pb'+(o.old?' old':'')+'"><div class="hd">'+shipBadge(s,40)+'<div class="nm"><h3>'+esc(nameOf(s))+'</h3><div class="sub">'+sub+'</div></div><span class="src">'+src+'</span>'+X+'</div>'+
     '<div class="hero h4"><div><span>Ship speed</span><b>'+spd(s.sog||0).v+'<small>'+spd(0).u+'</small></b></div><div><span>Distance</span><b>'+o.d.v+'<small>'+o.d.u+'</small></b></div>'+
     '<div><span>Intercept heading</span><b>'+o.icm+'<small>M</small></b></div><div><span>Time to target</span><b>'+o.it+'</b></div></div>'+
     '<div class="lines"><div class="line t"><span>T</span>HDG <b>'+o.h+'</b>COG <b>'+o.c+'</b></div>'+
@@ -1638,7 +1638,7 @@ function drawCard(){var s=byId(S.sel);if(!s)return;
   var nm=nmBetween(me.pos,s.pos),d=dist(nm),moving=s.sog>=0.5,ac=ageCls(s.age),brg=bearing(me.pos,s.pos),v=magvar(me.pos),vs=magvar(s.pos);
   function deg(x){return x==null?"–":b3(x)}
   var alt=PANEL&&panelAlt(s,{d:d,ttt:(me.sog>5?hms(nm/me.sog):"–"),spd:(s.sog||0).toFixed(1),h:deg(s.hdg),c:(moving?deg(s.cog):"–"),hm:deg(s.hdg-vs),cm:(moving?deg(s.cog-vs):"–"),b:deg(brg),bm:deg(brg-v),st:navOf(s),de:s.dest?esc(s.dest):"",old:ac==="old"});
-  if(alt){card.innerHTML=alt;var pvEl=card.querySelector('.pv'),hh=pvEl?pvEl.offsetHeight+36:card.scrollHeight;if(Math.abs((+card.dataset.pvh||0)-hh)>4){card.dataset.pvh=hh;document.documentElement.style.setProperty('--pvh',(hh+8)+'px')}return}
+  if(alt){card.innerHTML=alt;var pvEl=card.querySelector('.pv'),hh=pvEl?pvEl.offsetHeight+30:card.scrollHeight;if(Math.abs((+card.dataset.pvh||0)-hh)>4){card.dataset.pvh=hh;document.documentElement.style.setProperty('--pvh',hh+'px')}return}
   card.innerHTML='<div class="sp"><div class="g1">'+shipBadge(s,44)+'<div class="nm"><h3>'+esc(nameOf(s))+'</h3>'+(function(){var st=navOf(s),de=s.dest?esc(s.dest):'',a=[];if(st)a.push('<b>'+st+'</b>');if(de)a.push('To '+de);return '<div class="meta'+(ac==="old"?' old':'')+'">'+a.join('<span class="dot">·</span>')+'<span class="src"><span class="chip'+(s.src==="cell"?' cell':'')+'">'+(s.src==="cell"?'CELL':'AIS')+'</span>'+agoTxt(s.age)+(ac==="old"?' · old':'')+'</span></div>'})()+'</div>'+
    '<button class="fol'+(S.follow===s.id?' on':'')+'" onclick="SH.toggleFollow()">'+(S.follow===s.id?'Following':'Follow')+'</button>'+
    '<button class="x" aria-label="Close" onclick="SH.closeCard()"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 3l8 8M11 3l-8 8"/></svg></button></div>'+

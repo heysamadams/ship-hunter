@@ -1238,6 +1238,14 @@ html[data-panel] .ipad.bsheet.pclosed{--sh:0px}
 .orfab .needle{filter:none}
 #clfab.on{color:#E4007C}
 .group>.ptrrow:first-child{padding-top:14px!important}
+.ac b{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;overflow-wrap:anywhere}
+.lbar{display:flex;gap:10px;margin:0 0 14px;padding:0 16px;flex-wrap:wrap}
+#shiplist{grid-template-columns:minmax(0,1fr)!important;padding:0 16px!important}
+#shiplist .ac b{font-size:22px}
+.lbar input,.lbar select{font:600 17px var(--font);color:var(--ink);background:#fff;border:1px solid rgba(18,28,40,.12);border-radius:14px;height:48px;padding:0 14px}
+.lbar input{flex:1 1 220px;min-width:0}
+.lbar select{flex:0 0 auto;-webkit-appearance:none;appearance:none;padding-right:34px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236E737A' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;background-size:16px}
+.ipad.dark .lbar input,.ipad.dark .lbar select{background-color:#1C232C;color:#E9ECEF;border-color:rgba(255,255,255,.1)}
 </style>
 </head>
 <body>
@@ -1267,7 +1275,7 @@ html[data-panel] .ipad.bsheet.pclosed{--sh:0px}
           <button class="fab" aria-label="Show all ships" onclick="fitAll()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
           <button class="fab" id="stylefab" aria-label="Choose map type" onclick="toggleStyleMenu(event)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 12.5l9 5 9-5"/><path d="M3 16.5l9 5 9-5" opacity=".6"/></svg></button>
           <button class="fab" id="clfab" aria-label="Course line on or off" onclick="SH.toggleCLine()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7.6 16.4L16.4 7.6"/><circle cx="5.5" cy="18.5" r="2.6"/><circle cx="18.5" cy="5.5" r="2.6"/></svg></button>
-          <button class="fab" id="locfab" aria-label="Centre on the helicopter" onclick="toggleFollowMe()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="6.5"/><path d="M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4"/></svg></button><button class="fab orfab" id="orfab" aria-label="Track up or north up" onclick="toggleOrient()"><svg class="needle" viewBox="-11 -11 22 22" style="width:40px!important;height:40px!important" stroke-linejoin="round"><path d="M0,-10 L4,0 L-4,0Z" fill="#FF3B30"/><path d="M0,10 L4,0 L-4,0Z" fill="#fff"/></svg><svg class="nup" viewBox="-12 -12 24 24"><path d="M0,-11 L4.5,-3 L-4.5,-3Z" fill="#FF3B30"/><text x="0" y="9" text-anchor="middle" font-family="Inter,Arial" font-weight="800" font-size="11" fill="currentColor">N</text></svg></button>
+          <button class="fab" id="locfab" aria-label="Centre on the helicopter" onclick="toggleFollowMe()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="6.5"/><path d="M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4"/></svg></button><button class="fab orfab" id="orfab" aria-label="Track up or north up" onclick="toggleOrient()"><svg class="needle" viewBox="-11 -11 22 22" style="width:40px!important;height:40px!important" stroke-linejoin="round"><path d="M0,-10 L4,0 L-4,0Z" fill="#FF3B30"/><path d="M0,10 L4,0 L-4,0Z" fill="#C9CED6"/></svg><svg class="nup" viewBox="-12 -12 24 24"><path d="M0,-11 L4.5,-3 L-4.5,-3Z" fill="#FF3B30"/><text x="0" y="9" text-anchor="middle" font-family="Inter,Arial" font-weight="800" font-size="11" fill="currentColor">N</text></svg></button>
         </div>
         <div class="stylemenu glass" id="stylemenu"></div>
         <div class="mcard" id="mcard"></div>
@@ -1277,6 +1285,7 @@ html[data-panel] .ipad.bsheet.pclosed{--sh:0px}
 
     <section class="view" data-v="ships">
       <div class="scroll"><div class="title"><div><button class="donebtn" onclick="tab('map')" aria-label="Back to map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Map</button><h1>Ships</h1><p id="shipsub">10 in range, closest first</p></div></div>
+      <div class="lbar"><input id="lq" type="search" placeholder="Search ships" autocomplete="off" oninput="SH.drawList()"><select id="lsort" onchange="SH.drawList()"><option value="d">Closest first</option><option value="a">Alphabetical</option></select><select id="ltype" onchange="SH.drawList()"><option value="">All vessel types</option></select></div>
       <div class="grid" id="shiplist"></div></div>
     </section>
 
@@ -1632,8 +1641,11 @@ function toggleStyleMenu(e){e.stopPropagation();drawStyleMenu();$("#stylemenu").
 function setStyle(s){S.style=s;S.dark=s==="night";[dLo,dLoMid].concat(Object.keys(CELL).map(function(k){return CELL[k]})).forEach(function(g){g.eachLayer(function(l){l.setStyle({color:dcol()})})});ipad.classList.toggle("dark",S.dark);drawStyleMenu();drawSettings()}
 
 // ---------- ships tab ----------
-function drawList(){var arr=SHIPS.filter(function(s){return!S.hide[s.type]}).map(function(s){return{s:s,nm:nmBetween(me.pos,s.pos)}}).sort(function(a,b){return a.nm-b.nm});
-  $("#shipsub").textContent=SHIPS.length+" in range, closest first";
+function drawList(){var ts=$("#ltype");if(ts&&ts.options.length<2)Object.keys(TYPES).forEach(function(k){var o=document.createElement("option");o.value=k;o.textContent=TYPES[k].t;ts.appendChild(o)});
+  var q=(($("#lq")||{}).value||"").trim().toLowerCase(),srt=($("#lsort")||{}).value||"d",ty=(ts&&ts.value)||"";
+  var arr=SHIPS.filter(function(s){return!S.hide[s.type]&&(!ty||s.type===ty)&&(!q||String(nameOf(s)).toLowerCase().indexOf(q)>=0||String(s.id).indexOf(q)>=0)}).map(function(s){return{s:s,nm:nmBetween(me.pos,s.pos)}})
+    .sort(srt==="a"?function(a,b){return String(nameOf(a.s)).localeCompare(String(nameOf(b.s)))}:function(a,b){return a.nm-b.nm});
+  $("#shipsub").textContent=arr.length+" of "+SHIPS.length+" ships"+(srt==="a"?", A to Z":", closest first");
   $("#shiplist").innerHTML=arr.map(function(o){var s=o.s,d=dist(o.nm),mv=s.sog>=0.5;
     return '<button class="ac" onclick="SH.openShip('+s.id+')">'+shipBadge(s,52)+'<div><b>'+nameOf(s)+'</b><div class="st"><i class="'+(mv?"mv":"")+'"></i>'+(mv?TYPES[s.type].t+" · "+s.sog.toFixed(1)+" kn":TYPES[s.type].t+" · at anchor")+'<span class="chip'+(s.src==="cell"?" cell":"")+'">'+(s.src==="cell"?"CELL":"AIS")+'</span></div></div>'+
       '<div class="rt"><b>'+d.v+' '+d.u+'</b><small>'+(ageCls(s.age)==="old"?'<span class="old">'+agoTxt(s.age)+'</span>':m3(bearing(me.pos,s.pos),me.pos))+'</small></div></button>'}).join("")}
@@ -1779,7 +1791,7 @@ setInterval(pollCell,30000);
 tick(0);setInterval(function(){tick(1)},1000);pollCell();
 fit();setTimeout(fit,60);
 
-window.SH={setTu:setTu,toggleCLF:function(){S.clf=!S.clf;lss("sh_clf",S.clf?"on":"off");drawCLine();drawSettings();clUI()},toggleCLine:function(){S.cline=!S.cline;lss("sh_cline",S.cline?"on":"off");drawCLine();drawSettings();clUI()},toggleRings:function(){S.rings=!S.rings;lss("sh_rings",S.rings?"on":"off");drawRings();drawSettings()},setPtr:function(n){S.ptr=n;lss("sh_ptr",String(n));drawRings();drawSettings()},allTypes:function(){if(Object.keys(S.hide).length)S.hide={};else Object.keys(TYPES).forEach(function(k){S.hide[k]=1});try{localStorage.setItem("sh_hide",JSON.stringify(S.hide))}catch(e){}var c=byId(S.sel);if(c&&S.hide[c.type])closeCard();drawMap();drawList();drawSettings()},toggleType:function(k){if(S.hide[k])delete S.hide[k];else S.hide[k]=1;try{localStorage.setItem("sh_hide",JSON.stringify(S.hide))}catch(e){}var c=byId(S.sel);if(c&&S.hide[c.type])closeCard();drawMap();drawList();drawSettings()},togglePanel:function(){togglePanel()},toggleCell:function(){toggleCell()},cellStatus:function(){return cellStatus()},ships:function(){return SHIPS},closeCard:closeCard,toggleFollow:toggleFollow,openShip:openShip,setUnits:setUnits,toggleLabels:toggleLabels,toggleLanes:toggleLanes,toggleDepth:toggleDepth,toggleStations:toggleStations,toggleRoutes:toggleRoutes,saveArea:saveArea,setStyle:setStyle,toast:toast};
+window.SH={drawList:function(){drawList()},setTu:setTu,toggleCLF:function(){S.clf=!S.clf;lss("sh_clf",S.clf?"on":"off");drawCLine();drawSettings();clUI()},toggleCLine:function(){S.cline=!S.cline;lss("sh_cline",S.cline?"on":"off");drawCLine();drawSettings();clUI()},toggleRings:function(){S.rings=!S.rings;lss("sh_rings",S.rings?"on":"off");drawRings();drawSettings()},setPtr:function(n){S.ptr=n;lss("sh_ptr",String(n));drawRings();drawSettings()},allTypes:function(){if(Object.keys(S.hide).length)S.hide={};else Object.keys(TYPES).forEach(function(k){S.hide[k]=1});try{localStorage.setItem("sh_hide",JSON.stringify(S.hide))}catch(e){}var c=byId(S.sel);if(c&&S.hide[c.type])closeCard();drawMap();drawList();drawSettings()},toggleType:function(k){if(S.hide[k])delete S.hide[k];else S.hide[k]=1;try{localStorage.setItem("sh_hide",JSON.stringify(S.hide))}catch(e){}var c=byId(S.sel);if(c&&S.hide[c.type])closeCard();drawMap();drawList();drawSettings()},togglePanel:function(){togglePanel()},toggleCell:function(){toggleCell()},cellStatus:function(){return cellStatus()},ships:function(){return SHIPS},closeCard:closeCard,toggleFollow:toggleFollow,openShip:openShip,setUnits:setUnits,toggleLabels:toggleLabels,toggleLanes:toggleLanes,toggleDepth:toggleDepth,toggleStations:toggleStations,toggleRoutes:toggleRoutes,saveArea:saveArea,setStyle:setStyle,toast:toast};
 SH.map=map;
 window.fitAll=fitAll;window.toggleStyleMenu=toggleStyleMenu;window.toggleFollowMe=toggleFollowMe;window.tab=tab;window.toggleOrient=toggleOrient;
 })();

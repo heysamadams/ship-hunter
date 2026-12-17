@@ -1751,7 +1751,7 @@ function drawSettings(){
    '<div class="row">Distance<select class="rsel" onchange="SH.setUnits(this.value)">'+[["nm", "Nautical Miles"], ["km", "Kilometres"], ["sm", "Statute Miles"]].map(function(o){return '<option value="'+o[0]+'"'+(S.units===o[0]?" selected":"")+'>'+o[1]+'</option>'}).join("")+'</select></div>'+
    '<div class="row">Speed<select class="rsel" onchange="SH.setSpdu(this.value)">'+[["kn", "Knots"], ["kmh", "km/h"], ["mph", "mph"]].map(function(o){return '<option value="'+o[0]+'"'+(S.spdu===o[0]?" selected":"")+'>'+o[1]+'</option>'}).join("")+'</select></div>'+
    '<div class="row">Time to Target<select class="rsel" onchange="SH.setTimeu(this.value)">'+[["min", "12 min"], ["hm", "0:12"], ["hms", "0:12:30"]].map(function(o){return '<option value="'+o[0]+'"'+(S.timeu===o[0]?" selected":"")+'>'+o[1]+'</option>'}).join("")+'</select></div>'+
-   '<div class="row">Coordinates<select class="rsel" onchange="SH.setCoord(this.value)">'+[["ddm", "Deg Min"], ["dms", "Deg Min Sec"], ["dd", "Decimal"], ["utm", "UTM"]].map(function(o){return '<option value="'+o[0]+'"'+(S.coord===o[0]?" selected":"")+'>'+o[1]+'</option>'}).join("")+'</select></div>'+
+   '<div class="row">Coordinates<select class="rsel" onchange="SH.setCoord(this.value)">'+[["ddm", "DD° MM.MMM′  (49°17.120′N)"], ["dms", "DD° MM′ SS″  (49°17′07″N)"], ["dd", "DD.DDDD°  (49.2853°)"], ["utm", "UTM  (10U 491234E 5459876N)"]].map(function(o){return '<option value="'+o[0]+'"'+(S.coord===o[0]?" selected":"")+'>'+o[1]+'</option>'}).join("")+'</select></div>'+
    '</div>'+
    '<div class="glabel">Receiver</div><div class="group">'+
    '<div class="row">Ship Hunter<span class="ok"><i></i>Connected</span></div>'+

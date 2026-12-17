@@ -1264,6 +1264,8 @@ html[data-panel] .ipad.bsheet.pclosed{--sh:0px}
 .pb .hd .pos{font:600 13px var(--font);color:var(--muted);margin-top:1px;font-variant-numeric:tabular-nums}
 .rsel{font:600 17px var(--font);color:var(--ink);background:#F1F2F4 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236E737A' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 10px center/16px;border:0;border-radius:12px;height:40px;padding:0 34px 0 14px;-webkit-appearance:none;appearance:none;cursor:pointer}
 .ipad.dark .rsel{background-color:rgba(255,255,255,.08);color:#E9ECEF}
+.ac .st .lage{font-size:14px;color:var(--muted);white-space:nowrap}.ac .st .lage.old{color:#D9480F;font-weight:700}
+#shiplist .ac .rt b{font-size:24px}
 </style>
 </head>
 <body>
@@ -1683,8 +1685,8 @@ function drawList(){
   var nA=SHIPS.filter(function(s){return s.src!=="cell"}).length,nC=SHIPS.length-nA;
   $("#lcount").innerHTML='<span><span class="chip">AIS</span><b>'+nA+'</b></span><span><span class="chip cell">CELL</span><b>'+nC+'</b></span>';
   $("#shiplist").innerHTML=arr.map(function(o){var s=o.s,d=dist(o.nm),mv=s.sog>=0.5;
-    return '<button class="ac" onclick="SH.openShip('+s.id+')">'+shipBadge(s,52)+'<div><b>'+nameOf(s)+'</b><div class="st"><i class="'+(mv?"mv":"")+'"></i>'+(mv?TYPES[s.type].t+" · "+spd(s.sog).v+" "+spd(0).u:TYPES[s.type].t+" · at anchor")+'<span class="chip'+(s.src==="cell"?" cell":"")+'">'+(s.src==="cell"?"CELL":"AIS")+'</span></div></div>'+
-      '<div class="rt"><b>'+d.v+' '+d.u+'</b><small>'+(ageCls(s.age)==="old"?'<span class="old">'+agoTxt(s.age)+'</span>':m3(bearing(me.pos,s.pos),me.pos))+'</small></div></button>'}).join("")}
+    return '<button class="ac" onclick="SH.openShip('+s.id+')">'+shipBadge(s,52)+'<div><b>'+nameOf(s)+'</b><div class="st"><i class="'+(mv?"mv":"")+'"></i>'+(mv?TYPES[s.type].t+" · "+spd(s.sog).v+" "+spd(0).u:TYPES[s.type].t+" · at anchor")+'<span class="chip'+(s.src==="cell"?" cell":"")+'">'+(s.src==="cell"?"CELL":"AIS")+'</span><span class="lage'+(ageCls(s.age)==="old"?" old":"")+'">'+agoTxt(s.age)+'</span></div></div>'+
+      '<div class="rt"><b>'+d.v+' '+d.u+'</b></div></button>'}).join("")}
 function openShip(id){tab("map");select(id,true)}
 
 // ---------- settings ----------

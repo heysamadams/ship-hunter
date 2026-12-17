@@ -789,9 +789,9 @@ button{font-family:var(--font);color:inherit}
 .leaf.zlow .dl{display:none}
 .ipad.dark .dl{color:#8EC3F0;text-shadow:0 0 3px #000,0 0 3px #000}
 
-.me .badge{width:54px;height:54px;background:var(--accent)}
-.me .badge svg{width:84%;height:84%;transform:rotate(var(--h,0deg))}
-.me .pulse{position:absolute;left:-27px;top:-27px;width:54px;height:54px;border-radius:50%;border:3px solid var(--accent);animation:ping 2s ease-out infinite}
+.me .badge{width:54px;height:54px;background:none!important;border:0!important;box-shadow:none!important;filter:drop-shadow(0 1px 3px rgba(0,0,0,.45))}
+.me .badge svg{width:100%;height:100%;transform:rotate(var(--h,0deg))}
+.me .pulse{position:absolute;left:-27px;top:-27px;width:54px;height:54px;border-radius:50%;border:3px solid #0A6CFF;animation:ping 2s ease-out infinite}
 @keyframes ping{from{opacity:.8;transform:scale(.9)}to{opacity:0;transform:scale(1.6)}}
 
 /* ship card */
@@ -1154,6 +1154,7 @@ function step(o,dt){ // move along route, back and forth
 // ---------- state ----------
 var S={hide:(function(){try{return JSON.parse(localStorage.getItem("sh_hide")||"{}")}catch(e){return{}}})(),sel:null,follow:null,followMe:false,units:"nm",labels:true,lanes:true,depth:true,routes:true,stations:true,dark:false,style:"chart"};
 var me=HELI;
+var AS365_SVG='<svg viewBox="-21 -21 42 42"><g transform="scale(0.072) rotate(90) translate(-252,-251)"><path d="M 249.414062 221.53125 C 243.707031 221.140625 238.152344 221.089844 232.574219 221.246094 C 232.609375 220.46875 232.320312 218.902344 233.542969 218.921875 C 233.542969 218.921875 245.140625 218.921875 245.140625 218.921875 C 251.246094 218.714844 262.332031 221.273438 268.429688 222.257812 C 268.777344 222.320312 269.050781 222.5625 269.167969 222.878906 Z M 399.21875 307.496094 L 399.21875 309.246094 L 436.886719 309.246094 L 436.886719 307.496094 L 427.402344 307.496094 L 427.402344 264.402344 C 444.699219 262.914062 480.683594 264.003906 497.664062 260.433594 L 497.664062 250.777344 C 494.171875 247.375 464.230469 248.03125 459.203125 247.523438 C 451.285156 247.453125 435.078125 246.851562 427.238281 246.164062 L 427.238281 203.070312 L 436.886719 203.070312 L 436.886719 201.316406 L 399.214844 201.316406 L 399.21875 203.070312 L 408.871094 203.070312 L 408.851562 243.394531 C 372.96875 238.636719 321.554688 231.40625 285.582031 226.402344 C 317.855469 193.664062 356.398438 152.234375 387.539062 118.617188 L 387.578125 111.210938 L 381.886719 106.011719 C 380.757812 104.976562 379.515625 106.039062 378.675781 106.949219 L 331.367188 157.878906 C 320.160156 169.808594 300.566406 190.835938 289.453125 202.914062 C 284.050781 208.824219 278.257812 215.796875 275.992188 223.773438 C 273.550781 223.03125 273.292969 223.207031 271.125 223.011719 C 271.085938 222.292969 271.386719 220.835938 270.34375 220.671875 C 270.34375 220.671875 254.304688 217.785156 254.304688 217.785156 C 258.441406 216.734375 257.789062 209.398438 253.300781 209.515625 C 253.300781 209.515625 231.171875 209.515625 231.171875 209.515625 C 226.28125 209.429688 226.121094 217.757812 230.972656 217.921875 C 230.46875 218.53125 230.734375 220.578125 230.671875 221.3125 C 228.085938 221.40625 225.492188 221.535156 222.867188 221.699219 C 212.4375 211.585938 126.558594 130.675781 116.722656 121.460938 L 108.820312 121.4375 L 102.714844 128.171875 C 131.492188 154.6875 175.980469 196.96875 204.625 222.742188 C 183.175781 223.261719 162.792969 228.472656 143.410156 237.421875 C 133.625 242.390625 109.628906 246.050781 117.011719 262.886719 C 121.214844 268.378906 128.074219 270.613281 134.296875 273.0625 C 162.570312 284.996094 184.285156 291.550781 214.207031 291.414062 C 181.726562 324.730469 150.550781 357.960938 119.5 391.953125 L 119.378906 399.945312 L 126.152344 406.019531 C 137.871094 393.484375 203.332031 323.019531 216.371094 308.996094 C 220.492188 304.195312 226.355469 298.0625 228.621094 291.988281 C 245.988281 292.324219 264.171875 291.417969 281.253906 286.730469 C 302.539062 306.894531 369.277344 370.8125 389.972656 389.242188 L 397.667969 389.355469 C 399.0625 387.597656 403.285156 384.664062 403.273438 382.125 C 372.199219 353.460938 327.984375 311.203125 296.15625 283.207031 C 321.117188 279.554688 383.21875 270.796875 408.882812 267.191406 L 408.882812 307.496094 Z M 399.21875 307.496094" fill="#0A6CFF" stroke="#fff" stroke-width="22" paint-order="stroke" stroke-linejoin="round"/></g></svg>';
 var HELI_SVG='<svg viewBox="-301 -273 600 600">'+document.getElementById('heli').innerHTML+'</svg>';
 function dist(nm){return S.units==="nm"?{v:nm<10?nm.toFixed(1):Math.round(nm),u:"nm"}:{v:(nm*1.852)<10?(nm*1.852).toFixed(1):Math.round(nm*1.852),u:"km"}}
 function b3(x){return String(((Math.round(x)%360)+360)%360).padStart(3,"0")+"°"}
@@ -1300,7 +1301,7 @@ function drawMap(){
       mk.m.setZIndexOffset(S.sel===s.id?900:0)}
     mk.v.setLatLngs(ageCls(s.age)!=="old"&&s.sog&&s.cog!=null?[s.pos,ahead(s.pos,s.cog,s.sog*0.1)]:[])});
   meMarker.setLatLng(me.pos);
-  meMarker.setIcon(L.divIcon({className:"",iconSize:[0,0],html:'<div class="mk me"><span class="pulse"></span><span class="badge" style="position:absolute;left:-27px;top:-27px;--h:'+me.cog+'deg">'+HELI_SVG+'</span></div>'}));
+  meMarker.setIcon(L.divIcon({className:"",iconSize:[0,0],html:'<div class="mk me"><span class="pulse"></span><span class="badge" style="position:absolute;left:-27px;top:-27px;--h:'+me.cog+'deg">'+AS365_SVG+'</span></div>'}));
   drawRings();
   if(S.follow){var f=byId(S.follow);if(f)map.panTo(aim(f.pos),{animate:true,duration:.8})}
   else if(S.followMe)map.panTo(me.pos,{animate:true,duration:.8});

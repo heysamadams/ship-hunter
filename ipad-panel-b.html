@@ -1208,6 +1208,7 @@ html[data-panel] .ipad.bsheet.pclosed{--sh:0px}
 .pb .lines .line{background:#F6F5F2;border:0!important;border-radius:12px;padding:0 14px!important;align-items:center}
 .pb .lines .line.m{background:#FBEFE6}
 .ipad.dark .pb .lines .line{background:rgba(255,255,255,.07)}
+.pb .hero>div{text-align:center}.pb .lines .line{justify-content:center}.pb .lines .line b:last-child{margin-right:0}
 </style>
 </head>
 <body>
@@ -1524,7 +1525,7 @@ function intercept(s){var la=me.pos[0]*Math.PI/180,rx=(s.pos[1]-me.pos[1])*60*Ma
   if(Math.abs(A)<1e-9)tt=B<0?-C/B:-1;else{var D=B*B-4*A*C;if(D<0)return null;var q=Math.sqrt(D),t1=(-B-q)/(2*A),t2=(-B+q)/(2*A);tt=Math.min(t1>0?t1:1e9,t2>0?t2:1e9);if(tt>=1e9)tt=-1}
   if(!(tt>0))return null;var px=rx+vx*tt,py=ry+vy*tt;return{crs:(Math.atan2(px,py)*180/Math.PI+360)%360,t:tt}}
 function panelAlt(s,o){var ic=intercept(s),vm=magvar(me.pos);o.it=ic?hms(ic.t):'–';o.ic=ic?b3(ic.crs):'–';o.icm=ic?b3(ic.crs-vm):'–';var X='<button class="fol'+(S.follow===s.id?' on':'')+'" onclick="SH.toggleFollow()">'+(S.follow===s.id?'Following':'Follow')+'</button><button class="x" aria-label="Close" onclick="SH.closeCard()"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 3l8 8M11 3l-8 8"/></svg></button>';
-  var src='<span class="chip'+(s.src==="cell"?" cell":"")+'">'+(s.src==="cell"?"Internet":"Receiver")+'</span>'+agoTxt(s.age)+(o.old?' · old':'');
+  var src='<span class="chip'+(s.src==="cell"?" cell":"")+'">'+(s.src==="cell"?"CELL":"AIS")+'</span>'+agoTxt(s.age)+(o.old?' · old':'');
   var sub=[o.st?'<b>'+o.st+'</b>':'',o.de?'To '+o.de:''].filter(Boolean).join(' · ');
   if(PANEL==="a")return '<div class="pv pa'+(o.old?' old':'')+'"><div class="hd">'+shipBadge(s,36)+'<div class="nm"><h3>'+esc(nameOf(s))+'</h3><div class="sub">'+sub+'</div></div>'+X+'</div>'+
     '<div class="hero"><div><span>TIME TO TARGET</span><b>'+o.ttt+'</b></div><div><span>DISTANCE</span><b>'+o.d.v+'<small>'+o.d.u+'</small></b></div></div>'+
@@ -1548,7 +1549,7 @@ function drawCard(){var s=byId(S.sel);if(!s)return;
   function deg(x){return x==null?"–":b3(x)}
   var alt=PANEL&&panelAlt(s,{d:d,ttt:(me.sog>5?hms(nm/me.sog):"–"),spd:(s.sog||0).toFixed(1),h:deg(s.hdg),c:(moving?deg(s.cog):"–"),hm:deg(s.hdg-vs),cm:(moving?deg(s.cog-vs):"–"),b:deg(brg),bm:deg(brg-v),st:navOf(s),de:s.dest?esc(s.dest):"",old:ac==="old"});
   if(alt){card.innerHTML=alt;var pvEl=card.querySelector('.pv'),hh=pvEl?pvEl.offsetHeight+36:card.scrollHeight;if(Math.abs((+card.dataset.pvh||0)-hh)>4){card.dataset.pvh=hh;document.documentElement.style.setProperty('--pvh',(hh+8)+'px')}return}
-  card.innerHTML='<div class="sp"><div class="g1">'+shipBadge(s,44)+'<div class="nm"><h3>'+esc(nameOf(s))+'</h3>'+(function(){var st=navOf(s),de=s.dest?esc(s.dest):'',a=[];if(st)a.push('<b>'+st+'</b>');if(de)a.push('To '+de);return '<div class="meta'+(ac==="old"?' old':'')+'">'+a.join('<span class="dot">·</span>')+'<span class="src"><span class="chip'+(s.src==="cell"?' cell':'')+'">'+(s.src==="cell"?'Internet':'Receiver')+'</span>'+agoTxt(s.age)+(ac==="old"?' · old':'')+'</span></div>'})()+'</div>'+
+  card.innerHTML='<div class="sp"><div class="g1">'+shipBadge(s,44)+'<div class="nm"><h3>'+esc(nameOf(s))+'</h3>'+(function(){var st=navOf(s),de=s.dest?esc(s.dest):'',a=[];if(st)a.push('<b>'+st+'</b>');if(de)a.push('To '+de);return '<div class="meta'+(ac==="old"?' old':'')+'">'+a.join('<span class="dot">·</span>')+'<span class="src"><span class="chip'+(s.src==="cell"?' cell':'')+'">'+(s.src==="cell"?'CELL':'AIS')+'</span>'+agoTxt(s.age)+(ac==="old"?' · old':'')+'</span></div>'})()+'</div>'+
    '<button class="fol'+(S.follow===s.id?' on':'')+'" onclick="SH.toggleFollow()">'+(S.follow===s.id?'Following':'Follow')+'</button>'+
    '<button class="x" aria-label="Close" onclick="SH.closeCard()"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 3l8 8M11 3l-8 8"/></svg></button></div>'+
    '<div class="g2"><div class="bigv"><span>Time to target</span><b>'+(me.sog>5?hms(nm/me.sog):"–")+'</b></div>'+
@@ -1598,7 +1599,7 @@ function setStyle(s){S.style=s;S.dark=s==="night";[dLo,dLoMid].concat(Object.key
 function drawList(){var arr=SHIPS.filter(function(s){return!S.hide[s.type]}).map(function(s){return{s:s,nm:nmBetween(me.pos,s.pos)}}).sort(function(a,b){return a.nm-b.nm});
   $("#shipsub").textContent=SHIPS.length+" in range, closest first";
   $("#shiplist").innerHTML=arr.map(function(o){var s=o.s,d=dist(o.nm),mv=s.sog>=0.5;
-    return '<button class="ac" onclick="SH.openShip('+s.id+')">'+shipBadge(s,52)+'<div><b>'+nameOf(s)+'</b><div class="st"><i class="'+(mv?"mv":"")+'"></i>'+(mv?TYPES[s.type].t+" · "+s.sog.toFixed(1)+" kn":TYPES[s.type].t+" · at anchor")+'<span class="chip'+(s.src==="cell"?" cell":"")+'">'+(s.src==="cell"?"Cell":"Direct")+'</span></div></div>'+
+    return '<button class="ac" onclick="SH.openShip('+s.id+')">'+shipBadge(s,52)+'<div><b>'+nameOf(s)+'</b><div class="st"><i class="'+(mv?"mv":"")+'"></i>'+(mv?TYPES[s.type].t+" · "+s.sog.toFixed(1)+" kn":TYPES[s.type].t+" · at anchor")+'<span class="chip'+(s.src==="cell"?" cell":"")+'">'+(s.src==="cell"?"CELL":"AIS")+'</span></div></div>'+
       '<div class="rt"><b>'+d.v+' '+d.u+'</b><small>'+(ageCls(s.age)==="old"?'<span class="old">'+agoTxt(s.age)+'</span>':m3(bearing(me.pos,s.pos),me.pos))+'</small></div></button>'}).join("")}
 function openShip(id){tab("map");select(id,true)}
 

@@ -1170,6 +1170,13 @@ html[data-panel] .ipad.bsheet.pclosed{--sh:0px}
 .pb .hd .fol{align-self:center}.pb .hd .x{align-self:center}
 .pb .hero{grid-template-columns:repeat(3,minmax(0,1fr))!important}
 .pb .hero b{font-size:56px!important;white-space:nowrap}
+
+.pb .hd>.badge{flex:none;margin-top:2px}
+.pb .hero{gap:8px!important;margin:12px 0 8px!important}
+.pb .hero>div{background:#F6F5F2;border-radius:12px;padding:8px 12px 10px}
+.pb .hero span{margin:0 0 2px!important;font:600 13px var(--font)!important;color:#6E737A!important}
+.pb .hero b{font-size:52px!important}
+.ipad.dark .pb .hero>div{background:rgba(255,255,255,.07)}
 </style>
 </head>
 <body>
@@ -1488,8 +1495,8 @@ function panelAlt(s,o){var X='<button class="fol'+(S.follow===s.id?' on':'')+'" 
     '<em class="t">TRUE</em><i>'+o.h+'</i><i>'+o.c+'</i><i rowspan="2">'+o.spd+'<small>kn</small></i>'+
     '<em class="m">MAG</em><i class="m">'+o.hm+'</i><i class="m">'+o.cm+'</i><i></i></div>'+
     '<div class="foot">'+src+'<span class="brg">BRG '+o.b+'T · '+o.bm+'M</span></div></div>';
-  if(PANEL==="b")return '<div class="pv pb'+(o.old?' old':'')+'"><div class="hd"><div class="nm"><h3>'+esc(nameOf(s))+'</h3><div class="sub">'+sub+'</div></div><span class="src">'+src+'</span>'+X+'</div>'+
-    '<div class="hero"><div><b>'+o.ttt+'</b><span>to target</span></div><div><b>'+o.d.v+'<small>'+o.d.u+'</small></b><span>away</span></div><div><b>'+o.spd+'<small>kn</small></b><span>speed</span></div></div>'+
+  if(PANEL==="b")return '<div class="pv pb'+(o.old?' old':'')+'"><div class="hd">'+shipBadge(s,40)+'<div class="nm"><h3>'+esc(nameOf(s))+'</h3><div class="sub">'+sub+'</div></div><span class="src">'+src+'</span>'+X+'</div>'+
+    '<div class="hero"><div><span>Time to target</span><b>'+o.ttt+'</b></div><div><span>Distance</span><b>'+o.d.v+'<small>'+o.d.u+'</small></b></div><div><span>Speed</span><b>'+o.spd+'<small>kn</small></b></div></div>'+
     '<div class="line t"><span>T</span>HDG <b>'+o.h+'</b>COG <b>'+o.c+'</b></div>'+
     '<div class="line m"><span>M</span>HDG <b>'+o.hm+'</b>COG <b>'+o.cm+'</b></div></div>';
   if(PANEL==="c")return '<div class="pv pc'+(o.old?' old':'')+'"><div class="hd">'+shipBadge(s,36)+'<div class="nm"><h3>'+esc(nameOf(s))+'</h3></div>'+X+'</div>'+

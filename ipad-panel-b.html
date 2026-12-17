@@ -1179,8 +1179,18 @@ html[data-panel] .ipad.bsheet.pclosed{--sh:0px}
 .ipad.dark .pb .hero>div{background:rgba(255,255,255,.07)}
 
 .pb .hero.h4{grid-template-columns:1.1fr 1fr 1fr 1fr!important}
-.pb .hero .int{background:#0A6CFF!important}.pb .hero .int span{color:rgba(255,255,255,.85)!important}.pb .hero .int b{color:#fff}.pb .hero .int small{color:rgba(255,255,255,.8)!important}
+
 .pb .line .ilbl{margin-left:auto;font-style:normal;font-size:12px;letter-spacing:.06em}.pb .line .iv{margin-right:0!important}
+
+/* B: T/M on the left, four boxes on the right */
+.pb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);column-gap:16px;align-items:start}
+.pb .hd{grid-column:1/-1}
+.pb .hero.h4{grid-column:2;grid-row:2;grid-template-columns:1fr 1fr!important;margin:10px 0 0!important}
+.pb .tm{grid-column:1;grid-row:2;display:grid;grid-template-columns:30px repeat(3,minmax(0,1fr));align-items:center;row-gap:6px;column-gap:6px;margin-top:10px;font-variant-numeric:tabular-nums}
+.pb .tm em{font:700 12px var(--font);font-style:normal;letter-spacing:.06em;color:var(--muted);text-align:right}
+.pb .tm b{font:800 28px var(--font);text-align:right;color:var(--ink);padding:6px 0;border-top:1px solid rgba(18,28,40,.1)}
+.pb .tm b.m{color:#C2410C}
+.pb .tm .bt,.pb .tm .bm{width:26px;height:26px;border-radius:7px;display:grid;place-items:center;font:800 14px var(--font);color:#fff;background:#0B2545}.pb .tm .bm{background:#C2410C}
 </style>
 </head>
 <body>
@@ -1507,8 +1517,9 @@ function panelAlt(s,o){var ic=intercept(s),vm=magvar(me.pos);o.it=ic?hms(ic.t):'
     '<div class="foot">'+src+'<span class="brg">BRG '+o.b+'T · '+o.bm+'M</span></div></div>';
   if(PANEL==="b")return '<div class="pv pb'+(o.old?' old':'')+'"><div class="hd">'+shipBadge(s,40)+'<div class="nm"><h3>'+esc(nameOf(s))+'</h3><div class="sub">'+sub+'</div></div><span class="src">'+src+'</span>'+X+'</div>'+
     '<div class="hero h4"><div class="int"><span>Intercept heading</span><b>'+o.icm+'<small>M</small></b></div><div><span>Time to target</span><b>'+o.it+'</b></div><div><span>Distance</span><b>'+o.d.v+'<small>'+o.d.u+'</small></b></div><div><span>Speed</span><b>'+o.spd+'<small>kn</small></b></div></div>'+
-    '<div class="line t"><span>T</span>HDG <b>'+o.h+'</b>COG <b>'+o.c+'</b><em class="ilbl">INTERCEPT</em><b class="iv">'+o.ic+'</b></div>'+
-    '<div class="line m"><span>M</span>HDG <b>'+o.hm+'</b>COG <b>'+o.cm+'</b><em class="ilbl">INTERCEPT</em><b class="iv">'+o.icm+'</b></div></div>';
+    '<div class="tm"><i></i><em>HDG</em><em>COG</em><em>INT</em>'+
+    '<span class="bt">T</span><b>'+o.h+'</b><b>'+o.c+'</b><b>'+o.ic+'</b>'+
+    '<span class="bm">M</span><b class="m">'+o.hm+'</b><b class="m">'+o.cm+'</b><b class="m">'+o.icm+'</b></div></div>';
   if(PANEL==="c")return '<div class="pv pc'+(o.old?' old':'')+'"><div class="hd">'+shipBadge(s,36)+'<div class="nm"><h3>'+esc(nameOf(s))+'</h3></div>'+X+'</div>'+
     '<div class="rows"><div class="r hero"><span>Time to target</span><b>'+o.ttt+'</b></div><div class="r hero"><span>Distance</span><b>'+o.d.v+' <small>'+o.d.u+'</small></b></div>'+
     '<div class="r"><span>Status</span><b class="tx">'+(o.st||'–')+'</b></div><div class="r"><span>Destination</span><b class="tx">'+(o.de||'–')+'</b></div>'+

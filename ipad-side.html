@@ -1339,7 +1339,7 @@ function addMarker(s){
   markers[s.id]={m:m,v:L.polyline([],{color:TYPES[s.type].c,weight:4,opacity:.9,lineCap:"round",interactive:false}).addTo(vectors),key:""};
 }
 var meMarker=L.marker([0,0],{icon:L.divIcon({className:"",iconSize:[0,0],html:""}),interactive:false,zIndexOffset:1000}).addTo(map);
-var meVec=L.polyline([],{color:"#0A6CFF",weight:4,dashArray:"2 8",lineCap:"round",interactive:false}).addTo(vectors);
+var meVec=L.polyline([],{color:"#0A6CFF",weight:3.5,lineCap:"round",interactive:false}).addTo(vectors);
 // range rings (sets change with zoom) and track pointer (2, 5 or 10 nm ahead), both set in Settings
 function lsg(k,d){try{var v=localStorage.getItem(k);return v==null?d:v}catch(e){return d}}function lss(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 S.rings=lsg("sh_rings","on")!=="off";S.ptr=+lsg("sh_ptr","5");

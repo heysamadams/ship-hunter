@@ -976,6 +976,9 @@ html,body{overscroll-behavior:none;-webkit-text-size-adjust:100%}
 .ipad.dark .sp tr.m td{color:#FF9A5C}.ipad.dark .sp .bigv{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.08)}
 .ipad.dark .sp .fol{background:rgba(255,255,255,.08);color:var(--ink);border-color:rgba(255,255,255,.12)}
 .gl2{display:flex;justify-content:space-between;align-items:center}.gl2 button{border:0;background:none;font:700 14px var(--font);color:#0A7CFF;text-transform:none;letter-spacing:0;cursor:pointer;padding:4px}
+.rlbl{position:absolute;transform:translate(-50%,-50%);font:800 13px var(--font);color:#0B2545;background:rgba(255,255,255,.85);padding:1px 6px;border-radius:7px;white-space:nowrap;pointer-events:none}
+.plbl{position:absolute;transform:translate(6px,-50%);font:800 13px var(--font);color:#fff;background:#FF6B1A;padding:1px 6px;border-radius:7px;white-space:nowrap;pointer-events:none}
+.ipad.dark .rlbl{background:rgba(20,24,30,.85);color:#E9ECEF}
 </style>
 </head>
 <body>
@@ -1216,6 +1219,16 @@ function addMarker(s){
 }
 var meMarker=L.marker([0,0],{icon:L.divIcon({className:"",iconSize:[0,0],html:""}),interactive:false,zIndexOffset:1000}).addTo(map);
 var meVec=L.polyline([],{color:"#FF6B1A",weight:4,dashArray:"2 8",lineCap:"round",interactive:false}).addTo(vectors);
+// range rings (5, 10, 25 nm) and track pointer (2, 5 or 10 nm ahead), both set in Settings
+function lsg(k,d){try{var v=localStorage.getItem(k);return v==null?d:v}catch(e){return d}}function lss(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+S.rings=lsg("sh_rings","on")!=="off";S.ptr=+lsg("sh_ptr","5");
+var RINGS=[5,10,25],ringLayer=L.layerGroup().addTo(map),ringC=[],ringL=[],ptrLbl=L.marker([0,0],{interactive:false,keyboard:false,icon:L.divIcon({className:"",iconSize:[0,0],html:""})});
+RINGS.forEach(function(n){ringC.push(L.circle([0,0],{radius:n*1852,color:"#0B2545",weight:1.6,opacity:.75,fill:false,interactive:false}).addTo(ringLayer));
+  ringL.push(L.marker([0,0],{interactive:false,keyboard:false,icon:L.divIcon({className:"",iconSize:[0,0],html:'<span class="rlbl">'+n+' nm</span>'})}).addTo(ringLayer))});
+function drawRings(){if(!S.rings){if(map.hasLayer(ringLayer))map.removeLayer(ringLayer)}else{if(!map.hasLayer(ringLayer))ringLayer.addTo(map);
+    RINGS.forEach(function(n,i){ringC[i].setLatLng(me.pos);ringL[i].setLatLng(ahead(me.pos,135,n))})}
+  if(S.ptr){var end=ahead(me.pos,me.cog,S.ptr);meVec.setLatLngs([me.pos,end]);ptrLbl.setLatLng(end);ptrLbl.setIcon(L.divIcon({className:"",iconSize:[0,0],html:'<span class="plbl">'+S.ptr+' nm</span>'}));if(!map.hasLayer(ptrLbl))ptrLbl.addTo(map)}
+  else{meVec.setLatLngs([]);if(map.hasLayer(ptrLbl))map.removeLayer(ptrLbl)}}
 
 function ahead(p,cog,nm){var r=Math.PI/180,d=nm/60;return[p[0]+d*Math.cos(cog*r),p[1]+d*Math.sin(cog*r)/Math.cos(p[0]*r)]}
 function drawMap(){
@@ -1229,7 +1242,7 @@ function drawMap(){
     mk.v.setLatLngs(ageCls(s.age)!=="old"&&s.sog&&s.cog!=null?[s.pos,ahead(s.pos,s.cog,s.sog*0.1)]:[])});
   meMarker.setLatLng(me.pos);
   meMarker.setIcon(L.divIcon({className:"",iconSize:[0,0],html:'<div class="mk me"><span class="pulse"></span><span class="badge" style="position:absolute;left:-27px;top:-27px;--h:'+me.cog+'deg">'+HELI_SVG+'</span></div>'}));
-  meVec.setLatLngs([me.pos,ahead(me.pos,me.cog,me.sog*0.05)]);
+  drawRings();
   if(S.follow){var f=byId(S.follow);if(f)map.panTo(aim(f.pos),{animate:true,duration:.8})}
   else if(S.followMe)map.panTo(me.pos,{animate:true,duration:.8});
 }
@@ -1298,6 +1311,8 @@ function drawSettings(){
    '<button class="row'+(S.depth?" on":"")+'" onclick="SH.toggleDepth()">Depth lines<span class="sw'+(S.depth?" on":"")+'"></span></button>'+
    '<button class="row'+(S.routes?" on":"")+'" onclick="SH.toggleRoutes()">Usual ship routes<span class="sw'+(S.routes?" on":"")+'"></span></button>'+
    '<button class="row'+(S.stations?" on":"")+'" onclick="SH.toggleStations()">Pilot boarding stations<span class="sw'+(S.stations?" on":"")+'"></span></button>'+
+   '<button class="row'+(S.rings?" on":"")+'" onclick="SH.toggleRings()">Range rings (5, 10, 25 nm)<span class="sw'+(S.rings?" on":"")+'"></span></button>'+
+   '<div class="row">Track pointer<span class="seg">'+[0,2,5,10].map(function(n){return '<button class="'+(S.ptr===n?"on":"")+'" onclick="SH.setPtr('+n+')">'+(n?n+' nm':'Off')+'</button>'}).join("")+'</span></div>'+
    '<button class="row act" onclick="SH.saveArea()">Save the area on screen for offline use</button></div></div>'+
    '<div><div class="glabel gl2">Ship types on the map<button onclick="SH.allTypes()">'+(Object.keys(S.hide).length?'Select all':'Deselect all')+'</button></div><div class="group">'+Object.keys(TYPES).map(function(k){var on=!S.hide[k];
      return '<button class="row'+(on?" on":"")+'" onclick="SH.toggleType(\''+k+'\')"><span><span class="tdot" style="background:'+TYPES[k].c+'"></span>'+TYPES[k].t+'</span><span class="sw'+(on?" on":"")+'"></span></button>'}).join("")+'</div></div>'+
@@ -1381,7 +1396,7 @@ setInterval(pollCell,30000);
 tick(0);setInterval(function(){tick(1)},1000);pollCell();
 fit();setTimeout(fit,60);
 
-window.SH={allTypes:function(){if(Object.keys(S.hide).length)S.hide={};else Object.keys(TYPES).forEach(function(k){S.hide[k]=1});try{localStorage.setItem("sh_hide",JSON.stringify(S.hide))}catch(e){}var c=byId(S.sel);if(c&&S.hide[c.type])closeCard();drawMap();drawList();drawSettings()},toggleType:function(k){if(S.hide[k])delete S.hide[k];else S.hide[k]=1;try{localStorage.setItem("sh_hide",JSON.stringify(S.hide))}catch(e){}var c=byId(S.sel);if(c&&S.hide[c.type])closeCard();drawMap();drawList();drawSettings()},toggleCell:function(){toggleCell()},cellStatus:function(){return cellStatus()},ships:function(){return SHIPS},closeCard:closeCard,toggleFollow:toggleFollow,openShip:openShip,setUnits:setUnits,toggleLabels:toggleLabels,toggleLanes:toggleLanes,toggleDepth:toggleDepth,toggleStations:toggleStations,toggleRoutes:toggleRoutes,saveArea:saveArea,setStyle:setStyle,toast:toast};
+window.SH={toggleRings:function(){S.rings=!S.rings;lss("sh_rings",S.rings?"on":"off");drawRings();drawSettings()},setPtr:function(n){S.ptr=n;lss("sh_ptr",String(n));drawRings();drawSettings()},allTypes:function(){if(Object.keys(S.hide).length)S.hide={};else Object.keys(TYPES).forEach(function(k){S.hide[k]=1});try{localStorage.setItem("sh_hide",JSON.stringify(S.hide))}catch(e){}var c=byId(S.sel);if(c&&S.hide[c.type])closeCard();drawMap();drawList();drawSettings()},toggleType:function(k){if(S.hide[k])delete S.hide[k];else S.hide[k]=1;try{localStorage.setItem("sh_hide",JSON.stringify(S.hide))}catch(e){}var c=byId(S.sel);if(c&&S.hide[c.type])closeCard();drawMap();drawList();drawSettings()},toggleCell:function(){toggleCell()},cellStatus:function(){return cellStatus()},ships:function(){return SHIPS},closeCard:closeCard,toggleFollow:toggleFollow,openShip:openShip,setUnits:setUnits,toggleLabels:toggleLabels,toggleLanes:toggleLanes,toggleDepth:toggleDepth,toggleStations:toggleStations,toggleRoutes:toggleRoutes,saveArea:saveArea,setStyle:setStyle,toast:toast};
 window.fitAll=fitAll;window.toggleStyleMenu=toggleStyleMenu;window.toggleFollowMe=toggleFollowMe;
 })();
 </script>

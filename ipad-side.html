@@ -1725,10 +1725,10 @@ function drawSettings(){
    '<div class="glabel">Display</div><div class="group">'+
    '<button class="row'+(S.dark?" on":"")+'" onclick="SH.setStyle(\''+(S.dark?"chart":"night")+'\')">Night Colours<span class="sw'+(S.dark?" on":"")+'"></span></button></div>'+
    '<div class="glabel">Units</div><div class="group">'+
-   '<div class="row ptrrow">Distance<span class="seg">'+[["nm", "Nautical Miles"], ["km", "Kilometres"], ["sm", "Statute Miles"]].map(function(o){return '<button class="'+(S.units===o[0]?"on":"")+'" onclick="SH.setUnits(\''+o[0]+'\')">'+o[1]+'</button>'}).join("")+'</span></div>'+
-   '<div class="row ptrrow">Speed<span class="seg">'+[["kn", "Knots"], ["kmh", "km/h"], ["mph", "mph"]].map(function(o){return '<button class="'+(S.spdu===o[0]?"on":"")+'" onclick="SH.setSpdu(\''+o[0]+'\')">'+o[1]+'</button>'}).join("")+'</span></div>'+
-   '<div class="row ptrrow">Time to Target<span class="seg">'+[["min", "12 min"], ["hm", "0:12"], ["hms", "0:12:30"]].map(function(o){return '<button class="'+(S.timeu===o[0]?"on":"")+'" onclick="SH.setTimeu(\''+o[0]+'\')">'+o[1]+'</button>'}).join("")+'</span></div>'+
-   '<div class="row ptrrow">Coordinates<span class="seg">'+[["ddm", "Deg Min"], ["dms", "Deg Min Sec"], ["dd", "Decimal"], ["utm", "UTM"]].map(function(o){return '<button class="'+(S.coord===o[0]?"on":"")+'" onclick="SH.setCoord(\''+o[0]+'\')">'+o[1]+'</button>'}).join("")+'</span></div>'+
+   '<div class="row">Distance<select class="rsel" onchange="SH.setUnits(this.value)">'+[["nm", "Nautical Miles"], ["km", "Kilometres"], ["sm", "Statute Miles"]].map(function(o){return '<option value="'+o[0]+'"'+(S.units===o[0]?" selected":"")+'>'+o[1]+'</option>'}).join("")+'</select></div>'+
+   '<div class="row">Speed<select class="rsel" onchange="SH.setSpdu(this.value)">'+[["kn", "Knots"], ["kmh", "km/h"], ["mph", "mph"]].map(function(o){return '<option value="'+o[0]+'"'+(S.spdu===o[0]?" selected":"")+'>'+o[1]+'</option>'}).join("")+'</select></div>'+
+   '<div class="row">Time to Target<select class="rsel" onchange="SH.setTimeu(this.value)">'+[["min", "12 min"], ["hm", "0:12"], ["hms", "0:12:30"]].map(function(o){return '<option value="'+o[0]+'"'+(S.timeu===o[0]?" selected":"")+'>'+o[1]+'</option>'}).join("")+'</select></div>'+
+   '<div class="row">Coordinates<select class="rsel" onchange="SH.setCoord(this.value)">'+[["ddm", "Deg Min"], ["dms", "Deg Min Sec"], ["dd", "Decimal"], ["utm", "UTM"]].map(function(o){return '<option value="'+o[0]+'"'+(S.coord===o[0]?" selected":"")+'>'+o[1]+'</option>'}).join("")+'</select></div>'+
    '</div>'+
    '<div class="glabel">Receiver</div><div class="group">'+
    '<div class="row">Ship Hunter<span class="ok"><i></i>Connected</span></div>'+

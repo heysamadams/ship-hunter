@@ -1096,6 +1096,7 @@ html,body{overscroll-behavior:none;-webkit-text-size-adjust:100%}
 .ipad:not(.bsheet) .sp .g1{grid-template-columns:40px minmax(0,1fr) auto}
 .ipad:not(.bsheet) .sp .g1 .nm{grid-column:1/-1;order:3}
 .ipad:not(.bsheet) .sp .g2 .bigv+.bigv{border-top:0!important}
+.row.ptrrow{flex-wrap:wrap;gap:8px}.ptrrow .seg{width:100%;grid-auto-columns:1fr}.ptrrow .seg button{padding:9px 0}
 </style>
 </head>
 <body>
@@ -1453,7 +1454,7 @@ function drawSettings(){
    '<button class="row'+(S.routes?" on":"")+'" onclick="SH.toggleRoutes()">Usual ship routes<span class="sw'+(S.routes?" on":"")+'"></span></button>'+
    '<button class="row'+(S.stations?" on":"")+'" onclick="SH.toggleStations()">Pilot boarding stations<span class="sw'+(S.stations?" on":"")+'"></span></button>'+
    '<button class="row'+(S.rings?" on":"")+'" onclick="SH.toggleRings()">Range rings (size follows zoom)<span class="sw'+(S.rings?" on":"")+'"></span></button>'+
-   '<div class="row">Track pointer<span class="seg">'+[0,2,5,10].map(function(n){return '<button class="'+(S.ptr===n?"on":"")+'" onclick="SH.setPtr('+n+')">'+(n?n+' nm':'Off')+'</button>'}).join("")+'</span></div>'+
+   '<div class="row ptrrow">Track vector (nm)<span class="seg">'+[0,1,2,5,10,25,50].map(function(n){return '<button class="'+(S.ptr===n?"on":"")+'" onclick="SH.setPtr('+n+')">'+(n?n:'Off')+'</button>'}).join("")+'</span></div>'+
    '<button class="row act" onclick="SH.saveArea()">Save the area on screen for offline use</button></div></div>'+
    '<div><div class="glabel gl2">Ship types on the map<button onclick="SH.allTypes()">'+(Object.keys(S.hide).length?'Select all':'Deselect all')+'</button></div><div class="group">'+Object.keys(TYPES).map(function(k){var on=!S.hide[k];
      return '<button class="row'+(on?" on":"")+'" onclick="SH.toggleType(\''+k+'\')"><span><span class="tdot" style="background:'+TYPES[k].c+'"></span>'+TYPES[k].t+'</span><span class="sw'+(on?" on":"")+'"></span></button>'}).join("")+'</div></div>'+

@@ -902,32 +902,70 @@ html,body{overscroll-behavior:none;-webkit-text-size-adjust:100%}
 @media (min-width:1001px) and (max-width:1250px){.tabs{left:auto;right:calc(100px + var(--sar));transform:none}}
 @media (max-width:640px){.grid,.cols{grid-template-columns:minmax(0,1fr)}}
 
-/* ---------- SEAiq-style ship panel down the left side, with a tab to hide it ---------- */
-.ipad{--pw:320px;--pl:calc(var(--pw) + 24px)}
-.ipad.pclosed{--pl:0px}
-.ipad .mcard{left:calc(12px + var(--sal));right:auto;top:calc(12px + var(--sat));bottom:calc(12px + var(--sab));width:var(--pw);max-height:none;
-  border-radius:28px;padding:16px;overflow-y:auto;overscroll-behavior:contain;opacity:1;transform:none;transition:transform .28s ease;z-index:20}
-.ipad.pclosed .mcard{transform:translateX(calc(-100% - 40px))}
-.ipad .mcard .big{flex-wrap:wrap;gap:4px 10px;margin:14px 0 10px}
-.ipad .mcard .big span{width:100%}
-.ipad .mcard .big b{font-size:38px}
-.ipad .mcard .stats{gap:8px}.ipad .mcard .stats div{padding:8px 10px}.ipad .mcard .stats b{font-size:20px}
-.ipad .mcard h3{font-size:22px}
-.pempty{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;height:100%;gap:10px;color:var(--muted);font-size:16px;line-height:1.45;padding:0 12px}
-.pempty svg{width:44px;height:44px;opacity:.55}
-.pempty b{color:var(--ink);font-size:19px}
-.phandle{position:absolute;z-index:21;top:50%;left:calc(var(--pl) + var(--sal) - 6px);width:30px;height:84px;margin-top:-42px;border-radius:0 16px 16px 0;
-  display:grid;place-items:center;cursor:pointer;padding:0;transition:left .28s ease;touch-action:none}
-.ipad.pclosed .phandle{left:var(--sal)}
-.phandle svg{width:18px;height:18px;transition:transform .28s}
-.ipad.pclosed .phandle svg{transform:rotate(180deg)}
-.ipad .pillbar{left:calc(20px + var(--sal) + var(--pl));transition:left .28s ease}
-.ipad .ownbar{top:calc(88px + var(--sat));left:calc(20px + var(--sal) + var(--pl));transform:none;transition:left .28s ease}
-.ipad.narrow .ownbar{left:calc(20px + var(--sal) + var(--pl))}
-.ipad .tabs{left:calc(50% + var(--pl) / 2);transition:left .28s ease}
-@media (max-width:1000px){.ipad .ownbar{left:calc(20px + var(--sal) + var(--pl))}}
-@media (min-width:1001px) and (max-width:1250px){.ipad .tabs{left:auto}}
+/* ---------- SEAiq-style ship panel on the right (about a third of the screen, like SEAiq), with a tab to hide it ---------- */
+.ipad{--pw:clamp(250px,33.6%,330px);--pr:calc(var(--pw) + var(--sar))}
+.ipad.pclosed{--pr:0px}
+.ipad .mcard{left:auto;right:var(--sar);top:0;bottom:0;width:var(--pw);max-height:none;border-radius:0;border-width:0 0 0 1px!important;
+  padding:calc(12px + var(--sat)) 12px calc(16px + var(--sab));overflow-y:auto;overscroll-behavior:contain;opacity:1;transform:none;transition:transform .28s ease;z-index:20}
+.ipad.pclosed .mcard{transform:translateX(calc(100% + var(--sar) + 4px))}
+.pempty{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;height:100%;gap:10px;color:var(--muted);font-size:16px;line-height:1.45;padding:0 8px}
+.pempty svg{width:44px;height:44px;opacity:.55}.pempty b{color:var(--ink);font-size:19px}
+.phandle{position:absolute;z-index:21;top:50%;right:calc(var(--pr) - 1px);width:30px;height:84px;margin-top:-42px;border-radius:16px 0 0 16px;
+  display:grid;place-items:center;cursor:pointer;padding:0;transition:right .28s ease;touch-action:none}
+.phandle svg{width:18px;height:18px;transition:transform .28s;transform:rotate(180deg)}
+.ipad.pclosed .phandle svg{transform:none}
+.ipad .mapbtns{right:calc(16px + var(--pr));transition:right .28s ease}
+.ipad .stylemenu{right:calc(88px + var(--pr))}
+.ipad .tabs{left:calc((100% - var(--pr)) / 2);transition:left .28s ease}
+@media (min-width:1001px) and (max-width:1250px){.ipad .tabs{left:calc((100% - var(--pr)) / 2);right:auto;transform:translateX(-50%)}}
+.ipad .ownbar{top:calc(88px + var(--sat));left:calc(20px + var(--sal));transform:none}
+.ipad .leaflet-control-attribution{margin-right:var(--pr)!important;transition:margin .28s}
 .ipad.dark .phandle{color:#E9ECEF}
+/* helicopter box on the left edge, readable at arm's length */
+.ipad .ownbar{display:block;left:calc(12px + var(--sal));top:calc(84px + var(--sat));width:212px;padding:12px 14px;border-radius:22px;gap:0}
+.ipad.narrow .ownbar{left:calc(12px + var(--sal))}
+.ownbar .oh{font:800 12px var(--font);letter-spacing:.08em;text-transform:uppercase;color:#C2410C}
+.ownbar .os{display:flex;align-items:baseline;justify-content:space-between;margin:2px 0 4px}
+.ownbar .os span{font:700 13px var(--font);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.ownbar .os b{font:800 40px var(--font);line-height:1.05;font-variant-numeric:tabular-nums}
+.ownbar .os b small{font-size:17px;color:var(--muted);margin-left:3px}
+.ownbar table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.ownbar th{font:700 11px var(--font);letter-spacing:.06em;color:var(--muted);text-align:right;padding:0 0 2px}
+.ownbar td{font:800 24px var(--font);text-align:right;padding:4px 0;border-top:1px solid rgba(18,28,40,.09)}
+.ownbar td:first-child{font:800 12px var(--font);letter-spacing:.06em;text-align:left;color:var(--muted)}
+.ownbar td.m{color:#C2410C}.ipad.dark .ownbar td.m{color:#FF9A5C}
+.ownbar .ov{font:600 12px var(--font);color:var(--muted);text-align:right;margin-top:2px}
+.ipad .pillbar{left:calc(12px + var(--sal));top:calc(12px + var(--sat))}
+.ipad .mapbtns{top:calc(12px + var(--sat))}
+/* panel content */
+.sp h3{margin:10px 0 0;font-size:23px;line-height:1.15;font-weight:800;letter-spacing:-.01em;white-space:normal;overflow-wrap:break-word;hyphens:manual}
+.sp .hd{display:flex;justify-content:space-between;align-items:center}
+.sp .hd .badge{width:40px;height:40px}.sp .x{width:36px;height:36px}
+.sp .sub{font-size:14px;color:var(--muted);margin-top:3px;font-weight:500}
+.sp .srcrow{margin:12px 0 0;display:flex;flex-direction:column;gap:2px;padding:9px 11px;border-radius:14px;background:#2E9E5B;color:#fff}
+.sp .srcrow.cell{background:#3B6FD8}
+.sp .srcrow b{font:800 13px var(--font);letter-spacing:.06em;text-transform:uppercase}
+.sp .srcrow span{font:800 20px var(--font)}
+.sp .srcrow.warn span::after{content:"  ●";color:#FFD166}
+.sp .oldbar{margin:8px 0 0;font-size:14px}
+.sp .bigv{margin:12px 0 0;padding:10px 12px;border-radius:16px;background:rgba(18,28,40,.055);border:1px solid rgba(18,28,40,.07)}
+.sp .bigv+.bigv{margin-top:8px}
+.sp .bigv span{display:block;font:700 12px var(--font);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.sp .bigv b{display:block;font:800 48px var(--font);letter-spacing:-.02em;line-height:1.05;font-variant-numeric:tabular-nums;color:var(--ink)}
+.sp .bigv b small{font-size:18px;font-weight:700;color:var(--muted);margin-left:3px}
+.sp .bigv em{display:block;font:600 13px var(--font);font-style:normal;color:var(--muted)}
+.sp table{width:100%;border-collapse:collapse;margin:12px 0 4px;font-variant-numeric:tabular-nums}
+.sp th{font:700 11px var(--font);letter-spacing:.06em;color:var(--muted);text-align:right;padding:0 2px 4px}
+.sp th:first-child{text-align:left}
+.sp td{font:800 23px var(--font);text-align:right;padding:6px 2px;border-top:1px solid rgba(18,28,40,.09);white-space:nowrap}
+.sp td:first-child{font:800 12px var(--font);letter-spacing:.06em;text-align:left;color:var(--muted)}
+.sp tr.t td:first-child{color:#0B2545}.sp tr.m td:first-child{color:#C2410C}
+.sp tr.m td{color:#C2410C}
+.sp .kv{display:flex;justify-content:space-between;gap:8px;font-size:17px;color:var(--muted);padding:6px 2px;border-top:1px solid rgba(18,28,40,.09)}
+.sp .kv b{color:var(--ink);text-align:right;overflow-wrap:anywhere}
+.sp .follow{margin-top:10px;padding:10px 12px}.sp .follow b{font-size:16px}.sp .follow small{font-size:12.5px}
+.ipad.dark .sp tr.t td:first-child{color:#E9ECEF}.ipad.dark .sp tr.m td{color:#FF9A5C}
+.ipad.dark .sp .bigv{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.08)}
 </style>
 </head>
 <body>
@@ -1191,7 +1229,7 @@ var card=$("#mcard");
 // upright screens: the ship card covers the lower map, so keep the ship centred in the map that is still visible
 function aim(ll,z){var el=$("#mcard")||document.querySelector(".mcard"),W=map.getSize().x,H=map.getSize().y;z=z==null?map.getZoom():z;
   if(!el||ipad.classList.contains("pclosed"))return L.latLng(ll);
-  var right=el.offsetLeft+el.offsetWidth;return map.unproject(map.project(ll,z).subtract([right/2,0]),z);
+  var left=el.offsetLeft;return map.unproject(map.project(ll,z).add([(W-left)/2,0]),z);
   var ob=$("#ownbar"),top=ob?ob.offsetTop+ob.offsetHeight:100,ty=(top+el.offsetTop)/2,p=map.project(ll,z).add([0,H/2-ty]);return map.unproject(p,z)}
 function select(id,fly){S.sel=id;if(S.follow&&S.follow!==id)S.follow=null;
   var s=byId(id);if(fly&&s){var zz=Math.max(map.getZoom(),13);setTimeout(function(){map.flyTo(aim(s.pos,zz),zz,{duration:.8})},0)}
@@ -1202,7 +1240,7 @@ function togglePanel(open){var c=open==null?!ipad.classList.contains("pclosed"):
 function lsSet2(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 // swipe the panel left to hide it, or the tab right to bring it back
 (function(){var x0=null;function down(e){x0=e.clientX}function up(e){if(x0==null)return;var dx=e.clientX-x0;x0=null;
-  if(dx<-60)togglePanel(false);else if(dx>40&&ipad.classList.contains("pclosed"))togglePanel(true)}
+  if(dx>60)togglePanel(false);else if(dx<-40&&ipad.classList.contains("pclosed"))togglePanel(true)}
   card.addEventListener("pointerdown",down);card.addEventListener("pointerup",up);
   var h=document.getElementById("phandle");h.addEventListener("pointerdown",down);
   h.addEventListener("pointerup",function(e){if(x0!=null&&Math.abs(e.clientX-x0)<12){x0=null;togglePanel()}else up(e)});
@@ -1210,17 +1248,23 @@ function lsSet2(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 try{if(localStorage.getItem("sh_panel")==="closed")ipad.classList.add("pclosed")}catch(e){}
 drawEmpty();
 function drawCard(){var s=byId(S.sel);if(!s)return;
-  var nm=nmBetween(me.pos,s.pos),d=dist(nm),moving=s.sog>=0.5,ac=ageCls(s.age);
-  card.innerHTML='<div class="top">'+shipBadge(s,56)+'<div style="min-width:0"><h3>'+nameOf(s)+'</h3><div class="sub">'+TYPES[s.type].t+(s.len?' · '+s.len+' m':'')+'</div>'+
-   '<div class="chips"><span class="chip'+(s.src==="cell"?" cell":"")+'">'+(s.src==="cell"?"AIS cell":"AIS direct")+'</span><span class="chip age '+ac+'">'+agoTxt(s.age)+'</span></div></div>'+
+  var nm=nmBetween(me.pos,s.pos),d=dist(nm),moving=s.sog>=0.5,ac=ageCls(s.age),brg=bearing(me.pos,s.pos),v=magvar(me.pos),vs=magvar(s.pos);
+  function deg(x){return x==null?"–":b3(x)}
+  card.innerHTML='<div class="sp"><div class="hd">'+shipBadge(s,40)+
    '<button class="x" aria-label="Close" onclick="SH.closeCard()"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 3l8 8M11 3l-8 8"/></svg></button></div>'+
-   (ac==="old"?'<div class="oldbar">Old signal. Last heard '+agoTxt(s.age)+', the ship may have moved.</div>':'')+
-   '<div class="big"><span>From you</span><b>'+d.v+'<small>'+d.u+'</small></b><em>'+m3(bearing(me.pos,s.pos),me.pos)+'</em></div>'+
-   '<div class="ttt">Time to target <b>'+(me.sog>5?hms(nm/me.sog):"–")+'</b> at your '+Math.round(me.sog)+' kn</div>'+
-   '<div class="stats"><div><span>Heading</span><b>'+m3(s.hdg,s.pos)+'</b></div><div><span>Course</span><b>'+(moving?m3(s.cog,s.pos):"–")+'</b></div><div><span>Speed</span><b>'+(s.sog||0).toFixed(1)+'<small>kn</small></b></div></div>'+
-   '<div class="truel">True: heading <b>'+t3(s.hdg)+'</b> · course <b>'+(moving?t3(s.cog):"–")+'</b></div>'+
-   (s.dest?'<div class="dest">Going to <b>'+s.dest+'</b></div>':(moving?'':'<div class="dest"><b>At anchor</b></div>'))+
-   '<button class="follow'+(S.follow===s.id?' on':'')+'" onclick="SH.toggleFollow()"><div><b>Follow</b><small>Keep this ship in the middle of the map</small></div><span class="sw"></span></button>'}
+   '<h3>'+esc(nameOf(s))+'</h3><div class="sub">'+TYPES[s.type].t+(s.len?' · '+s.len+' m':'')+'</div>'+
+   '<div class="srcrow'+(s.src==="cell"?" cell":"")+(ac==="warn"?" warn":"")+'"><b>'+(s.src==="cell"?"Internet AIS (cell)":"Our receiver (direct)")+'</b><span>Heard '+agoTxt(s.age)+'</span></div>'+
+   (ac==="old"?'<div class="oldbar">Old signal. The ship may have moved.</div>':'')+
+   '<div class="bigv"><span>Time to target</span><b>'+(me.sog>5?hms(nm/me.sog):"–")+'</b><em>at your '+Math.round(me.sog)+' kn</em></div>'+
+   '<div class="bigv"><span>Distance</span><b>'+d.v+'<small>'+d.u+'</small></b></div>'+
+   '<table><tr><th></th><th>HDG</th><th>COG</th><th>BRG</th></tr>'+
+   '<tr class="t"><td>TRUE</td><td>'+deg(s.hdg)+'</td><td>'+(moving?deg(s.cog):"–")+'</td><td>'+deg(brg)+'</td></tr>'+
+   '<tr class="m"><td>MAG</td><td>'+deg(s.hdg-vs)+'</td><td>'+(moving?deg(s.cog-vs):"–")+'</td><td>'+deg(brg-v)+'</td></tr></table>'+
+   '<div class="kv">Speed<b>'+(s.sog||0).toFixed(1)+' kn</b></div>'+
+   (s.dest?'<div class="kv">Going to<b>'+esc(s.dest)+'</b></div>':(moving?'':'<div class="kv">Status<b>At anchor</b></div>'))+
+   '<div class="kv">MMSI<b>'+s.id+'</b></div>'+
+   '<button class="follow'+(S.follow===s.id?' on':'')+'" onclick="SH.toggleFollow()"><div><b>Follow</b><small>Keep this ship centred</small></div><span class="sw"></span></button></div>'}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function toggleFollow(){S.follow=S.follow===S.sel?null:S.sel;if(S.follow){S.followMe=false;$("#locfab").classList.remove("on")}drawCard();drawMap();
   toast(S.follow?"Following "+nameOf(byId(S.follow)):"Stopped following")}
 function toggleFollowMe(){S.followMe=!S.followMe;if(S.followMe){S.follow=null;map.flyTo(me.pos,Math.max(map.getZoom(),12),{duration:.8})}
@@ -1291,7 +1335,10 @@ function tick(dt){step(HELI,dt*SIM);SHIPS.forEach(function(s){if(s.live){s.cAge=
     if(!s.live&&!s.silent&&!(S.cellLive&&cell.ok)&&Math.random()<1/40){s.cAge=0;report(s);s.cRep=s.rep}
     showSrc(s)});
   $("#livetxt").textContent="Live · "+SHIPS.length+" ships"+(S.cellLive&&cell.ok?"":S.cellLive?" · no internet AIS":"");
-  $("#ownbar").innerHTML='<div><span>My course</span><b>'+m3(me.cog,me.pos)+'</b></div><div><span>My speed</span><b>'+Math.round(me.sog)+'<small>kn</small></b></div><div class="var">Var '+magvar(me.pos).toFixed(1)+'°E</div>';
+  var mv=magvar(me.pos),mh=me.cog+3; // heading: simulated small crab angle; the real app reads it from the iPad's compass
+  $("#ownbar").innerHTML='<div class="oh">Helicopter</div><div class="os"><span>Speed</span><b>'+Math.round(me.sog)+'<small>kn</small></b></div>'+
+    '<table><tr><th></th><th>TRUE</th><th>MAG</th></tr><tr><td>TRK</td><td>'+b3(me.cog)+'</td><td class="m">'+b3(me.cog-mv)+'</td></tr>'+
+    '<tr><td>HDG</td><td>'+b3(mh)+'</td><td class="m">'+b3(mh-mv)+'</td></tr></table><div class="ov">Var '+mv.toFixed(1)+'°E</div>';
   drawMap();if(S.sel)drawCard();
   if($(".view[data-v=ships]").classList.contains("on"))drawList();
   var mc=$("#msgcount");if(mc)mc.textContent=msgs.toLocaleString()}

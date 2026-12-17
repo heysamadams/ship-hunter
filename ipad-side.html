@@ -1106,9 +1106,9 @@ html,body{overscroll-behavior:none;-webkit-text-size-adjust:100%}
 .attr2{display:none;position:absolute;right:0;bottom:var(--sh,0px);z-index:3;font:11px var(--font);background:rgba(255,255,255,.7);padding:1px 5px;color:#333;pointer-events:none}
 .map.trackup .attr2{display:block}.attr2 a{color:inherit;text-decoration:none}
 
-.orfab{display:none!important;background:#3A424C!important;box-shadow:0 2px 8px rgba(0,0,0,.35)!important;border:0!important;color:#fff;position:relative}
-.orfab.on{display:grid!important}
-.orfab svg{width:36px!important;height:36px!important;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+.orfab{display:none!important;position:relative}
+.orfab.on{display:grid!important;color:#1B2230}.ipad.dark .orfab.on{color:#E9ECEF}
+.orfab svg{width:30px!important;height:30px!important;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
 .orfab .needle{transform:translate(-50%,-50%) rotate(calc(-1 * var(--brg,0deg)));transition:transform .8s linear}
 .orfab .nup{display:none}.orfab.north .nup{display:block}.orfab.north .needle{display:none}
 
@@ -1192,9 +1192,7 @@ html[data-panel] .ipad.bsheet.pclosed{--sh:0px}
 .pb .tm b.m{color:#C2410C}
 .pb .tm .bt,.pb .tm .bm{width:26px;height:26px;border-radius:7px;display:grid;place-items:center;font:800 14px var(--font);color:#fff;background:#0B2545}.pb .tm .bm{background:#C2410C}
 
-#locfab{background:#16202B!important;color:#fff!important;border-radius:12px!important;border:0!important;box-shadow:0 2px 8px rgba(0,0,0,.3)!important}
-#locfab svg{width:26px!important;height:26px!important}
-#locfab.on{color:#4DA8FF!important}
+
 
 .pb .lines{grid-column:1;grid-row:2;margin-top:10px}
 .pb .lines .line{padding:10px 0}
@@ -1209,6 +1207,34 @@ html[data-panel] .ipad.bsheet.pclosed{--sh:0px}
 .pb .lines .line.m{background:#FBEFE6}
 .ipad.dark .pb .lines .line{background:rgba(255,255,255,.07)}
 .pb .hero>div{text-align:center}.pb .lines .line{justify-content:center}.pb .lines .line b:last-child{margin-right:0}
+
+/* helicopter strip v2: thin white bar, three boxes like the ship panel */
+#ownbar.strip{background:#fff!important;-webkit-backdrop-filter:none;backdrop-filter:none;gap:8px;padding:calc(8px + var(--sat)) calc(12px + var(--sar)) 8px calc(12px + var(--sal));box-shadow:0 4px 16px rgba(0,0,0,.12)!important}
+#ownbar.strip .hb{flex:1 1 0;min-width:0;display:flex;flex-direction:row!important;align-items:center!important;justify-content:center;gap:8px;background:#F6F5F2;border-radius:12px;height:46px;font-variant-numeric:tabular-nums}
+#ownbar.strip .hb.m{background:#FBEFE6}
+#ownbar.strip .hb span{font:600 14px var(--font)!important;letter-spacing:0!important;text-transform:none!important;color:var(--muted)!important}
+#ownbar.strip .hb b{font:800 28px var(--font);color:var(--ink);line-height:1}
+#ownbar.strip .hb b small{font-size:14px;color:var(--muted);margin-left:3px}
+#ownbar.strip .hb.m b{color:#C2410C}
+#ownbar.strip .hb i{position:static!important;flex:none;width:22px;height:22px;border-radius:6px;display:grid;place-items:center;font:800 13px var(--font);font-style:normal;color:#fff;background:#0B2545}
+#ownbar.strip .hb.m i{background:#C2410C}
+.ipad.dark #ownbar.strip{background:#1C232C!important}.ipad.dark #ownbar.strip .hb{background:rgba(255,255,255,.07)}
+.ipad{--strip:calc(var(--sat) + 62px)}
+
+/* two-finger measure */
+.meas{position:fixed;inset:0;z-index:6;pointer-events:none;display:none}
+.meas svg{position:absolute;inset:0}
+.meas .ln{stroke:#fff;stroke-width:7;fill:none;stroke-linecap:round}
+.meas .lf{stroke:#0B2545;stroke-width:3;fill:none;stroke-linecap:round}
+.meas .mbox{position:absolute;transform:translate(-50%,-50%);background:#fff;border-radius:14px;padding:8px;box-shadow:0 6px 20px rgba(0,0,0,.25);display:grid;gap:5px;min-width:190px;font-variant-numeric:tabular-nums}
+.meas .mrow{display:flex;align-items:center;gap:8px;background:#F6F5F2;border-radius:9px;padding:4px 10px;justify-content:center}
+.meas .mrow.m{background:#FBEFE6}
+.meas .mrow i{width:20px;height:20px;border-radius:6px;display:grid;place-items:center;font:800 12px var(--font);font-style:normal;color:#fff;background:#0B2545}
+.meas .mrow.m i{background:#C2410C}
+.meas .mrow b{font:800 24px var(--font);color:var(--ink);line-height:1.1}.meas .mrow.m b{color:#C2410C}
+.meas .mrow em{font:600 14px var(--font);font-style:normal;color:var(--muted)}
+.meas .mrow span{font:600 12px var(--font);color:var(--muted)}
+.meas .mrow b small{font-size:13px;color:var(--muted);margin-left:3px}
 </style>
 </head>
 <body>
@@ -1237,7 +1263,7 @@ html[data-panel] .ipad.bsheet.pclosed{--sh:0px}
           <button class="fab" id="setfab" aria-label="Settings" onclick="tab('settings')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
           <button class="fab" aria-label="Show all ships" onclick="fitAll()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
           <button class="fab" id="stylefab" aria-label="Choose map type" onclick="toggleStyleMenu(event)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 12.5l9 5 9-5"/><path d="M3 16.5l9 5 9-5" opacity=".6"/></svg></button>
-          <button class="fab" id="locfab" aria-label="Centre on the helicopter" onclick="toggleFollowMe()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="6.5"/><path d="M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4"/></svg></button><button class="fab orfab" id="orfab" aria-label="Track up or north up" onclick="toggleOrient()"><svg class="needle" viewBox="-12 -12 24 24"><path d="M0,-10.5 L3.6,0 L-3.6,0Z" fill="#FF3B30" stroke="#1B1F24" stroke-width=".7" stroke-linejoin="round"/><path d="M0,10.5 L3.6,0 L-3.6,0Z" fill="#C9CED6" stroke="#1B1F24" stroke-width=".7" stroke-linejoin="round"/><path d="M0,10.5 L3.6,0 L0,0Z" fill="#9AA1AB"/><circle r="1.9" fill="#fff" stroke="#1B1F24" stroke-width=".8"/></svg><svg class="nup" viewBox="-12 -12 24 24"><path d="M0,-11 L4.5,-3 L-4.5,-3Z" fill="#FF3B30"/><text x="0" y="9" text-anchor="middle" font-family="Inter,Arial" font-weight="800" font-size="11" fill="#fff">N</text></svg></button>
+          <button class="fab" id="locfab" aria-label="Centre on the helicopter" onclick="toggleFollowMe()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="6.5"/><path d="M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4"/></svg></button><button class="fab orfab" id="orfab" aria-label="Track up or north up" onclick="toggleOrient()"><svg class="needle" viewBox="-12 -12 24 24" fill="none" stroke-linejoin="round"><circle r="10.5" stroke="currentColor" stroke-width="1.6" opacity=".35"/><path d="M0,-8.5 L3.4,0 L-3.4,0Z" fill="#FF3B30" stroke="#FF3B30" stroke-width="1.4"/><path d="M0,8.5 L3.4,0 L-3.4,0Z" stroke="currentColor" stroke-width="1.8"/></svg><svg class="nup" viewBox="-12 -12 24 24"><path d="M0,-11 L4.5,-3 L-4.5,-3Z" fill="#FF3B30"/><text x="0" y="9" text-anchor="middle" font-family="Inter,Arial" font-weight="800" font-size="11" fill="currentColor">N</text></svg></button>
         </div>
         <div class="stylemenu glass" id="stylemenu"></div>
         <div class="mcard" id="mcard"></div>
@@ -1534,8 +1560,8 @@ function panelAlt(s,o){var ic=intercept(s),vm=magvar(me.pos);o.it=ic?hms(ic.t):'
     '<em class="m">MAG</em><i class="m">'+o.hm+'</i><i class="m">'+o.cm+'</i><i></i></div>'+
     '<div class="foot">'+src+'<span class="brg">BRG '+o.b+'T · '+o.bm+'M</span></div></div>';
   if(PANEL==="b")return '<div class="pv pb'+(o.old?' old':'')+'"><div class="hd">'+shipBadge(s,40)+'<div class="nm"><h3>'+esc(nameOf(s))+'</h3><div class="sub">'+sub+'</div></div><span class="src">'+src+'</span>'+X+'</div>'+
-    '<div class="hero h4"><div><span>Intercept heading</span><b>'+o.icm+'<small>M</small></b></div><div><span>Distance</span><b>'+o.d.v+'<small>'+o.d.u+'</small></b></div>'+
-    '<div><span>Ship speed</span><b>'+o.spd+'<small>kn</small></b></div><div><span>Time to target</span><b>'+o.it+'</b></div></div>'+
+    '<div class="hero h4"><div><span>Ship speed</span><b>'+o.spd+'<small>kn</small></b></div><div><span>Distance</span><b>'+o.d.v+'<small>'+o.d.u+'</small></b></div>'+
+    '<div><span>Intercept heading</span><b>'+o.icm+'<small>M</small></b></div><div><span>Time to target</span><b>'+o.it+'</b></div></div>'+
     '<div class="lines"><div class="line t"><span>T</span>HDG <b>'+o.h+'</b>COG <b>'+o.c+'</b></div>'+
     '<div class="line m"><span>M</span>HDG <b>'+o.hm+'</b>COG <b>'+o.cm+'</b></div></div></div>';
   if(PANEL==="c")return '<div class="pv pc'+(o.old?' old':'')+'"><div class="hd">'+shipBadge(s,36)+'<div class="nm"><h3>'+esc(nameOf(s))+'</h3></div>'+X+'</div>'+
@@ -1646,6 +1672,45 @@ function tab(t){ipad.dataset.tab=t;document.querySelectorAll(".view").forEach(fu
 document.querySelectorAll("#tabs button").forEach(function(b){b.onclick=function(){tab(b.dataset.t)}});
 var tt;function toast(m){var e=$("#toast");e.textContent=m;e.classList.add("on");clearTimeout(tt);tt=setTimeout(function(){e.classList.remove("on")},1800)}
 
+
+// ---------- two-finger measure (ForeFlight style): hold two fingers still on the map ----------
+var MS={a:null,b:null,on:false,t0:0,p0:null,timer:null,el:null};
+function msRot(){var box=document.querySelector(".map");return box.classList.contains("trackup")?brgU:0}
+function msGeo(){var L_=$("#leaf"),r=L_.getBoundingClientRect();return{cx:r.left+r.width/2,cy:r.top+r.height/2,hw:L_.offsetWidth/2,hh:L_.offsetHeight/2,a:msRot()*Math.PI/180}}
+function scrToLL(x,y){var g=msGeo(),dx=x-g.cx,dy=y-g.cy,c=Math.cos(g.a),s_=Math.sin(g.a);var p=L.point(dx*c-dy*s_+g.hw,dx*s_+dy*c+g.hh);var ll=map.containerPointToLatLng(p);return[ll.lat,ll.lng]}
+function llToScr(ll){var g=msGeo(),p=map.latLngToContainerPoint(ll),dx=p.x-g.hw,dy=p.y-g.hh,c=Math.cos(-g.a),s_=Math.sin(-g.a);return[g.cx+dx*c-dy*s_,g.cy+dx*s_+dy*c]}
+function msTouches(e){var t=e.touches;return[[t[0].clientX,t[0].clientY],[t[1].clientX,t[1].clientY]]}
+function msClear(){MS.on=false;MS.a=MS.b=null;if(MS.el)MS.el.style.display="none"}
+function drawMeasure(){if(!MS.a||!MS.b)return;var el=MS.el;if(!el){el=MS.el=document.createElement("div");el.className="meas";document.body.appendChild(el)}
+  var A=llToScr(MS.a),B=llToScr(MS.b),mx=(A[0]+B[0])/2,my=(A[1]+B[1])/2,d=nmBetween(MS.a,MS.b);
+  // bearing from the end nearer the top of the screen is ambiguous, so show both ways: first finger -> second, and back
+  var t1=bearing(MS.a,MS.b),t2=bearing(MS.b,MS.a),v=magvar(MS.a),sh=S.sel&&byId(S.sel),sp=sh&&sh.sog>0.5?sh.sog:0;
+  var tm=sp?hms(d/sp):"–";
+  var x=function(p){return'<path d="M'+(p[0]-14)+' '+p[1]+'h28M'+p[0]+' '+(p[1]-14)+'v28" /><circle cx="'+p[0]+'" cy="'+p[1]+'" r="9"/>'};
+  el.innerHTML='<svg width="100%" height="100%"><g class="ln"><line x1="'+A[0]+'" y1="'+A[1]+'" x2="'+B[0]+'" y2="'+B[1]+'"/>'+x(A)+x(B)+'</g><g class="lf"><line x1="'+A[0]+'" y1="'+A[1]+'" x2="'+B[0]+'" y2="'+B[1]+'"/>'+x(A)+x(B)+'</g></svg>'+
+    '<div class="mbox" style="left:'+mx+'px;top:'+my+'px">'+
+    '<div class="mrow t"><i>T</i><b>'+b3(t1)+'</b><em>'+b3(t2)+'</em></div><div class="mrow m"><i>M</i><b>'+b3(t1-v)+'</b><em>'+b3(t2-v)+'</em></div>'+
+    '<div class="mrow"><span>Distance</span><b>'+(d<10?d.toFixed(1):Math.round(d))+'<small>nm</small></b></div>'+
+    '<div class="mrow"><span>'+(sp?'Time at '+sp.toFixed(1)+' kn':'Select a ship for time')+'</span><b>'+tm+'</b></div></div>';
+  el.style.display="block"}
+(function(){var box=document.querySelector(".map");
+  function cancelHold(){clearTimeout(MS.timer);MS.timer=null;MS.p0=null}
+  box.addEventListener("touchstart",function(e){
+    if(e.touches.length===1&&MS.a&&!MS.on){msClear()}
+    if(e.touches.length===2){MS.p0=msTouches(e);clearTimeout(MS.timer);
+      MS.timer=setTimeout(function(){MS.timer=null;if(!MS.p0)return;MS.on=true;map.dragging.disable();var p=MS.cur||MS.p0;MS.a=scrToLL(p[0][0],p[0][1]);MS.b=scrToLL(p[1][0],p[1][1]);drawMeasure()},300)}
+    else if(e.touches.length>2)cancelHold()},{capture:true,passive:true});
+  // while waiting to see if the fingers stay still, and while measuring, keep the map from zooming
+  function mv(e){if(!(MS.on||MS.timer))return;
+    if(e.touches&&e.touches.length===2){MS.cur=msTouches(e);if(MS.timer){var m=Math.max(Math.hypot(MS.cur[0][0]-MS.p0[0][0],MS.cur[0][1]-MS.p0[0][1]),Math.hypot(MS.cur[1][0]-MS.p0[1][0],MS.cur[1][1]-MS.p0[1][1]));if(m>14){cancelHold();return}}
+      if(MS.on){MS.a=scrToLL(MS.cur[0][0],MS.cur[0][1]);MS.b=scrToLL(MS.cur[1][0],MS.cur[1][1]);drawMeasure()}}
+    if(e.pointerType==="touch"||e.touches){e.stopImmediatePropagation();if(MS.on&&e.cancelable)e.preventDefault()}}
+  window.addEventListener("touchmove",mv,{capture:true,passive:false});
+  window.addEventListener("pointermove",function(e){if(e.pointerType==="touch"&&(MS.on||MS.timer))e.stopImmediatePropagation()},true);
+  window.addEventListener("touchend",function(e){if(e.touches.length<2){cancelHold();if(MS.on){MS.on=false;setTimeout(function(){map.dragging.enable()},50)}}},true);
+  map.on("move zoom",drawMeasure);
+})();
+
 // ---------- live loop ----------
 var msgs=1284;
 function tick(dt){step(HELI,dt*SIM);SHIPS.forEach(function(s){if(s.live){s.cAge=(Date.now()-s.seen)/1000;showSrc(s);return}step(s.sim,dt*SIM);s.dAge+=dt;s.cAge+=dt;
@@ -1654,12 +1719,9 @@ function tick(dt){step(HELI,dt*SIM);SHIPS.forEach(function(s){if(s.live){s.cAge=
     showSrc(s)});
   $("#livetxt").textContent="Live · "+SHIPS.length+" ships"+(S.cellLive&&cell.ok?"":S.cellLive?" · no internet AIS":"");
   var mv=magvar(me.pos),mh=me.cog+3; // heading: simulated small crab angle; the real app reads it from the iPad's compass
-  $("#ownbar").innerHTML='<div class="sspd"><span>Helicopter speed</span><b>'+Math.round(me.sog)+'<small>kn</small></b><em>Var '+mv.toFixed(1)+'°E</em></div>'+
-    '<table><tr><th></th><th>TRK</th><th>HDG</th></tr><tr class="t"><td>TRUE</td><td>'+b3(me.cog)+'</td><td>'+b3(mh)+'</td></tr>'+
-    '<tr class="m"><td>MAG</td><td>'+b3(me.cog-mv)+'</td><td>'+b3(mh-mv)+'</td></tr></table>';
-    '<table><tr><th></th><th>TRUE</th><th>MAG</th></tr><tr><td>TRK</td><td>'+b3(me.cog)+'</td><td class="m">'+b3(me.cog-mv)+'</td></tr>'+
-    '<tr><td>HDG</td><td>'+b3(mh)+'</td><td class="m">'+b3(mh-mv)+'</td></tr></table><div class="ov">Var '+mv.toFixed(1)+'°E</div>';
-  drawMap();if(S.sel)drawCard();
+  $("#ownbar").innerHTML='<div class="hb gs"><span>GS</span><b>'+Math.round(me.sog)+'<small>kn</small></b></div>'+
+    '<div class="hb t"><i>T</i><span>HDG</span><b>'+b3(mh)+'</b></div><div class="hb m"><i>M</i><span>HDG</span><b>'+b3(mh-mv)+'</b></div>';
+  drawMap();drawMeasure();if(S.sel)drawCard();
   if($(".view[data-v=ships]").classList.contains("on"))drawList();
   var mc=$("#msgcount");if(mc)mc.textContent=msgs.toLocaleString()}
 // never sleep: keep the screen on while the app is open

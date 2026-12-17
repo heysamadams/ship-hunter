@@ -1706,15 +1706,16 @@ function drawSettings(){
    '<button class="row'+(S.depth?" on":"")+'" onclick="SH.toggleDepth()">Depth Lines<span class="sw'+(S.depth?" on":"")+'"></span></button>'+
    '<button class="row'+(S.routes?" on":"")+'" onclick="SH.toggleRoutes()">Usual Ship Routes<span class="sw'+(S.routes?" on":"")+'"></span></button>'+
    '<button class="row'+(S.stations?" on":"")+'" onclick="SH.toggleStations()">Pilot Boarding Stations<span class="sw'+(S.stations?" on":"")+'"></span></button>'+
+   '<button class="row'+(S.labels?" on":"")+'" onclick="SH.toggleLabels()">Ship Names on the Map<span class="sw'+(S.labels?" on":"")+'"></span></button>'+
    '<button class="row act" onclick="SH.saveArea()">Save Area on Screen for Offline Use</button></div></div>'+
    '<div><div class="glabel gl2">Ship Types on the Map<button onclick="SH.allTypes()">'+(Object.keys(S.hide).length?'Select all':'Deselect all')+'</button></div><div class="group">'+Object.keys(TYPES).map(function(k){var on=!S.hide[k];
      return '<button class="row'+(on?" on":"")+'" onclick="SH.toggleType(\''+k+'\')"><span><span class="tdot" style="background:'+TYPES[k].c+'"></span>'+TYPES[k].t+'</span><span class="sw'+(on?" on":"")+'"></span></button>'}).join("")+'</div></div>'+
-   '<div><div class="glabel">Display</div><div class="group">'+
+   '<div><div class="glabel">Units</div><div class="group">'+
    '<div class="row ptrrow">Distance<span class="seg">'+[["nm", "Nautical Miles"], ["km", "Kilometres"], ["sm", "Statute Miles"]].map(function(o){return '<button class="'+(S.units===o[0]?"on":"")+'" onclick="SH.setUnits(\''+o[0]+'\')">'+o[1]+'</button>'}).join("")+'</span></div>'+
    '<div class="row ptrrow">Speed<span class="seg">'+[["kn", "Knots"], ["kmh", "km/h"], ["mph", "mph"]].map(function(o){return '<button class="'+(S.spdu===o[0]?"on":"")+'" onclick="SH.setSpdu(\''+o[0]+'\')">'+o[1]+'</button>'}).join("")+'</span></div>'+
    '<div class="row ptrrow">Time to Target<span class="seg">'+[["min", "12 min"], ["hm", "0:12"], ["hms", "0:12:30"]].map(function(o){return '<button class="'+(S.timeu===o[0]?"on":"")+'" onclick="SH.setTimeu(\''+o[0]+'\')">'+o[1]+'</button>'}).join("")+'</span></div>'+
    '<div class="row ptrrow">Coordinates<span class="seg">'+[["ddm", "Deg Min"], ["dms", "Deg Min Sec"], ["dd", "Decimal"], ["utm", "UTM"]].map(function(o){return '<button class="'+(S.coord===o[0]?"on":"")+'" onclick="SH.setCoord(\''+o[0]+'\')">'+o[1]+'</button>'}).join("")+'</span></div>'+
-   '<button class="row'+(S.labels?" on":"")+'" onclick="SH.toggleLabels()">Ship Names on the Map<span class="sw'+(S.labels?" on":"")+'"></span></button>'+
+   '</div><div class="glabel">Display</div><div class="group">'+
    '<button class="row'+(S.dark?" on":"")+'" onclick="SH.setStyle(\''+(S.dark?"chart":"night")+'\')">Night Colours<span class="sw'+(S.dark?" on":"")+'"></span></button></div>'+
    '<div class="glabel">About</div><div class="group"><div class="row">Ship Hunter 10,000<span>Prototype · sample data</span></div></div></div>'}
 function setUnits(u){S.units=u;lss("sh_units",u);drawSettings();drawList();if(S.sel)drawCard()}

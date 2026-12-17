@@ -789,7 +789,7 @@ button{font-family:var(--font);color:inherit}
 .leaf.zlow .dl{display:none}
 .ipad.dark .dl{color:#8EC3F0;text-shadow:0 0 3px #000,0 0 3px #000}
 
-.me .badge{width:54px;height:54px;background:none!important;border:0!important;box-shadow:none!important;filter:drop-shadow(0 1px 3px rgba(0,0,0,.45))}
+.me .badge{width:54px;height:54px;background:none!important;border:0!important;box-shadow:none!important;filter:drop-shadow(0 0 1px rgba(0,0,0,.5))}
 .me .badge svg{width:100%;height:100%;transform:rotate(var(--h,0deg))}
 .me .pulse{position:absolute;left:-27px;top:-27px;width:54px;height:54px;border-radius:50%;border:3px solid #0A6CFF;animation:ping 2s ease-out infinite}
 @keyframes ping{from{opacity:.8;transform:scale(.9)}to{opacity:0;transform:scale(1.6)}}
@@ -977,7 +977,7 @@ html,body{overscroll-behavior:none;-webkit-text-size-adjust:100%}
 .ipad.dark .sp .fol{background:rgba(255,255,255,.08);color:var(--ink);border-color:rgba(255,255,255,.12)}
 .gl2{display:flex;justify-content:space-between;align-items:center}.gl2 button{border:0;background:none;font:700 14px var(--font);color:#0A7CFF;text-transform:none;letter-spacing:0;cursor:pointer;padding:4px}
 .rlbl{position:absolute;transform:translate(-50%,-50%);font:800 13px var(--font);color:#0B2545;background:rgba(255,255,255,.85);padding:1px 6px;border-radius:7px;white-space:nowrap;pointer-events:none}
-.plbl{position:absolute;transform:translate(6px,-50%);font:800 13px var(--font);color:#fff;background:#FF6B1A;padding:1px 6px;border-radius:7px;white-space:nowrap;pointer-events:none}
+.plbl{position:absolute;transform:translate(6px,-50%);font:800 13px var(--font);color:#fff;background:#0A6CFF;padding:1px 6px;border-radius:7px;white-space:nowrap;pointer-events:none}
 .ipad.dark .rlbl{background:rgba(20,24,30,.85);color:#E9ECEF}
 .nstat{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;font-size:17px;line-height:1.25;color:var(--muted);margin:2px 2px 4px}.nstat b{color:var(--ink);font-weight:700}.nstat i{font-style:normal;opacity:.6}
 
@@ -1154,7 +1154,7 @@ function step(o,dt){ // move along route, back and forth
 // ---------- state ----------
 var S={hide:(function(){try{return JSON.parse(localStorage.getItem("sh_hide")||"{}")}catch(e){return{}}})(),sel:null,follow:null,followMe:false,units:"nm",labels:true,lanes:true,depth:true,routes:true,stations:true,dark:false,style:"chart"};
 var me=HELI;
-var AS365_SVG='<svg viewBox="-215 -175 430 430"><g fill="#0A6CFF" stroke="#fff" stroke-width="16" paint-order="stroke" stroke-linejoin="round"><path d="M0,-137 C23.609,-137 38.080,-95 38.080,-45 C38.080,-5 28.560,40 15.68,80 L8.4,236 Q0,250 -8.4,236 L-15.68,80 C-28.560,40 -38.080,-5 -38.080,-45 C-38.080,-95 -23.609,-137 0,-137Z"/><rect x="-56" y="159" width="112" height="20.160" rx="10.080"/><rect x="-62" y="146" width="11.200" height="44" rx="5.600"/><rect x="50.8" y="146" width="11.200" height="44" rx="5.600"/><path transform="rotate(45)" d="M-12.0,-10 L-9.600,-168.4 A9.600,9.600 0 0 1 9.600,-168.4 L12.0,-10Z"/><path transform="rotate(135)" d="M-12.0,-10 L-9.600,-168.4 A9.600,9.600 0 0 1 9.600,-168.4 L12.0,-10Z"/><path transform="rotate(225)" d="M-12.0,-10 L-9.600,-168.4 A9.600,9.600 0 0 1 9.600,-168.4 L12.0,-10Z"/><path transform="rotate(315)" d="M-12.0,-10 L-9.600,-168.4 A9.600,9.600 0 0 1 9.600,-168.4 L12.0,-10Z"/><circle r="26.400"/></g></svg>';
+var AS365_SVG='<svg viewBox="-215 -175 430 430"><g fill="#fff" stroke="#fff" stroke-width="18" stroke-linejoin="round"><path d="M0,-137 C23.609,-137 38.080,-95 38.080,-45 C38.080,-5 28.560,40 15.68,80 L8.4,236 Q0,250 -8.4,236 L-15.68,80 C-28.560,40 -38.080,-5 -38.080,-45 C-38.080,-95 -23.609,-137 0,-137Z"/><rect x="-56" y="159" width="112" height="20.160" rx="10.080"/><rect x="-62" y="146" width="11.200" height="44" rx="5.600"/><rect x="50.8" y="146" width="11.200" height="44" rx="5.600"/><path transform="rotate(45)" d="M-12.0,-10 L-9.600,-168.4 A9.600,9.600 0 0 1 9.600,-168.4 L12.0,-10Z"/><path transform="rotate(135)" d="M-12.0,-10 L-9.600,-168.4 A9.600,9.600 0 0 1 9.600,-168.4 L12.0,-10Z"/><path transform="rotate(225)" d="M-12.0,-10 L-9.600,-168.4 A9.600,9.600 0 0 1 9.600,-168.4 L12.0,-10Z"/><path transform="rotate(315)" d="M-12.0,-10 L-9.600,-168.4 A9.600,9.600 0 0 1 9.600,-168.4 L12.0,-10Z"/><circle r="26.400"/></g><g fill="#0A6CFF"><path d="M0,-137 C23.609,-137 38.080,-95 38.080,-45 C38.080,-5 28.560,40 15.68,80 L8.4,236 Q0,250 -8.4,236 L-15.68,80 C-28.560,40 -38.080,-5 -38.080,-45 C-38.080,-95 -23.609,-137 0,-137Z"/><rect x="-56" y="159" width="112" height="20.160" rx="10.080"/><rect x="-62" y="146" width="11.200" height="44" rx="5.600"/><rect x="50.8" y="146" width="11.200" height="44" rx="5.600"/><path transform="rotate(45)" d="M-12.0,-10 L-9.600,-168.4 A9.600,9.600 0 0 1 9.600,-168.4 L12.0,-10Z"/><path transform="rotate(135)" d="M-12.0,-10 L-9.600,-168.4 A9.600,9.600 0 0 1 9.600,-168.4 L12.0,-10Z"/><path transform="rotate(225)" d="M-12.0,-10 L-9.600,-168.4 A9.600,9.600 0 0 1 9.600,-168.4 L12.0,-10Z"/><path transform="rotate(315)" d="M-12.0,-10 L-9.600,-168.4 A9.600,9.600 0 0 1 9.600,-168.4 L12.0,-10Z"/><circle r="26.400"/></g></svg>';
 var HELI_SVG='<svg viewBox="-301 -273 600 600">'+document.getElementById('heli').innerHTML+'</svg>';
 function dist(nm){return S.units==="nm"?{v:nm<10?nm.toFixed(1):Math.round(nm),u:"nm"}:{v:(nm*1.852)<10?(nm*1.852).toFixed(1):Math.round(nm*1.852),u:"km"}}
 function b3(x){return String(((Math.round(x)%360)+360)%360).padStart(3,"0")+"°"}
@@ -1272,7 +1272,7 @@ function addMarker(s){
   markers[s.id]={m:m,v:L.polyline([],{color:TYPES[s.type].c,weight:4,opacity:.9,lineCap:"round",interactive:false}).addTo(vectors),key:""};
 }
 var meMarker=L.marker([0,0],{icon:L.divIcon({className:"",iconSize:[0,0],html:""}),interactive:false,zIndexOffset:1000}).addTo(map);
-var meVec=L.polyline([],{color:"#FF6B1A",weight:4,dashArray:"2 8",lineCap:"round",interactive:false}).addTo(vectors);
+var meVec=L.polyline([],{color:"#0A6CFF",weight:4,dashArray:"2 8",lineCap:"round",interactive:false}).addTo(vectors);
 // range rings (sets change with zoom) and track pointer (2, 5 or 10 nm ahead), both set in Settings
 function lsg(k,d){try{var v=localStorage.getItem(k);return v==null?d:v}catch(e){return d}}function lss(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 S.rings=lsg("sh_rings","on")!=="off";S.ptr=+lsg("sh_ptr","5");

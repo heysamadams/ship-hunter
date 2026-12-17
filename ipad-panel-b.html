@@ -1293,7 +1293,7 @@ html[data-panel] .ipad.bsheet.pclosed{--sh:0px}
 
     <section class="view" data-v="ships">
       <div class="scroll"><div class="title ltitle"><button class="mapback" onclick="tab('map')" aria-label="Back to map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M9 4L3 6.5v13.5l6-2.5 6 2.5 6-2.5V4l-6 2.5z"/><path d="M9 4v13.5M15 6.5V20"/></svg></button><div class="lt"><h1>Ships</h1><p id="shipsub"></p></div><div class="lcount" id="lcount"></div></div>
-      <div class="lbar"><input id="lq" type="search" placeholder="Search ships" autocomplete="off" oninput="SH.drawList()"><select id="lsort" onchange="SH.drawList()"><option value="d">Closest first</option><option value="a">Alphabetical</option></select><select id="ltype" onchange="SH.drawList()"><option value="">All vessel types</option></select></div>
+      <div class="lbar"><input id="lq" type="search" placeholder="Search ships" autocomplete="off" oninput="SH.drawList()"><select id="lsort" onchange="SH.drawList()"><option value="d">Distance</option><option value="a">Alphabetical</option></select><select id="ltype" onchange="SH.drawList()"><option value="">All vessel types</option></select></div>
       <div class="grid" id="shiplist"></div></div>
     </section>
 
@@ -1653,7 +1653,7 @@ function drawList(){var ts=$("#ltype");if(ts&&ts.options.length<2)Object.keys(TY
   var q=(($("#lq")||{}).value||"").trim().toLowerCase(),srt=($("#lsort")||{}).value||"d",ty=(ts&&ts.value)||"";
   var arr=SHIPS.filter(function(s){return!S.hide[s.type]&&(!ty||s.type===ty)&&(!q||String(nameOf(s)).toLowerCase().indexOf(q)>=0||String(s.id).indexOf(q)>=0)}).map(function(s){return{s:s,nm:nmBetween(me.pos,s.pos)}})
     .sort(srt==="a"?function(a,b){return String(nameOf(a.s)).localeCompare(String(nameOf(b.s)))}:function(a,b){return a.nm-b.nm});
-  $("#shipsub").textContent=arr.length+" of "+SHIPS.length+" ships"+(srt==="a"?", A to Z":", closest first");
+  $("#shipsub").textContent=arr.length+" of "+SHIPS.length+" ships"+(srt==="a"?", A to Z":", by distance");
   var nA=SHIPS.filter(function(s){return s.src!=="cell"}).length,nC=SHIPS.length-nA;
   $("#lcount").innerHTML='<span><span class="chip">AIS</span><b>'+nA+'</b></span><span><span class="chip cell">CELL</span><b>'+nC+'</b></span>';
   $("#shiplist").innerHTML=arr.map(function(o){var s=o.s,d=dist(o.nm),mv=s.sog>=0.5;

@@ -1164,6 +1164,12 @@ html[data-panel] .ipad.bsheet.pclosed{--sh:0px}
 .donebtn{display:inline-flex;align-items:center;gap:2px;border:0;background:none;color:#0A6CFF;font:700 17px var(--font);padding:4px 0;margin:0 0 4px -4px;cursor:pointer}
 .donebtn svg{width:22px;height:22px}
 .pc .chip{color:#fff!important}
+
+.pb .hd .src{align-self:center;display:inline-flex;align-items:center;gap:5px;font:600 13px var(--font);color:var(--muted);white-space:nowrap}.pb .hd .src .chip{font-size:9.5px;padding:2px 6px}
+.pb.old .hd .src{color:#D9480F;font-weight:700}
+.pb .hd .fol{align-self:center}.pb .hd .x{align-self:center}
+.pb .hero{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+.pb .hero b{font-size:56px!important;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -1482,10 +1488,10 @@ function panelAlt(s,o){var X='<button class="fol'+(S.follow===s.id?' on':'')+'" 
     '<em class="t">TRUE</em><i>'+o.h+'</i><i>'+o.c+'</i><i rowspan="2">'+o.spd+'<small>kn</small></i>'+
     '<em class="m">MAG</em><i class="m">'+o.hm+'</i><i class="m">'+o.cm+'</i><i></i></div>'+
     '<div class="foot">'+src+'<span class="brg">BRG '+o.b+'T · '+o.bm+'M</span></div></div>';
-  if(PANEL==="b")return '<div class="pv pb'+(o.old?' old':'')+'"><div class="hd"><div class="nm"><h3>'+esc(nameOf(s))+'</h3><div class="sub">'+sub+'</div></div>'+X+'</div>'+
-    '<div class="hero"><div><b>'+o.ttt+'</b><span>to target</span></div><div><b>'+o.d.v+'<small>'+o.d.u+'</small></b><span>away</span></div></div>'+
-    '<div class="line t"><span>T</span>HDG <b>'+o.h+'</b>COG <b>'+o.c+'</b><b class="kn">'+o.spd+'<small> kn</small></b></div>'+
-    '<div class="line m"><span>M</span>HDG <b>'+o.hm+'</b>COG <b>'+o.cm+'</b><em class="src">'+src+'</em></div></div>';
+  if(PANEL==="b")return '<div class="pv pb'+(o.old?' old':'')+'"><div class="hd"><div class="nm"><h3>'+esc(nameOf(s))+'</h3><div class="sub">'+sub+'</div></div><span class="src">'+src+'</span>'+X+'</div>'+
+    '<div class="hero"><div><b>'+o.ttt+'</b><span>to target</span></div><div><b>'+o.d.v+'<small>'+o.d.u+'</small></b><span>away</span></div><div><b>'+o.spd+'<small>kn</small></b><span>speed</span></div></div>'+
+    '<div class="line t"><span>T</span>HDG <b>'+o.h+'</b>COG <b>'+o.c+'</b></div>'+
+    '<div class="line m"><span>M</span>HDG <b>'+o.hm+'</b>COG <b>'+o.cm+'</b></div></div>';
   if(PANEL==="c")return '<div class="pv pc'+(o.old?' old':'')+'"><div class="hd">'+shipBadge(s,36)+'<div class="nm"><h3>'+esc(nameOf(s))+'</h3></div>'+X+'</div>'+
     '<div class="rows"><div class="r hero"><span>Time to target</span><b>'+o.ttt+'</b></div><div class="r hero"><span>Distance</span><b>'+o.d.v+' <small>'+o.d.u+'</small></b></div>'+
     '<div class="r"><span>Status</span><b class="tx">'+(o.st||'–')+'</b></div><div class="r"><span>Destination</span><b class="tx">'+(o.de||'–')+'</b></div>'+
@@ -1496,7 +1502,7 @@ function drawCard(){var s=byId(S.sel);if(!s)return;
   var nm=nmBetween(me.pos,s.pos),d=dist(nm),moving=s.sog>=0.5,ac=ageCls(s.age),brg=bearing(me.pos,s.pos),v=magvar(me.pos),vs=magvar(s.pos);
   function deg(x){return x==null?"–":b3(x)}
   var alt=PANEL&&panelAlt(s,{d:d,ttt:(me.sog>5?hms(nm/me.sog):"–"),spd:(s.sog||0).toFixed(1),h:deg(s.hdg),c:(moving?deg(s.cog):"–"),hm:deg(s.hdg-vs),cm:(moving?deg(s.cog-vs):"–"),b:deg(brg),bm:deg(brg-v),st:navOf(s),de:s.dest?esc(s.dest):"",old:ac==="old"});
-  if(alt){card.innerHTML=alt;var hh=card.scrollHeight;if(Math.abs((+card.dataset.pvh||0)-hh)>4){card.dataset.pvh=hh;document.documentElement.style.setProperty('--pvh',(hh+8)+'px')}return}
+  if(alt){card.innerHTML=alt;var pvEl=card.querySelector('.pv'),hh=pvEl?pvEl.offsetHeight+36:card.scrollHeight;if(Math.abs((+card.dataset.pvh||0)-hh)>4){card.dataset.pvh=hh;document.documentElement.style.setProperty('--pvh',(hh+8)+'px')}return}
   card.innerHTML='<div class="sp"><div class="g1">'+shipBadge(s,44)+'<div class="nm"><h3>'+esc(nameOf(s))+'</h3>'+(function(){var st=navOf(s),de=s.dest?esc(s.dest):'',a=[];if(st)a.push('<b>'+st+'</b>');if(de)a.push('To '+de);return '<div class="meta'+(ac==="old"?' old':'')+'">'+a.join('<span class="dot">·</span>')+'<span class="src"><span class="chip'+(s.src==="cell"?' cell':'')+'">'+(s.src==="cell"?'Internet':'Receiver')+'</span>'+agoTxt(s.age)+(ac==="old"?' · old':'')+'</span></div>'})()+'</div>'+
    '<button class="fol'+(S.follow===s.id?' on':'')+'" onclick="SH.toggleFollow()">'+(S.follow===s.id?'Following':'Follow')+'</button>'+
    '<button class="x" aria-label="Close" onclick="SH.closeCard()"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 3l8 8M11 3l-8 8"/></svg></button></div>'+

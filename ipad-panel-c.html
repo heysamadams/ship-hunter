@@ -1347,6 +1347,10 @@ body:has(.ipad.dark) .meas .lf{stroke:#E9ECEF}
       <div class="scroll"><div class="title ltitle"><button class="mapback" onclick="tab('settings')" aria-label="Back to Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M15 4l-8 8 8 8"/></svg></button><div class="lt"><h1>Ship Hunter Connection</h1></div></div>
       <div class="rxbody" id="rxbody"></div></div>
     </section>
+    <section class="view" data-v="cx">
+      <div class="scroll"><div class="title ltitle"><button class="mapback" onclick="tab('settings')" aria-label="Back to Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M15 4l-8 8 8 8"/></svg></button><div class="lt"><h1>Cellular AIS Source</h1></div></div>
+      <div class="rxbody" id="cxbody"></div></div>
+    </section>
     <section class="view" data-v="diag">
       <div class="scroll"><div class="title ltitle"><button class="mapback" onclick="tab('settings')" aria-label="Back to Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M15 4l-8 8 8 8"/></svg></button><div class="lt"><h1>Diagnostics</h1><p id="dgsum"></p></div><div class="dgf" id="dgf"></div></div>
       <div id="dglog" class="dglog"></div></div>
@@ -1414,6 +1418,18 @@ function report(s){var o=s.sim;s.rep={pos:o.pos.slice(),cog:o.cog,sog:o.sog,hdg:
 // direct (our receiver) has priority while it has heard the ship in the last 3 minutes; otherwise use the cell (internet) feed
 var DLOG=[],DGF="all",DGN={ais:0,cell:0};
 function logMsg(k,s,r){DGN[k]++;DLOG.push({k:k,t:Date.now(),id:s.id,n:s.name||"",p:r.pos,sog:r.sog,cog:r.cog});if(DLOG.length>300)DLOG.shift()}
+// Cellular AIS source: where internet ship data comes from, and how often / how much to fetch
+var CXP={ow:{t:"Open Waters (Free)",s:"Open Waters"},mst:{t:"MyShipTracking (Paid)",s:"MyShipTracking"},dl:{t:"Datalastic (Paid)",s:"Datalastic"}};
+function cxSel(k,cur,opts){return '<select class="rsel" onchange="SH.setCx(\''+k+'\',this.value)">'+opts.map(function(o){return '<option value="'+o[0]+'"'+(String(cur)===String(o[0])?" selected":"")+'>'+o[1]+'</option>'}).join("")+'</select>'}
+function drawCx(){var b=$("#cxbody");if(!b)return;var paid=S.cxp!=="ow";
+  b.innerHTML='<div class="group">'+
+   '<div class="row">Data Provider'+cxSel("p",S.cxp,Object.keys(CXP).map(function(k){return[k,CXP[k].t]}))+'</div>'+
+   (paid?'<div class="row">API Key<input class="rinp" autocomplete="off" spellcheck="false" placeholder="Paste Key" value="'+esc(S.cxkey)+'" onchange="SH.setCx(\'key\',this.value)" style="width:260px"></div>':'')+
+   '<div class="row">Update Every'+cxSel("int",S.cxint,[[15,"15 s"],[30,"30 s"],[60,"1 min"],[120,"2 min"]])+'</div>'+
+   '<div class="row">Hide Ships Not Heard For'+cxSel("age",S.cxage,[[5,"5 min"],[15,"15 min"],[30,"30 min"],[60,"1 h"]])+'</div>'+
+   '<div class="row">Most Ships Shown'+cxSel("max",S.cxmax,[[100,"100"],[200,"200"],[400,"400"]])+'</div>'+
+   '<div class="row">Area<span>Map on Screen + Helicopter Area</span></div></div>'+
+   '<p class="hint">'+(paid?'Paid providers need an account and API key. The prototype still uses Open Waters; the real app will use this provider.':'Open Waters is free for personal use and needs no key. Ship positions come from shore stations, so coverage is best near the coast.')+' Our own Ship Hunter receiver always wins when it hears a ship.</p>'}
 function drawRx(){var v=$(".view[data-v=rx]");if(!v)return;$("#rxbody").innerHTML='<div class="group">'+'<div class="row">Protocol<select class="rsel" onchange="SH.setRx(\'proto\',this.value)">'+[["tcp","TCP"],["udp","UDP"]].map(function(o){return '<option value="'+o[0]+'"'+(S.rxp===o[0]?" selected":"")+'>'+o[1]+'</option>'}).join("")+'</select></div>'+(S.rxp==="tcp"?'<div class="row">IP Address<input class="rinp" inputmode="decimal" autocomplete="off" spellcheck="false" value="'+esc(S.rxip)+'" onchange="SH.setRx(\'ip\',this.value)"></div>':'')+'<div class="row">Port<input class="rinp" inputmode="numeric" autocomplete="off" value="'+S.rxport+'" onchange="SH.setRx(\'port\',this.value)" style="width:110px"></div>'+'</div>'+'<p class="hint">UDP listens on the port for the Ship Hunter\'s broadcast. TCP connects to the IP address and port.</p>'}
 function nmea1(m){var bits="";function put(v,n){v=Math.round(v);if(v<0)v+=Math.pow(2,n);var b=v.toString(2);while(b.length<n)b="0"+b;bits+=b.slice(-n)}
  put(1,6);put(0,2);put(m.id%1073741824,30);put(m.sog>=0.5?0:1,4);put(128,8);put(m.sog==null?1023:Math.min(1022,m.sog*10),10);put(0,1);put(m.p[1]*600000,28);put(m.p[0]*600000,27);put(m.cog==null?3600:m.cog*10,12);put(m.cog==null?511:Math.round(m.cog)%360,9);put(new Date(m.t).getUTCSeconds(),6);put(0,2);put(0,3);put(0,1);put(0,19);
@@ -1582,6 +1598,7 @@ var meMarker=L.marker([0,0],{icon:L.divIcon({className:"",iconSize:[0,0],html:""
 var meVecO=L.polyline([],{color:"#000",weight:5.1,opacity:.85,lineCap:"round",interactive:false}).addTo(vectors),meVec=L.polyline([],{color:"#0A6CFF",weight:3.5,lineCap:"round",interactive:false}).addTo(vectors);
 // range rings (sets change with zoom) and track pointer (2, 5 or 10 nm ahead), both set in Settings
 function lsg(k,d){try{var v=localStorage.getItem(k);return v==null?d:v}catch(e){return d}}function lss(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+S.cxp=lsg("sh_cxp","ow");if(["ow","mst","dl"].indexOf(S.cxp)<0)S.cxp="ow";S.cxkey=lsg("sh_cxkey","");S.cxint=+lsg("sh_cxint","30");S.cxage=+lsg("sh_cxage","15");S.cxmax=+lsg("sh_cxmax","400");
 S.rings=lsg("sh_rings","on")!=="off";S.clk=lsg("sh_clk","on")!=="off";S.clkf=lsg("sh_clkf","24");S.wake=lsg("sh_wake","on")!=="off";S.ais=lsg("sh_ais","on")!=="off";S.rxp=lsg("sh_rxp","tcp");S.rxip=lsg("sh_rxip","192.168.4.1");S.rxport=lsg("sh_rxport","10110");S.clkz=lsg("sh_clkz","local");S.panup=lsg("sh_panup","keep");S.rset=lsg("sh_rset","auto");S.units=lsg("sh_units","nm");S.spdu=lsg("sh_spdu","kn");S.timeu=lsg("sh_timeu","min");S.coord=lsg("sh_coord","dms");S.cline=lsg("sh_cline","on")!=="off";S.clf=lsg("sh_clf","on")!=="off";S.ptr=+lsg("sh_ptr","5")||5;S.ptron=lsg("sh_ptron","on")!=="off";S.tu=lsg("sh_tu","fwd");
 var RINGS=[5,10,25],ringLayer=L.layerGroup().addTo(map),ringC=[],ringL=[],ptrLbl=L.marker([0,0],{interactive:false,keyboard:false,icon:L.divIcon({className:"",iconSize:[0,0],html:""})});
 var ringO=[],ringA=[0,1,2].map(function(){return L.marker([0,0],{interactive:false,keyboard:false,icon:L.divIcon({className:"",iconSize:[0,0],html:""})}).addTo(ringLayer)}),ringAk=null;RINGS.forEach(function(n){ringO.push(L.circle([0,0],{radius:n*1852,color:"#000",weight:3.6,opacity:.85,fill:false,interactive:false}).addTo(ringLayer));ringC.push(L.circle([0,0],{radius:n*1852,color:"#fff",weight:2,opacity:1,fill:false,interactive:false}).addTo(ringLayer));
@@ -1816,8 +1833,9 @@ function drawSettings(){
    '</div>'+
    '<div class="glabel">Receiver</div><div class="group">'+
    '<button class="row'+(S.ais?" on":"")+'" onclick="SH.toggleAis()"><span style="color:var(--ink);text-align:left">Ship Hunter AIS<small class="sub2">'+(S.ais?'<span class="ok"><i></i>Connected</span>':"Off · Using CELL Only")+'</small></span><span class="sw'+(S.ais?" on":"")+'"></span></button>'+
-   '<button class="row'+(S.cellLive?" on":"")+'" onclick="SH.toggleCell()"><span style="color:var(--ink);text-align:left">Cellular AIS<small class="sub2">'+cellStatus()+'</small></span><span class="sw'+(S.cellLive?" on":"")+'"></span></button>'+
    '<button class="row" onclick="tab(\'rx\');SH.drawRx()">Ship Hunter Connection<span>'+S.rxp.toUpperCase()+' · '+(S.rxp==="tcp"?S.rxip+' : ':'Port ')+S.rxport+' ›</span></button>'+
+   '<button class="row'+(S.cellLive?" on":"")+'" onclick="SH.toggleCell()"><span style="color:var(--ink);text-align:left">Cellular AIS<small class="sub2">'+cellStatus()+'</small></span><span class="sw'+(S.cellLive?" on":"")+'"></span></button>'+
+   '<button class="row" onclick="tab(\'cx\');SH.drawCx()">Cellular AIS Source<span>'+CXP[S.cxp].s+' · '+S.cxint+' s ›</span></button>'+
    '<div class="row">Messages Received<span class="mono" id="msgcount">'+msgs.toLocaleString()+'</span></div></div>'+
    '<p class="hint">Join the AIS-Mini Wi-Fi in the iPad\'s Settings first. The app connects to the Ship Hunter by itself.</p>'+
    '<div class="glabel">Diagnostics</div><div class="group"><button class="row" onclick="tab(\'diag\');SH.drawDiag()">Incoming AIS Messages<span>'+(DGN.ais+DGN.cell).toLocaleString()+' ›</span></button></div>'+
@@ -1920,8 +1938,8 @@ function pollCell(){if(!S.cellLive||cellBusy)return;cellBusy=true;cellLast=Date.
   fetch("https://ais.openwaters.io/v1/vessels?bbox="+box).then(function(r){if(!r.ok)throw new Error("error "+r.status);return r.json()}).then(function(d){
     if(!S.cellLive)return;var now=Date.now(),seenIds={},arr=[];
     (d.features||[]).forEach(function(f){var q=f.properties||{},c=f.geometry&&f.geometry.coordinates;if(q.kind!=="vessel"||!c||!q.seen)return;
-      var t=Date.parse(q.seen);if(now-t>15*60000)return;arr.push({q:q,c:c,t:t,nm:nmBetween(p,[c[1],c[0]])})});
-    arr.sort(function(a,b){return a.nm-b.nm});arr=arr.slice(0,400);
+      var t=Date.parse(q.seen);if(now-t>S.cxage*60000)return;arr.push({q:q,c:c,t:t,nm:nmBetween(p,[c[1],c[0]])})});
+    arr.sort(function(a,b){return a.nm-b.nm});arr=arr.slice(0,S.cxmax);
     arr.forEach(function(o){var q=o.q,id=q.mmsi;if(byId(id)&&!byId(id).live)return;seenIds[id]=1;var s=byId(id);
       var isNew=!s;if(isNew)s={id:id,live:true,dAge:1e9};
       var cog=(q.cog==null||q.cog>=360)?null:q.cog,sog=(q.sog==null||q.sog>=102)?0:q.sog;
@@ -1933,13 +1951,13 @@ var cellMove;map.on("moveend",function(){clearTimeout(cellMove);cellMove=setTime
 function removeLive(fn){for(var i=SHIPS.length-1;i>=0;i--){var s=SHIPS[i];if(s.live&&fn(s)){var mk=markers[s.id];map.removeLayer(mk.m);vectors.removeLayer(mk.v);delete markers[s.id];SHIPS.splice(i,1);if(S.sel===s.id)SH.closeCard()}}}
 function toggleCell(){S.cellLive=!S.cellLive;lsSet("sh_cell",S.cellLive?"on":"off");cell={ok:false,at:0,n:0,err:""};
   if(S.cellLive)pollCell();else removeLive(function(){return true});drawSettings()}
-setInterval(pollCell,30000);
+setInterval(function(){if(Date.now()-cellLast>=S.cxint*1000)pollCell()},5000);
 // defaults are Sam's own settings (2026-12-18): night colours on unless changed
 setStyle((function(){try{return localStorage.getItem("sh_style")}catch(e){}})()||"night");
 tick(0);setInterval(function(){tick(1)},1000);pollCell();
 fit();setTimeout(fit,60);
 
-window.SH={dgraw:function(v){DGRAW=v;drawDiag()},drawRx:function(){drawRx()},drawDiag:function(){drawDiag()},setRx:function(k,v){v=String(v).trim();if(k==="proto"){S.rxp=v;lss("sh_rxp",v)}else if(k==="ip"){if(!/^\d{1,3}(\.\d{1,3}){3}$/.test(v)){toast("Not a Valid IP Address");drawRx();return}S.rxip=v;lss("sh_rxip",v)}else if(k==="port"){var n=parseInt(v,10);if(!(n>=1&&n<=65535)){toast("Port Must Be 1 to 65535");drawRx();return}S.rxport=String(n);lss("sh_rxport",S.rxport)}drawSettings();drawRx();toast("Receiver: "+S.rxp.toUpperCase()+" "+(S.rxp==="tcp"?S.rxip+" : ":"Port ")+S.rxport)},dgf:function(f){DGF=f;drawDiag()},toggleAis:function(){S.ais=!S.ais;lss("sh_ais",S.ais?"on":"off");tick(0);drawMap();drawList();if(S.sel)drawCard();drawSettings()},toggleWake:function(){S.wake=!S.wake;lss("sh_wake",S.wake?"on":"off");if(!S.wake&&wl){try{wl.release()}catch(e){}wl=null}else keepAwake();drawSettings()},markPop:function(){var p=$("#markpop");if(p.classList.contains("on")){p.classList.remove("on");return}
+window.SH={drawCx:function(){drawCx()},setCx:function(k,v){if(k==="p"){S.cxp=v;lss("sh_cxp",v)}else if(k==="key"){S.cxkey=String(v).trim();lss("sh_cxkey",S.cxkey)}else{S["cx"+k]=+v;lss("sh_cx"+k,String(+v));if(k!=="int")pollCell()}drawCx();drawSettings()},dgraw:function(v){DGRAW=v;drawDiag()},drawRx:function(){drawRx()},drawDiag:function(){drawDiag()},setRx:function(k,v){v=String(v).trim();if(k==="proto"){S.rxp=v;lss("sh_rxp",v)}else if(k==="ip"){if(!/^\d{1,3}(\.\d{1,3}){3}$/.test(v)){toast("Not a Valid IP Address");drawRx();return}S.rxip=v;lss("sh_rxip",v)}else if(k==="port"){var n=parseInt(v,10);if(!(n>=1&&n<=65535)){toast("Port Must Be 1 to 65535");drawRx();return}S.rxport=String(n);lss("sh_rxport",S.rxport)}drawSettings();drawRx();toast("Receiver: "+S.rxp.toUpperCase()+" "+(S.rxp==="tcp"?S.rxip+" : ":"Port ")+S.rxport)},dgf:function(f){DGF=f;drawDiag()},toggleAis:function(){S.ais=!S.ais;lss("sh_ais",S.ais?"on":"off");tick(0);drawMap();drawList();if(S.sel)drawCard();drawSettings()},toggleWake:function(){S.wake=!S.wake;lss("sh_wake",S.wake?"on":"off");if(!S.wake&&wl){try{wl.release()}catch(e){}wl=null}else keepAwake();drawSettings()},markPop:function(){var p=$("#markpop");if(p.classList.contains("on")){p.classList.remove("on");return}
  p.innerHTML='<div class="mph">Saved Times</div>'+(MARKS.length?MARKS.slice().reverse().slice(0,5).map(function(m,j){return '<div class="mpr" onclick="SH.showMark('+(MARKS.length-1-j)+')"><b>'+markTxt(m)+'</b><span>'+fmtCoord(m.p)+'</span></div>'}).join("")+(MARKS.length>5?'<div class="mpe" style="font-size:13px">'+(MARKS.length-5)+' More in Settings</div>':'')+'<button class="mpclr" onclick="event.stopPropagation();SH.clearMarks(this)">Clear Saved Times</button>':'<div class="mpe">None Yet · Tap the Clock to Save a Time</div>');p.classList.add("on")},showMark:function(i){var m=MARKS[i];if(!m)return;$("#markpop").classList.remove("on");tab('map');if(S.follow||S.followMe){if(S.panup==="north"&&S.tup){trackUp(false);S.tup=false}S.follow=null;S.followMe=false;orUI();$("#locfab").classList.remove("on")}
  if(window._mk)map.removeLayer(window._mk);window._mk=L.marker(m.p,{interactive:false,zIndexOffset:9000,icon:L.divIcon({className:"mkpin",iconSize:[0,0],html:'<div class="mkdot"></div><div class="mklab">'+markTxt(m)+'</div>'})}).addTo(map);
  setTimeout(function(){map.invalidateSize();map.setView(m.p,Math.max(map.getZoom(),12),{animate:false})},30)},markTime:function(){var m={t:Date.now(),p:me.pos.slice()};MARKS.push(m);if(MARKS.length>50)MARKS.shift();try{localStorage.setItem("sh_marks",JSON.stringify(MARKS))}catch(e){}toast("Time Saved · "+markTxt(m));var c=document.querySelector(".hb.clk");if(c){c.classList.add("flash");}drawSettings()},clearMarks:function(b){if(b&&!b.classList.contains("arm")){b.classList.add("arm");b.textContent="Tap Again to Clear All";setTimeout(function(){if(b.isConnected){b.classList.remove("arm");b.textContent="Clear Saved Times"}},3000);return}

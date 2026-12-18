@@ -1529,10 +1529,10 @@ function prefetch(){var z=map.getZoom(),b=map.getBounds().pad(.6),out=[];
   preQ=out;runPre()}
 function runPre(){if(preBusy||!preQ.length)return;preBusy=true;var n=preQ.shift();withPack(n,function(){preBusy=false;setTimeout(runPre,50)})}
 withPack("a");
-window.map=L.map("leaf",{zoomControl:false,attributionControl:true,minZoom:6,maxZoom:15,zoomSnap:1,maxBounds:[[46.3,-137.5],[57.4,-119.5]]}).setView([49.19,-123.20],12);
-new Offline({k:"b",maxZoom:15,keepBuffer:4,updateWhenIdle:false,attribution:"Map: Esri, GEBCO, NOAA, Garmin, HERE, OpenStreetMap contributors"}).addTo(map);
-new Offline({k:"r",maxZoom:15,keepBuffer:4,updateWhenIdle:false,pane:"overlayPane"}).addTo(map);
-var lanes=new Offline({k:"s",cls:"seat",maxZoom:15,keepBuffer:4,updateWhenIdle:false,pane:"overlayPane",attribution:"Shipping lanes: OpenSeaMap"}).addTo(map);
+window.map=L.map("leaf",{zoomControl:false,attributionControl:true,minZoom:6,maxZoom:16,zoomSnap:1,maxBounds:[[46.3,-137.5],[57.4,-119.5]]}).setView([49.19,-123.20],12);
+new Offline({k:"b",maxZoom:16,maxNativeZoom:15,keepBuffer:4,updateWhenIdle:false,attribution:"Map: Esri, GEBCO, NOAA, Garmin, HERE, OpenStreetMap contributors"}).addTo(map);
+new Offline({k:"r",maxZoom:16,maxNativeZoom:15,keepBuffer:4,updateWhenIdle:false,pane:"overlayPane"}).addTo(map);
+var lanes=new Offline({k:"s",cls:"seat",maxZoom:16,maxNativeZoom:15,keepBuffer:4,updateWhenIdle:false,pane:"overlayPane",attribution:"Shipping lanes: OpenSeaMap"}).addTo(map);
 var vectors=L.layerGroup().addTo(map);
 // ---------- depth lines + boarding stations ----------
 map.createPane("depth");map.getPane("depth").style.zIndex=350;map.getPane("depth").style.pointerEvents="none";

@@ -1305,7 +1305,9 @@ body:has(.ipad.dark) .meas .lf{stroke:#E9ECEF}
 :is(#settings,#rxbody,#cxbody) .row .mono{font:500 16px var(--font);font-variant-numeric:tabular-nums;color:var(--muted)}
 :is(#settings,#rxbody,#cxbody) .sub2{font:500 13px var(--font);color:var(--muted)}
 :is(#settings,#rxbody,#cxbody) .sub2 .ok{font:600 13px var(--font)}
-:is(#settings,#rxbody,#cxbody) .rsel,:is(#settings,#rxbody,#cxbody) .rinp{flex:none;width:280px;height:40px;font:500 16px var(--font);text-align:left;text-overflow:ellipsis}
+:is(#settings,#rxbody,#cxbody) .rsel{flex:0 1 auto;width:auto;max-width:340px;height:38px;border-radius:10px;padding:0 26px 0 10px;font:500 16px var(--font);color:var(--muted)!important;background-color:transparent!important;text-align:right;text-align-last:right;direction:ltr;background-position:right 2px center;text-overflow:ellipsis}
+:is(#settings,#rxbody,#cxbody) .rsel:focus{outline:none;background-color:rgba(127,127,127,.12)!important}
+:is(#settings,#rxbody,#cxbody) .rinp{flex:none;width:200px;height:38px;border-radius:10px;font:500 16px var(--font);text-align:right}
 :is(#settings,#rxbody,#cxbody) .row.act,:is(#settings,#rxbody,#cxbody) button.row[onclick*="mkAll"]{color:#0A84FF!important;font-weight:600}
 .ipad.dark :is(#settings,#rxbody,#cxbody) .row.act,.ipad.dark :is(#settings,#rxbody,#cxbody) button.row[onclick*="mkAll"]{color:#4DA8FF!important}
 :is(#settings,#rxbody,#cxbody) .row.act>span{font:500 16px var(--font);color:var(--muted)}

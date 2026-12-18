@@ -1815,8 +1815,8 @@ function drawSettings(){
    '<div class="row">Coordinates<select class="rsel" onchange="SH.setCoord(this.value)">'+[["ddm", "DD° MM.MMM′  (49°17.120′N)"], ["dms", "DD° MM′ SS″  (49°17′07″N)"], ["dd", "DD.DDDD°  (49.2853°)"], ["utm", "UTM  (10U 491234E 5459876N)"]].map(function(o){return '<option value="'+o[0]+'"'+(S.coord===o[0]?" selected":"")+'>'+o[1]+'</option>'}).join("")+'</select></div>'+
    '</div>'+
    '<div class="glabel">Receiver</div><div class="group">'+
-   '<button class="row'+(S.ais?" on":"")+'" onclick="SH.toggleAis()"><span style="color:var(--ink);text-align:left">Ship Hunter (AIS)<small class="sub2">'+(S.ais?'<span class="ok"><i></i>Connected</span>':"Off · Using CELL Only")+'</small></span><span class="sw'+(S.ais?" on":"")+'"></span></button>'+
-   '<button class="row'+(S.cellLive?" on":"")+'" onclick="SH.toggleCell()"><span style="color:var(--ink);text-align:left">AIS Cell (Internet)<small class="sub2">'+cellStatus()+'</small></span><span class="sw'+(S.cellLive?" on":"")+'"></span></button>'+
+   '<button class="row'+(S.ais?" on":"")+'" onclick="SH.toggleAis()"><span style="color:var(--ink);text-align:left">Ship Hunter AIS<small class="sub2">'+(S.ais?'<span class="ok"><i></i>Connected</span>':"Off · Using CELL Only")+'</small></span><span class="sw'+(S.ais?" on":"")+'"></span></button>'+
+   '<button class="row'+(S.cellLive?" on":"")+'" onclick="SH.toggleCell()"><span style="color:var(--ink);text-align:left">Cellular AIS<small class="sub2">'+cellStatus()+'</small></span><span class="sw'+(S.cellLive?" on":"")+'"></span></button>'+
    '<button class="row" onclick="tab(\'rx\');SH.drawRx()">Ship Hunter Connection<span>'+S.rxp.toUpperCase()+' · '+(S.rxp==="tcp"?S.rxip+' : ':'Port ')+S.rxport+' ›</span></button>'+
    '<div class="row">Messages Received<span class="mono" id="msgcount">'+msgs.toLocaleString()+'</span></div></div>'+
    '<p class="hint">Join the AIS-Mini Wi-Fi in the iPad\'s Settings first. The app connects to the Ship Hunter by itself.</p>'+

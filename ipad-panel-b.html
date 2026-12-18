@@ -1041,6 +1041,7 @@ html,body{overscroll-behavior:none;-webkit-text-size-adjust:100%}
 .gl2{display:flex;justify-content:space-between;align-items:center}.gl2 button{border:0;background:none;font:700 14px var(--font);color:#0A7CFF;text-transform:none;letter-spacing:0;cursor:pointer;padding:4px}
 .rlbl{position:absolute;transform:translate(-50%,-50%);font:800 13px var(--font);color:#0B2545;background:rgba(255,255,255,.85);padding:1px 6px;border-radius:7px;white-space:nowrap;pointer-events:none}
 .plbl{position:absolute;transform:translate(6px,-50%);font:800 13px var(--font);color:#fff;background:#0A6CFF;padding:1px 6px;border-radius:7px;white-space:nowrap;pointer-events:none}
+.rtags{position:absolute;inset:0;pointer-events:none;z-index:2;overflow:hidden}.rtags .rlbl{will-change:left,top}
 .ipad.dark .rlbl{background:rgba(20,24,30,.85);color:#E9ECEF}
 .nstat{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;font-size:17px;line-height:1.25;color:var(--muted);margin:2px 2px 4px}.nstat b{color:var(--ink);font-weight:700}.nstat i{font-style:normal;opacity:.6}
 
@@ -1313,7 +1314,7 @@ body:has(.ipad.dark) .meas .lf{stroke:#E9ECEF}
 
     <section class="view on" data-v="map">
       <div class="map">
-        <div class="leaf" id="leaf"></div><div class="attr2" id="attr2"></div>
+        <div class="leaf" id="leaf"></div><div class="rtags" id="rtags"></div><div class="attr2" id="attr2"></div>
         <div class="tl"><div class="pillbar" role="button" tabindex="0" aria-label="Show ship list" onclick="tab('ships')"><div><span><i></i><em id="livetxt" style="font-style:normal">Live · 10 Ships</em></span></div></div><div class="markpop" id="markpop"></div></div>
         <div class="ownbar strip glass" id="ownbar"><div id="ownvals"></div><button class="hbtn" id="locfab" aria-label="Centre on the helicopter" onclick="toggleFollowMe()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="6.5"/><path d="M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4"/></svg></button></div>
         <div class="zoombtns"><button class="fab" id="setfab" aria-label="Settings" onclick="tab('settings')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button><button class="fab" id="stylefab" aria-label="Choose map type" onclick="toggleStyleMenu(event)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 12.5l9 5 9-5"/><path d="M3 16.5l9 5 9-5" opacity=".6"/></svg></button><button class="fab" id="clfab" aria-label="Course line on or off" onclick="SH.toggleCLine()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7.6 16.4L16.4 7.6"/><circle cx="5.5" cy="18.5" r="2.6"/><circle cx="18.5" cy="5.5" r="2.6"/></svg></button><button class="fab" aria-label="Zoom in" onclick="SH.map.zoomIn()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button><button class="fab" aria-label="Zoom out" onclick="SH.map.zoomOut()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12h14"/></svg></button></div>
@@ -1580,13 +1581,24 @@ function lsg(k,d){try{var v=localStorage.getItem(k);return v==null?d:v}catch(e){
 S.rings=lsg("sh_rings","on")!=="off";S.clk=lsg("sh_clk","on")!=="off";S.clkf=lsg("sh_clkf","24");S.wake=lsg("sh_wake","on")!=="off";S.ais=lsg("sh_ais","on")!=="off";S.rxp=lsg("sh_rxp","udp");S.rxip=lsg("sh_rxip","192.168.4.1");S.rxport=lsg("sh_rxport","10110");S.clkz=lsg("sh_clkz","local");S.panup=lsg("sh_panup","keep");S.rset=lsg("sh_rset","auto");S.units=lsg("sh_units","nm");S.spdu=lsg("sh_spdu","kn");S.timeu=lsg("sh_timeu","hm");S.coord=lsg("sh_coord","ddm");S.cline=lsg("sh_cline","on")!=="off";S.clf=lsg("sh_clf","on")!=="off";S.ptr=+lsg("sh_ptr","5")||5;S.ptron=lsg("sh_ptron","on")!=="off";S.tu=lsg("sh_tu","fwd");
 var RINGS=[5,10,25],ringLayer=L.layerGroup().addTo(map),ringC=[],ringL=[],ptrLbl=L.marker([0,0],{interactive:false,keyboard:false,icon:L.divIcon({className:"",iconSize:[0,0],html:""})});
 var ringO=[],ringA=[0,1,2].map(function(){return L.marker([0,0],{interactive:false,keyboard:false,icon:L.divIcon({className:"",iconSize:[0,0],html:""})}).addTo(ringLayer)}),ringAk=null;RINGS.forEach(function(n){ringO.push(L.circle([0,0],{radius:n*1852,color:"#000",weight:3.6,opacity:.85,fill:false,interactive:false}).addTo(ringLayer));ringC.push(L.circle([0,0],{radius:n*1852,color:"#fff",weight:2,opacity:1,fill:false,interactive:false}).addTo(ringLayer));
-  ringL.push(L.marker([0,0],{interactive:false,keyboard:false,icon:L.divIcon({className:"",iconSize:[0,0],html:'<span class="rlbl">'+n+' nm</span>'})}).addTo(ringLayer))});
+  ringL.push(L.marker([0,0],{interactive:false,keyboard:false,icon:L.divIcon({className:"",iconSize:[0,0],html:'<span class="rlbl">'+n+' nm</span>'})}))});
 // ring tags sit at one fixed screen angle (clockwise from screen up), so they line up on a diagonal like ForeFlight and stay put in track up
 var RLBL_ANG=65;
+// the tags live in a layer that does not rotate; every frame each one is put on its ring from the helicopter's real screen spot and the ring's pixel radius,
+// so they stay exactly on the ring line while the map turns (track up) or zooms
+(function(){var box=document.querySelector(".map"),lay=document.getElementById("rtags"),els=[],txt=[];
+  function frame(){requestAnimationFrame(frame);
+    var on=S.rings&&map.hasLayer(ringLayer)&&meMarker&&meMarker._icon;lay.style.display=on?"":"none";if(!on)return;
+    var b=box.getBoundingClientRect(),m=meMarker._icon.getBoundingClientRect(),cx=m.left-b.left,cy=m.top-b.top,a=RLBL_ANG*Math.PI/180,sa=Math.sin(a),ca=-Math.cos(a);
+    for(var i=0;i<3;i++){var c=ringC[i];if(!els[i]){els[i]=document.createElement("span");els[i].className="rlbl";lay.appendChild(els[i])}
+      var t=RINGS[i]+" nm";if(txt[i]!==t){txt[i]=t;els[i].textContent=t}
+      var r=c&&c._radius;if(!r){els[i].style.display="none";continue}els[i].style.display="";
+      els[i].style.left=(cx+r*sa).toFixed(1)+"px";els[i].style.top=(cy+r*ca).toFixed(1)+"px"}}
+  requestAnimationFrame(frame)})();
 function drawRings(){if(!S.rings){if(map.hasLayer(ringLayer))map.removeLayer(ringLayer)}else{if(!map.hasLayer(ringLayer))ringLayer.addTo(map);
     var set=S.rset==='auto'?ringSet():S.rset.split(',').map(Number);if(set.join()!==RINGS.join()){RINGS=set;RINGS.forEach(function(n,i){ringC[i].setRadius(n*1852);ringO[i].setRadius(n*1852);ringL[i].setIcon(L.divIcon({className:"",iconSize:[0,0],html:'<span class="rlbl">'+n+' nm</span>'}))})}
     var ak=Math.round(me.cog);if(ak!==ringAk){ringAk=ak;ringA.forEach(function(m){m.setIcon(L.divIcon({className:"",iconSize:[0,0],html:'<svg class="rarr" viewBox="-8 -8 16 16" style="transform:translate(-50%,-50%) rotate('+ak+'deg)"><path d="M0,-4.5 L4,3.5 L-4,3.5Z" fill="#34C759" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg>'}))})}
-    RINGS.forEach(function(n,i){ringA[i].setLatLng(ahead(me.pos,me.cog,n));ringC[i].setLatLng(me.pos);ringO[i].setLatLng(me.pos);ringL[i].setLatLng(ahead(me.pos,RLBL_ANG+(S.tup?me.cog:0),n))})}
+    RINGS.forEach(function(n,i){ringA[i].setLatLng(ahead(me.pos,me.cog,n));ringC[i].setLatLng(me.pos);ringO[i].setLatLng(me.pos);ringL[i].setLatLng(ahead(me.pos,135,n))})}
   if(S.ptron&&S.ptr){var end=ahead(me.pos,me.cog,S.ptr);meVec.setLatLngs([me.pos,end]);ptrLbl.setLatLng(end);ptrLbl.setIcon(L.divIcon({className:"",iconSize:[0,0],html:'<span class="plbl">'+S.ptr+' nm</span>'}));if(map.hasLayer(ptrLbl))map.removeLayer(ptrLbl)}
   else{meVec.setLatLngs([]);if(map.hasLayer(ptrLbl))map.removeLayer(ptrLbl)}
   if(meVec._map)meVec.bringToFront()}

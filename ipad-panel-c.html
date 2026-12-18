@@ -1425,7 +1425,8 @@ function drawDiag(){var v=$(".view[data-v=diag]");if(!v||!v.classList.contains("
 function showSrc(s){var src=!(S&&S.ais===false)&&s.dAge<180?"direct":"cell",r=src==="direct"?s.dRep:s.cRep;s.src=src;s.age=src==="direct"?s.dAge:s.cAge;s.pos=r.pos;s.cog=r.cog;s.sog=r.sog;s.hdg=r.hdg}
 SHIPS.forEach(showSrc);
 // helicopter: loop over English Bay at 90 kn
-var HELI={route:[[49.300,-123.200],[49.325,-123.150],[49.300,-123.090],[49.265,-123.140],[49.270,-123.240],[49.300,-123.200]],kn:90,leg:0,t:0};
+var HELI={route:[[49.1939,-123.1844],[49.1900,-123.2150],[49.1058,-123.3031],[48.7831,-123.0456],[48.8600,-123.0500],[48.9550,-123.0900],[48.9950,-123.1450],[49.0150,-123.1900],[49.0650,-123.2150],[49.1200,-123.2250],[49.1700,-123.2200],[49.1900,-123.2100],[49.1939,-123.1844]], // YVR > Sand Heads > East Point (Saturna) > back along the shore to YVR
+ kn:90,leg:0,t:0};
 var SIM=1; // real time: helicopter and ships move at their true speed
 
 function lerp(a,b,t){return[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t]}
@@ -1505,7 +1506,7 @@ function prefetch(){var z=map.getZoom(),b=map.getBounds().pad(.6),out=[];
   preQ=out;runPre()}
 function runPre(){if(preBusy||!preQ.length)return;preBusy=true;var n=preQ.shift();withPack(n,function(){preBusy=false;setTimeout(runPre,50)})}
 withPack("a");
-window.map=L.map("leaf",{zoomControl:false,attributionControl:true,minZoom:6,maxZoom:15,zoomSnap:1,maxBounds:[[46.3,-137.5],[57.4,-119.5]]}).setView([49.29,-123.17],12);
+window.map=L.map("leaf",{zoomControl:false,attributionControl:true,minZoom:6,maxZoom:15,zoomSnap:1,maxBounds:[[46.3,-137.5],[57.4,-119.5]]}).setView([49.19,-123.20],12);
 new Offline({k:"b",maxZoom:15,keepBuffer:4,updateWhenIdle:false,attribution:"Map: Esri, GEBCO, NOAA, Garmin, HERE, OpenStreetMap contributors"}).addTo(map);
 new Offline({k:"r",maxZoom:15,keepBuffer:4,updateWhenIdle:false,pane:"overlayPane"}).addTo(map);
 var lanes=new Offline({k:"s",cls:"seat",maxZoom:15,keepBuffer:4,updateWhenIdle:false,pane:"overlayPane",attribution:"Shipping lanes: OpenSeaMap"}).addTo(map);
@@ -1774,7 +1775,7 @@ function drawSettings(){
    '<button class="row'+(S.clk?" on":"")+'" onclick="SH.toggleClk()">Clock (Top Bar)<span class="sw'+(S.clk?" on":"")+'"></span></button>'+
    '<div class="row">Clock Time<select class="rsel" onchange="SH.setClkz(this.value)">'+[["local","Local (LCL)"],["zulu","Zulu (UTC)"]].map(function(o){return '<option value="'+o[0]+'"'+(S.clkz===o[0]?" selected":"")+'>'+o[1]+'</option>'}).join("")+'</select></div>'+
    '<button class="row'+(S.dark?" on":"")+'" onclick="SH.setStyle(\''+(S.dark?"chart":"night")+'\')">Night Colours<span class="sw'+(S.dark?" on":"")+'"></span></button>'+
-   '<button class="row'+(S.wake?" on":"")+'" onclick="SH.toggleWake()"><span style="color:var(--ink);text-align:left">Keep Screen On<small class="sub2">'+(S.wake?wakeState():"Off · Screen May Sleep")+'</small></span><span class="sw'+(S.wake?" on":"")+'"></span></button></div>'+
+   '<button class="row'+(S.wake?" on":"")+'" onclick="SH.toggleWake()"><span style="color:var(--ink);text-align:left">Keep Screen On<small class="sub2">'+(S.wake?"On · Screen Will Not Go to Sleep":"Off · Screen May Sleep")+'</small></span><span class="sw'+(S.wake?" on":"")+'"></span></button></div>'+
    '<div class="glabel">Units</div><div class="group">'+
    '<div class="row">Distance<select class="rsel" onchange="SH.setUnits(this.value)">'+[["nm", "Nautical Miles (nm)"], ["km", "Kilometres (km)"], ["sm", "Statute Miles (mi)"]].map(function(o){return '<option value="'+o[0]+'"'+(S.units===o[0]?" selected":"")+'>'+o[1]+'</option>'}).join("")+'</select></div>'+
    '<div class="row">Speed<select class="rsel" onchange="SH.setSpdu(this.value)">'+[["kn", "Knots (kn)"], ["kmh", "Kilometres per Hour (km/h)"], ["mph", "Miles per Hour (mph)"]].map(function(o){return '<option value="'+o[0]+'"'+(S.spdu===o[0]?" selected":"")+'>'+o[1]+'</option>'}).join("")+'</select></div>'+

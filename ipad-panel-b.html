@@ -1450,7 +1450,7 @@ var HELI_SVG='<svg viewBox="-301 -273 600 600">'+document.getElementById('heli')
 function dist(nm){var f={nm:1,km:1.852,sm:1.15078}[S.units]||1,x=nm*f;return{v:x<10?x.toFixed(1):Math.round(x),u:S.units==="sm"?"mi":S.units}}
 function spd(kn,dp){var f={kn:1,kmh:1.852,mph:1.15078}[S.spdu]||1;return{v:(kn*f).toFixed(dp==null?1:dp),u:{kn:"kn",kmh:"km/h",mph:"mph"}[S.spdu]||"kn"}}
 var MARKS=[];try{MARKS=JSON.parse(localStorage.getItem("sh_marks")||"[]")}catch(e){}
-function markTxt(m){var d=new Date(m.t),z=S.clkz==="zulu",hh=z?d.getUTCHours():d.getHours(),p=function(n){return String(n).padStart(2,"0")},mi=p(z?d.getUTCMinutes():d.getMinutes()),se=p(z?d.getUTCSeconds():d.getSeconds());if(z)return p(hh)+mi+":"+se+"Z";if(S.clkf==="12")return((hh%12)||12)+":"+mi+":"+se+(hh<12?" AM":" PM");return p(hh)+":"+mi+":"+se}
+function markTxt(m){var d=new Date(m.t),z=S.clkz==="zulu",hh=z?d.getUTCHours():d.getHours(),p=function(n){return String(n).padStart(2,"0")},mi=p(z?d.getUTCMinutes():d.getMinutes()),se=p(z?d.getUTCSeconds():d.getSeconds());if(z)return p(hh)+mi+"Z";if(S.clkf==="12")return((hh%12)||12)+":"+mi+(hh<12?" AM":" PM");return p(hh)+":"+mi}
 function fmtCoord(p){var la=p[0],lo=p[1];
   if(S.coord==="dd")return la.toFixed(5)+"°, "+lo.toFixed(5)+"°";
   if(S.coord==="utm"){var z=Math.floor((lo+180)/6)+1,r=Math.PI/180,a=6378137,f=1/298.257223563,e2=f*(2-f),ep=e2/(1-e2),k0=.9996,l0=((z-1)*6-180+3)*r,ph=la*r,N=a/Math.sqrt(1-e2*Math.sin(ph)*Math.sin(ph)),T=Math.tan(ph)*Math.tan(ph),C=ep*Math.cos(ph)*Math.cos(ph),A=Math.cos(ph)*(lo*r-l0),

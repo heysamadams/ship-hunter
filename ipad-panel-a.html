@@ -1351,26 +1351,26 @@ body:has(.ipad.dark) .meas .lf{stroke:#E9ECEF}
     </section>
 
     <section class="view" data-v="ships">
-      <div class="scroll"><div class="title ltitle"><button class="mapback" onclick="tab('map')" aria-label="Back to Map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M9 4L3 6.5v13.5l6-2.5 6 2.5 6-2.5V4l-6 2.5z"/><path d="M9 4v13.5M15 6.5V20"/></svg></button><div class="lt"><h1>Ships</h1><p id="shipsub"></p></div><div class="lcount" id="lcount"></div></div>
+      <div class="scroll"><div class="title ltitle"><button class="mapback" onclick="tab('map')" aria-label="Back to Map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5L7.5 12l7 7"/></svg></button><div class="lt"><h1>Ships</h1><p id="shipsub"></p></div><div class="lcount" id="lcount"></div></div>
       <div class="lbar"><input id="lq" type="search" placeholder="Search Ships" autocomplete="off" oninput="SH.drawList()"><select id="lsort" onchange="SH.drawList()"><option value="d">Distance</option><option value="a">Alphabetical</option><option value="r">Recent</option></select><div class="ltw"><button class="ltb" id="ltypeb" onclick="SH.ltPop(event)">All Vessel Types</button><div class="ltpop group" id="ltpop"></div></div></div>
       <div class="grid" id="shiplist"></div></div>
     </section>
 
     <section class="view" data-v="settings">
-      <div class="scroll"><div class="title ltitle"><button class="mapback" onclick="tab('map')" aria-label="Back to Map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M9 4L3 6.5v13.5l6-2.5 6 2.5 6-2.5V4l-6 2.5z"/><path d="M9 4v13.5M15 6.5V20"/></svg></button><div class="lt"><h1>Settings</h1></div></div>
+      <div class="scroll"><div class="title ltitle"><button class="mapback" onclick="tab('map')" aria-label="Back to Map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5L7.5 12l7 7"/></svg></button><div class="lt"><h1>Settings</h1></div></div>
       <div class="cols" id="settings"></div></div>
     </section>
 
     <section class="view" data-v="rx">
-      <div class="scroll"><div class="title ltitle"><button class="mapback" onclick="tab('settings')" aria-label="Back to Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M15 4l-8 8 8 8"/></svg></button><div class="lt"><h1>Ship Hunter Connection</h1></div></div>
+      <div class="scroll"><div class="title ltitle"><button class="mapback" onclick="tab('settings')" aria-label="Back to Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5L7.5 12l7 7"/></svg></button><div class="lt"><h1>Ship Hunter Connection</h1></div></div>
       <div class="rxbody" id="rxbody"></div></div>
     </section>
     <section class="view" data-v="cx">
-      <div class="scroll"><div class="title ltitle"><button class="mapback" onclick="tab('settings')" aria-label="Back to Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M15 4l-8 8 8 8"/></svg></button><div class="lt"><h1>Cellular AIS Source</h1></div></div>
+      <div class="scroll"><div class="title ltitle"><button class="mapback" onclick="tab('settings')" aria-label="Back to Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5L7.5 12l7 7"/></svg></button><div class="lt"><h1>Cellular AIS Source</h1></div></div>
       <div class="rxbody" id="cxbody"></div></div><input type="file" id="setfile" accept=".json,application/json,text/plain" style="display:none" onchange="SH.importSettings(this)">
     </section>
     <section class="view" data-v="diag">
-      <div class="scroll"><div class="title ltitle"><button class="mapback" onclick="tab('settings')" aria-label="Back to Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M15 4l-8 8 8 8"/></svg></button><div class="lt"><h1>Diagnostics</h1><p id="dgsum"></p></div><div class="dgf" id="dgf"></div></div>
+      <div class="scroll"><div class="title ltitle"><button class="mapback" onclick="tab('settings')" aria-label="Back to Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5L7.5 12l7 7"/></svg></button><div class="lt"><h1>Diagnostics</h1><p id="dgsum"></p></div><div class="dgf" id="dgf"></div></div>
       <div id="dglog" class="dglog"></div></div>
     </section>
 
@@ -2044,6 +2044,11 @@ ob.addEventListener("contextmenu",function(e){if(inClk(e))e.preventDefault()});}
 .a8 .ipad:not(.dark) .fab.on:not(#clfab){color:#007AFF!important}
 .a8 [fill="#0A6CFF"]{fill:#007AFF}.a8 [stroke="#0A6CFF"]{stroke:#007AFF}
 .a8 .sw.on{background:#34C759!important}
+
+/* iOS 26-style round glass back button (Sam, 2026-12-18) */
+.mapback{background:rgba(255,255,255,.72)!important;-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);border:1px solid rgba(60,60,67,.18)!important;box-shadow:0 2px 8px rgba(0,0,0,.06)!important;color:#000!important}
+.mapback svg{width:24px!important;height:24px!important;margin-left:-2px}
+.ipad.dark .mapback{background:rgba(44,44,46,.8)!important;border-color:rgba(235,235,245,.14)!important;color:#fff!important}
 </style>
 <script>
 (function(){

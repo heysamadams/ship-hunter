@@ -2008,5 +2008,84 @@ ob.addEventListener("pointerdown",function(e){if(!inClk(e))return;longed=false;c
 ob.addEventListener("click",function(e){if(!inClk(e))return;if(longed){longed=false;return}SH.markTime()});
 ob.addEventListener("contextmenu",function(e){if(inClk(e))e.preventDefault()});})();
 </script>
+<!-- Apple-style design options Sam picked 2026-12-18: 2 grab bar, 3 grouped buttons, 4 SF Symbols-style icons, 6 segmented controls, 7 Automatic appearance, 8 Apple system colours -->
+<style id="apcss">
+/* 2 Apple Maps-style grab bar (uses the existing handle, so tap and swipe still work) */
+.a2 .phandle svg{display:none!important}
+.a2 .phandle::before{content:"";width:40px;height:5px;border-radius:3px;background:rgba(60,60,67,.3)}
+.a2 .ipad.dark .phandle::before{background:rgba(235,235,245,.3)}
+.a2 .ipad.bsheet:not(.pclosed) .phandle{bottom:calc(var(--sh) - 24px)!important;background:transparent!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none;backdrop-filter:none}
+.a2 .ipad.bsheet .phandle{width:120px!important;margin-left:-60px!important;height:26px!important}
+.a2 .ipad.bsheet .mcard{padding-top:24px!important}
+/* 3 grouped control column */
+.a3 .zoombtns{gap:0!important}
+.a3 .zoombtns>.fab{width:56px!important;height:56px!important;border-radius:0!important;box-shadow:0 6px 20px rgba(30,40,60,.10)!important;border:0!important;clip-path:inset(0 -30px 0 -30px)}
+.a3 .zoombtns>.fab:first-child,.a3 .zoombtns>.fab.g2{border-radius:14px 14px 0 0!important;clip-path:inset(-30px -30px 0 -30px)}
+.a3 .zoombtns>.fab.gl{border-radius:0 0 14px 14px!important;clip-path:inset(0 -30px -30px -30px)}
+.a3 .zoombtns>.fab.g2{margin-top:12px}
+.a3 .zoombtns>.fab:not(:first-child):not(.g2){border-top:.5px solid rgba(60,60,67,.25)!important}
+.a3 .dark .zoombtns>.fab:not(:first-child):not(.g2){border-top-color:rgba(235,235,245,.16)!important}
+/* 6 segmented controls */
+.seg{display:inline-flex;background:rgba(118,118,128,.12);border-radius:10px;padding:2px;gap:0;flex:none}
+.seg button{border:0;background:none;font:600 15px var(--font);color:var(--ink);padding:0 16px;height:36px;border-radius:8px;cursor:pointer;min-width:64px;position:relative}
+.seg button+button::before{content:"";position:absolute;left:0;top:9px;bottom:9px;width:1px;background:rgba(60,60,67,.18)}
+.seg button.on::before,.seg button.on+button::before{display:none}
+.seg button.on{background:#fff;box-shadow:0 3px 8px rgba(0,0,0,.12),0 3px 1px rgba(0,0,0,.04)}
+.dark .seg{background:rgba(118,118,128,.24)}.dark .seg button.on{background:#636366;color:#fff}
+.lbar .seg{height:40px;align-self:center}
+/* 8 Apple system colours */
+.a8 .ipad:not(.dark){--muted:#8A8A8E}
+.a8 .ipad:not(.dark) [data-v] .scroll{background:#F2F2F7}
+.a8 .ipad:not(.dark) [data-v] .group{background:#fff!important;box-shadow:none!important;border:0!important;border-radius:12px!important;backdrop-filter:none}
+.a8 .ipad:not(.dark) [data-v] .group>*+*{border-top-color:rgba(60,60,67,.29)!important}
+.a8 .ipad.dark{--page:#000}
+.a8 .ipad.dark [data-v] .scroll{background:#000}
+.a8 .ipad.dark [data-v] .group{background:#1C1C1E!important;box-shadow:none!important;border:0!important}
+.a8 .ipad:not(.dark) .fab.on:not(#clfab){color:#007AFF!important}
+.a8 [fill="#0A6CFF"]{fill:#007AFF}.a8 [stroke="#0A6CFF"]{stroke:#007AFF}
+.a8 .sw.on{background:#34C759!important}
+</style>
+<script>
+(function(){
+var A={2:1,3:1,4:1,6:1,7:1,8:1};
+var H=document.documentElement;for(var k in A)H.classList.add("a"+k);
+window.AP=A;
+function $(s,r){return (r||document).querySelector(s)}
+function $$(s,r){return [].slice.call((r||document).querySelectorAll(s))}
+var SV='<svg viewBox="0 0 24 24" ';
+if(A[3]){var f=$$(".zoombtns>.fab");if(f.length>=5){f[2].classList.add("gl");f[3].classList.add("g2");f[4].classList.add("gl")}}
+if(A[4]){
+  var g=[],n=8,R=10.2,r=7.6;for(var i=0;i<n*4;i++){var a=(i/(n*4))*Math.PI*2-Math.PI/2,rr=(i%4<2)?R:r;g.push((i?"L":"M")+(12+rr*Math.cos(a)).toFixed(2)+","+(12+rr*Math.sin(a)).toFixed(2))}
+  var gear=SV+'fill="currentColor"><path fill-rule="evenodd" d="'+g.join("")+'Z M15.4,12a3.4,3.4 0 1 0 -6.8,0a3.4,3.4 0 1 0 6.8,0Z"/></svg>';
+  var put=function(sel,h){var e=$(sel);if(e){var s=e.querySelector("svg:not(.needle):not(.nup)");if(s)s.outerHTML=h}};
+  put("#setfab",gear);
+  put("#stylefab",SV+'fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M9 3.8L3.2 6.2v14l5.8-2.4 6 2.4 5.8-2.4v-14L15 6.2z" fill="currentColor" fill-opacity=".14"/><path d="M9 3.8v14M15 6.2v14"/></svg>');
+  var z=$$(".zoombtns>.fab");if(z.length>=5){z[3].querySelector("svg").outerHTML=SV+'fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';z[4].querySelector("svg").outerHTML=SV+'fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/></svg>'}
+}
+
+function seg(opts,cur,fn){var d=document.createElement("div");d.className="seg";opts.forEach(function(o){var b=document.createElement("button");b.type="button";b.textContent=o[1];if(o[0]===cur)b.className="on";b.onclick=function(e){e.stopPropagation();$$("button",d).forEach(function(x){x.classList.remove("on")});b.classList.add("on");fn(o[0])};d.appendChild(b)});return d}
+function appear(){var v=null;try{v=localStorage.getItem("sh_appear")}catch(e){}return v||(isDark()?"night":"day")}
+function isDark(){return !!document.querySelector(".ipad.dark")}
+function applyAuto(){if(!A[7]||appear()!=="auto")return;var dk=matchMedia("(prefers-color-scheme: dark)").matches;if(isDark()!==dk)SH.setStyle(dk?"night":"chart")}
+function setAppear(v){try{localStorage.setItem("sh_appear",v)}catch(e){}if(v==="auto")applyAuto();else SH.setStyle(v==="night"?"night":"chart")}
+if(A[7]){matchMedia("(prefers-color-scheme: dark)").addEventListener("change",applyAuto);setTimeout(applyAuto,50)}
+function fix(){
+  if(A[6]){var ls=$("#lsort");if(ls&&!ls.dataset.ap){ls.dataset.ap=1;ls.style.display="none";ls.parentNode.insertBefore(seg([["d","Distance"],["a","A–Z"],["r","Recent"]],ls.value,function(v){ls.value=v;ls.dispatchEvent(new Event("change"))}),ls.nextSibling)}}
+  $$("#settings .row").forEach(function(r){
+    if(r.dataset.ap)return;var t=(r.firstChild&&r.firstChild.nodeType===3?r.firstChild.nodeValue:"").trim();
+    if(A[6]&&t==="Clock Time"){var s=r.querySelector("select");if(!s)return;r.dataset.ap=1;s.style.display="none";r.appendChild(seg([["local","Local"],["zulu","UTC"]],s.value,function(v){s.value=v;s.dispatchEvent(new Event("change"))}))}
+    if(t==="Night Colours"&&(A[6]||A[7])){
+      var cur=isDark()?"night":"day";if(A[7]&&appear()==="auto")cur="auto";
+      var opts=(A[7]?[["auto","Automatic"]]:[]).concat([["day","Day"],["night","Night"]]);
+      var d=document.createElement("div");d.className="row";d.dataset.ap=1;d.appendChild(document.createTextNode("Appearance"));
+      if(A[6])d.appendChild(seg(opts,cur,setAppear));
+      else{var s2=document.createElement("select");s2.className="rsel";opts.forEach(function(o){var op=document.createElement("option");op.value=o[0];op.textContent=o[1];if(o[0]===cur)op.selected=true;s2.appendChild(op)});s2.onchange=function(){setAppear(s2.value)};d.appendChild(s2)}
+      r.replaceWith(d)}
+  })
+}
+var mo=new MutationObserver(function(){mo.disconnect();fix();mo.observe(document.body,{childList:true,subtree:true})});
+fix();mo.observe(document.body,{childList:true,subtree:true});
+})();
+</script>
 </body>
 </html>

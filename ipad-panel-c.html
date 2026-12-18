@@ -1614,8 +1614,9 @@ function ahead(p,cog,nm){var r=Math.PI/180,d=nm/60;return[p[0]+d*Math.cos(cog*r)
 var cLine=null;function clUI(){var b=$("#clfab");if(b){b.classList.toggle("on",!!S.cline);b.style.display=S.clf?"":"none"}}setTimeout(clUI,0);
 function drawCLine(){var sh=S.clf&&S.cline&&S.sel&&byId(S.sel);
   if(!sh){if(cLine){map.removeLayer(cLine.w);map.removeLayer(cLine.l);cLine=null}return}
-  var pts=[me.pos,sh.pos];
-  if(!cLine){cLine={w:L.polyline(pts,{color:"#fff",weight:6,opacity:.9,interactive:false}).addTo(map),l:L.polyline(pts,{color:"#E4007C",weight:3,interactive:false}).addTo(map)}}
+  // start a little ahead of the icon centre (8 px along the track, about the rotor hub) so the line comes out of the helicopter, not its tail
+  var npp=40075016.686*Math.cos(me.pos[0]*Math.PI/180)/Math.pow(2,map.getZoom()+8)/1852,pts=[ahead(me.pos,me.cog,8*npp),sh.pos];
+  if(!cLine){cLine={w:L.polyline(pts,{color:"#000",weight:4.6,opacity:.85,interactive:false}).addTo(map),l:L.polyline(pts,{color:"#E4007C",weight:3,interactive:false}).addTo(map)}}
   else{cLine.w.setLatLngs(pts);cLine.l.setLatLngs(pts)}}
 function drawMap(){drawCLine();
   SHIPS.forEach(function(s){var mk=markers[s.id];

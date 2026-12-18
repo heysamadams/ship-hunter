@@ -1349,7 +1349,7 @@ body:has(.ipad.dark) .meas .lf{stroke:#E9ECEF}
     </section>
     <section class="view" data-v="cx">
       <div class="scroll"><div class="title ltitle"><button class="mapback" onclick="tab('settings')" aria-label="Back to Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M15 4l-8 8 8 8"/></svg></button><div class="lt"><h1>Cellular AIS Source</h1></div></div>
-      <div class="rxbody" id="cxbody"></div></div>
+      <div class="rxbody" id="cxbody"></div></div><input type="file" id="setfile" accept=".json,application/json,text/plain" style="display:none" onchange="SH.importSettings(this)">
     </section>
     <section class="view" data-v="diag">
       <div class="scroll"><div class="title ltitle"><button class="mapback" onclick="tab('settings')" aria-label="Back to Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M15 4l-8 8 8 8"/></svg></button><div class="lt"><h1>Diagnostics</h1><p id="dgsum"></p></div><div class="dgf" id="dgf"></div></div>
@@ -1418,6 +1418,8 @@ function report(s){var o=s.sim;s.rep={pos:o.pos.slice(),cog:o.cog,sog:o.sog,hdg:
 // direct (our receiver) has priority while it has heard the ship in the last 3 minutes; otherwise use the cell (internet) feed
 var DLOG=[],DGF="all",DGN={ais:0,cell:0};
 function logMsg(k,s,r){DGN[k]++;DLOG.push({k:k,t:Date.now(),id:s.id,n:s.name||"",p:r.pos,sog:r.sog,cog:r.cog});if(DLOG.length>300)DLOG.shift()}
+// settings that Export/Import carry (not saved times, recent ships, panel state or API keys)
+function SETKEY(k){return /^sh_/.test(k)&&["sh_marks","sh_recent","sh_panel","sh_cxkey"].indexOf(k)<0}
 // Cellular AIS source: where internet ship data comes from, and how often / how much to fetch
 var CXP={ow:{t:"Open Waters (Free)",s:"Open Waters"},mst:{t:"MyShipTracking (Paid)",s:"MyShipTracking"},dl:{t:"Datalastic (Paid)",s:"Datalastic"}};
 function cxSel(k,cur,opts){return '<select class="rsel" onchange="SH.setCx(\''+k+'\',this.value)">'+opts.map(function(o){return '<option value="'+o[0]+'"'+(String(cur)===String(o[0])?" selected":"")+'>'+o[1]+'</option>'}).join("")+'</select>'}
@@ -1840,7 +1842,9 @@ function drawSettings(){
    '<p class="hint">Join the AIS-Mini Wi-Fi in the iPad\'s Settings first. The app connects to the Ship Hunter by itself.</p>'+
    '<div class="glabel">Diagnostics</div><div class="group"><button class="row" onclick="tab(\'diag\');SH.drawDiag()">Incoming AIS Messages<span>'+(DGN.ais+DGN.cell).toLocaleString()+' ›</span></button></div>'+
    '<div class="glabel" id="savedtimes">Saved Times'+(MARKS.length?' · '+MARKS.length+' of 50':'')+'</div><div class="group">'+(MARKS.length?MARKS.slice().reverse().slice(0,S.mkAll?50:5).map(function(m,j){var i=MARKS.length-1-j;return '<div class="row mkrow" style="cursor:pointer" onclick="SH.showMark('+i+')">'+markTxt(m,1)+'<span class="mkr">'+fmtCoord(m.p)+'<button class="mkdel" aria-label="Delete This Time" onclick="event.stopPropagation();SH.delMark('+i+')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg></button></span></div>'}).join("")+(MARKS.length>5?'<button class="row" style="justify-content:center;color:#0A7CFF;font-weight:700" onclick="SH.mkAll()">'+(S.mkAll?'Show Fewer':'Show All '+MARKS.length+' ›')+'</button>':'')+'<button class="row mkclr" onclick="SH.clearMarks(this)">Clear Saved Times</button>':'<div class="row">None Yet<span>Tap the Clock to Save a Time</span></div>')+'</div>'+
-   '<div class="glabel">About</div><div class="group"><div class="row">Ship Hunter 10,000<span>Prototype · Sample Data</span></div><button class="row act" onclick="SH.copySettings()">Copy My Settings</button><div class="row" id="setdump" style="display:none;font:600 12px ui-monospace,Menlo,monospace;white-space:normal;word-break:break-all;user-select:text;-webkit-user-select:text"></div></div>'+
+   '<div class="glabel">Share Settings</div><div class="group"><button class="row act" onclick="SH.exportSettings()">Export Settings<span>Share as a File ›</span></button><button class="row act" onclick="document.getElementById(\'setfile\').click()">Import Settings<span>Open a File ›</span></button></div>'+
+   '<p class="hint">Export makes a small file you can AirDrop, text or email. Opening it with Import gives that iPad the same settings. Saved times, recent ships and API keys are not included.</p>'+
+   '<div class="glabel">About</div><div class="group"><div class="row">Ship Hunter 10,000<span>Prototype · Sample Data</span></div></div>'+
    '</div>'}function setUnits(u){S.units=u;lss("sh_units",u);drawSettings();drawList();if(S.sel)drawCard()}
 function setPref(k,ls,v){S[k]=v;lss(ls,v);drawSettings();drawList();if(S.sel)drawCard();drawMeasure()}
 function toggleDepth(){S.depth=!S.depth;if(S.depth)depthLayer.addTo(map);else map.removeLayer(depthLayer);depthRefresh();drawSettings()}
@@ -1963,6 +1967,14 @@ window.SH={drawCx:function(){drawCx()},setCx:function(k,v){if(k==="p"){S.cxp=v;l
  setTimeout(function(){map.invalidateSize();map.setView(m.p,Math.max(map.getZoom(),12),{animate:false})},30)},markTime:function(){var m={t:Date.now(),p:me.pos.slice()};MARKS.push(m);if(MARKS.length>50)MARKS.shift();try{localStorage.setItem("sh_marks",JSON.stringify(MARKS))}catch(e){}toast("Time Saved · "+markTxt(m));var c=document.querySelector(".hb.clk");if(c){c.classList.add("flash");}drawSettings()},clearMarks:function(b){if(b&&!b.classList.contains("arm")){b.classList.add("arm");b.textContent="Tap Again to Clear All";setTimeout(function(){if(b.isConnected){b.classList.remove("arm");b.textContent="Clear Saved Times"}},3000);return}
  MARKS=[];S.mkAll=false;try{localStorage.removeItem("sh_marks")}catch(e){}$("#markpop").classList.remove("on");toast("Saved Times Cleared");drawSettings()},
  delMark:function(i){if(!MARKS[i])return;MARKS.splice(i,1);try{localStorage.setItem("sh_marks",JSON.stringify(MARKS))}catch(e){}toast("Time Deleted");drawSettings()},
+ exportSettings:function(){var o={};for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(SETKEY(k))o[k]=localStorage.getItem(k)}
+ var t=JSON.stringify({app:"Ship Hunter",kind:"settings",v:1,saved:new Date().toISOString(),settings:o},null,1),name="ship-hunter-settings.json";
+ try{var f=new File([t],name,{type:"application/json"});if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:"Ship Hunter Settings"}).catch(function(){});return}}catch(e){}
+ var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:"application/json"}));a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1000);toast("Settings Exported")},
+ importSettings:function(inp){var f=inp.files&&inp.files[0];inp.value="";if(!f)return;f.text().then(function(t){var d;t=String(t).trim().replace(/^SHSET\s*/,"");try{d=JSON.parse(t)}catch(e){toast("Not a Ship Hunter Settings File");return}
+  var o=d&&d.settings?d.settings:d;if(!o||typeof o!=="object"||!Object.keys(o).some(SETKEY)){toast("Not a Ship Hunter Settings File");return}
+  var old=[];for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(SETKEY(k))old.push(k)}old.forEach(function(k){localStorage.removeItem(k)});
+  Object.keys(o).forEach(function(k){if(SETKEY(k))localStorage.setItem(k,String(o[k]))});toast("Settings Imported");setTimeout(function(){location.reload()},700)})},
  copySettings:function(){var o={};for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(/^sh_/.test(k)&&k!=="sh_marks"&&k!=="sh_recent")o[k]=localStorage.getItem(k)}
  var t="SHSET "+JSON.stringify(o),d=$("#setdump");if(d){d.style.display="";d.textContent=t}
  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){toast("Settings Copied · Paste Them to Claude")},function(){toast("Select the Text Below and Copy It")});else toast("Select the Text Below and Copy It")},

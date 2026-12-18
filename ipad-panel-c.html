@@ -1599,7 +1599,7 @@ var RLBL_ANG=65;
   requestAnimationFrame(frame)})();
 function drawRings(){if(!S.rings){if(map.hasLayer(ringLayer))map.removeLayer(ringLayer)}else{if(!map.hasLayer(ringLayer))ringLayer.addTo(map);
     var set=S.rset==='auto'?ringSet():S.rset.split(',').map(Number);if(set.join()!==RINGS.join()){RINGS=set;RINGS.forEach(function(n,i){ringC[i].setRadius(n*1852);ringO[i].setRadius(n*1852);ringL[i].setIcon(L.divIcon({className:"",iconSize:[0,0],html:'<span class="rlbl">'+n+' nm</span>'}))})}
-    var ak=Math.round(me.cog);if(ak!==ringAk){ringAk=ak;ringA.forEach(function(m){m.setIcon(L.divIcon({className:"",iconSize:[0,0],html:'<svg class="rarr" viewBox="-8 -8 16 16" style="transform:translate(-50%,-50%) rotate('+ak+'deg)"><path d="M0,-4.5 L4,3.5 L-4,3.5Z" fill="#34C759" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg>'}))})}
+    var ak=Math.round(me.cog);if(ak!==ringAk){ringAk=ak;ringA.forEach(function(m){m.setIcon(L.divIcon({className:"",iconSize:[0,0],html:'<svg class="rarr" viewBox="-8 -8 16 16" style="transform:translate(-50%,-50%) rotate('+ak+'deg)"><path d="M0,-4.5 L5.2,3.5 L-5.2,3.5Z" fill="#34C759" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg>'}))})}
     RINGS.forEach(function(n,i){ringA[i].setLatLng(ahead(me.pos,me.cog,n));ringC[i].setLatLng(me.pos);ringO[i].setLatLng(me.pos);ringL[i].setLatLng(ahead(me.pos,135,n))})}
   if(S.ptron&&S.ptr){var end=ahead(me.pos,me.cog,S.ptr);meVec.setLatLngs([me.pos,end]);ptrLbl.setLatLng(end);ptrLbl.setIcon(L.divIcon({className:"",iconSize:[0,0],html:'<span class="plbl">'+S.ptr+' nm</span>'}));if(map.hasLayer(ptrLbl))map.removeLayer(ptrLbl)}
   else{meVec.setLatLngs([]);if(map.hasLayer(ptrLbl))map.removeLayer(ptrLbl)}

@@ -2017,14 +2017,24 @@ ob.addEventListener("contextmenu",function(e){if(inClk(e))e.preventDefault()});}
 .a2 .ipad.bsheet:not(.pclosed) .phandle{bottom:calc(var(--sh) - 24px)!important;background:transparent!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none;backdrop-filter:none}
 .a2 .ipad.bsheet .phandle{width:120px!important;margin-left:-60px!important;height:26px!important}
 .a2 .ipad.bsheet .mcard{padding-top:24px!important}
-/* 3 grouped control column */
-.a3 .zoombtns{gap:0!important}
-.a3 .zoombtns>.fab{width:56px!important;height:56px!important;border-radius:0!important;box-shadow:0 6px 20px rgba(30,40,60,.10)!important;border:0!important;clip-path:inset(0 -30px 0 -30px)}
-.a3 .zoombtns>.fab:first-child,.a3 .zoombtns>.fab.g2{border-radius:14px 14px 0 0!important;clip-path:inset(-30px -30px 0 -30px)}
-.a3 .zoombtns>.fab.gl{border-radius:0 0 14px 14px!important;clip-path:inset(0 -30px -30px -30px)}
-.a3 .zoombtns>.fab.g2{margin-top:12px}
-.a3 .zoombtns>.fab:not(:first-child):not(.g2){border-top:.5px solid rgba(60,60,67,.25)!important}
-.a3 .dark .zoombtns>.fab:not(:first-child):not(.g2){border-top-color:rgba(235,235,245,.16)!important}
+/* 3 grouped control column (two Liquid Glass groups) */
+.a3 .zoombtns{gap:12px!important}
+.a3 .zoombtns .lg{display:flex;flex-direction:column;border-radius:18px;position:relative}
+.a3 .zoombtns .lg .fab{width:56px!important;height:54px!important;border-radius:0!important;background:none!important;box-shadow:none!important;border:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.a3 .zoombtns .lg .fab+.fab{border-top:.5px solid rgba(60,60,67,.22)!important}
+.a3 .dark .zoombtns .lg .fab+.fab{border-top-color:rgba(235,235,245,.14)!important}
+/* Liquid Glass (iOS 27 look: clearer glass, bright specular rim, darkened edge) on map controls */
+:is(.lg,.fab:not(.lg .fab),.pillbar,.ipad.bsheet.pclosed .phandle,.mapback){
+  background:linear-gradient(160deg,rgba(255,255,255,.62),rgba(255,255,255,.22) 42%,rgba(255,255,255,.34))!important;
+  -webkit-backdrop-filter:blur(7px) saturate(190%) brightness(1.06)!important;backdrop-filter:blur(7px) saturate(190%) brightness(1.06)!important;
+  border:0!important;
+  box-shadow:inset 0 1.5px 1px rgba(255,255,255,.95),inset 0 -1px 1px rgba(255,255,255,.5),inset 0 0 0 .75px rgba(0,0,0,.2),inset 0 0 16px rgba(255,255,255,.35),0 8px 24px rgba(0,0,0,.14),0 1px 3px rgba(0,0,0,.08)!important}
+.ipad.dark :is(.lg,.fab:not(.lg .fab),.pillbar,.ipad.bsheet.pclosed .phandle,.mapback){
+  background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(40,40,46,.30) 42%,rgba(255,255,255,.08))!important;
+  -webkit-backdrop-filter:blur(7px) saturate(170%) brightness(.85)!important;backdrop-filter:blur(7px) saturate(170%) brightness(.85)!important;
+  box-shadow:inset 0 1.5px 1px rgba(255,255,255,.38),inset 0 -1px 1px rgba(255,255,255,.12),inset 0 0 0 .75px rgba(0,0,0,.55),inset 0 0 14px rgba(255,255,255,.06),0 8px 24px rgba(0,0,0,.4)!important}
+.fab,.mapback{color:#1C1C1E}
+.ipad.dark :is(.fab,.mapback){color:#fff}
 /* 6 segmented controls */
 .seg{display:inline-flex;background:rgba(118,118,128,.12);border-radius:10px;padding:2px;gap:0;flex:none}
 .seg button{border:0;background:none;font:600 15px var(--font);color:var(--ink);padding:0 16px;height:36px;border-radius:8px;cursor:pointer;min-width:64px;position:relative}
@@ -2058,14 +2068,14 @@ window.AP=A;
 function $(s,r){return (r||document).querySelector(s)}
 function $$(s,r){return [].slice.call((r||document).querySelectorAll(s))}
 var SV='<svg viewBox="0 0 24 24" ';
-if(A[3]){var f=$$(".zoombtns>.fab");if(f.length>=5){f[2].classList.add("gl");f[3].classList.add("g2");f[4].classList.add("gl")}}
+if(A[3]){var zb=$(".zoombtns"),f=$$(".zoombtns>.fab");if(zb&&f.length>=5){[[0,3],[3,5]].forEach(function(r){var g=document.createElement("div");g.className="lg";zb.insertBefore(g,f[r[0]]);f.slice(r[0],r[1]).forEach(function(x){g.appendChild(x)})})}}
 if(A[4]){
   var g=[],n=8,R=10.2,r=7.6;for(var i=0;i<n*4;i++){var a=(i/(n*4))*Math.PI*2-Math.PI/2,rr=(i%4<2)?R:r;g.push((i?"L":"M")+(12+rr*Math.cos(a)).toFixed(2)+","+(12+rr*Math.sin(a)).toFixed(2))}
   var gear=SV+'fill="currentColor"><path fill-rule="evenodd" d="'+g.join("")+'Z M15.4,12a3.4,3.4 0 1 0 -6.8,0a3.4,3.4 0 1 0 6.8,0Z"/></svg>';
   var put=function(sel,h){var e=$(sel);if(e){var s=e.querySelector("svg:not(.needle):not(.nup)");if(s)s.outerHTML=h}};
   put("#setfab",gear);
   put("#stylefab",SV+'fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M9 3.8L3.2 6.2v14l5.8-2.4 6 2.4 5.8-2.4v-14L15 6.2z" fill="currentColor" fill-opacity=".14"/><path d="M9 3.8v14M15 6.2v14"/></svg>');
-  var z=$$(".zoombtns>.fab");if(z.length>=5){z[3].querySelector("svg").outerHTML=SV+'fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';z[4].querySelector("svg").outerHTML=SV+'fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/></svg>'}
+  var z=$$(".zoombtns .fab");if(z.length>=5){z[3].querySelector("svg").outerHTML=SV+'fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';z[4].querySelector("svg").outerHTML=SV+'fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/></svg>'}
 }
 
 function seg(opts,cur,fn){var d=document.createElement("div");d.className="seg";opts.forEach(function(o){var b=document.createElement("button");b.type="button";b.textContent=o[1];if(o[0]===cur)b.className="on";b.onclick=function(e){e.stopPropagation();$$("button",d).forEach(function(x){x.classList.remove("on")});b.classList.add("on");fn(o[0])};d.appendChild(b)});return d}
